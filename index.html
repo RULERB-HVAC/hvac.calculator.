@@ -1676,6 +1676,316 @@ window.hvacSetIcon = function(id, name) {
                     #mo-hinh-3d-hvac .cad-corner-tr { top: 10px; right: 14px; border-top: 1.5px solid #38BDF8; border-right: 1.5px solid #38BDF8; }
                     #mo-hinh-3d-hvac .cad-corner-bl { bottom: 10px; left: 14px; border-bottom: 1.5px solid #34D399; border-left: 1.5px solid #34D399; }
                     #mo-hinh-3d-hvac .cad-corner-br { bottom: 10px; right: 14px; border-bottom: 1.5px solid #34D399; border-right: 1.5px solid #34D399; }
+
+                    /* =========================================================================
+                       4-MODE BUTTON & 3D VIEWPORT DISTINCT ANIMATION SYSTEM
+                       Modes: eco (1,200) | std (1,850) | turbo (3,200) | cryo (3,800)
+                       ========================================================================= */
+                    #mo-hinh-3d-hvac #btn-boost-airflow {
+                        position: relative;
+                        overflow: hidden;
+                        isolation: isolate;
+                        transition: background-color 0.32s ease, border-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease, transform 0.2s ease;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow[data-fan-mode="eco"] {
+                        background: linear-gradient(135deg, rgba(6, 78, 59, 0.52), rgba(15, 23, 42, 0.92));
+                        border-color: rgba(52, 211, 153, 0.52);
+                        color: #a7f3d0;
+                        box-shadow: 0 0 18px rgba(16, 185, 129, 0.18), inset 0 0 12px rgba(52, 211, 153, 0.08);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow[data-fan-mode="std"] {
+                        background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(12, 74, 110, 0.42));
+                        border-color: rgba(56, 189, 248, 0.42);
+                        color: #bae6fd;
+                        box-shadow: 0 0 16px rgba(56, 189, 248, 0.14);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow[data-fan-mode="turbo"] {
+                        background: linear-gradient(135deg, rgba(3, 105, 161, 0.52), rgba(30, 58, 138, 0.58));
+                        border-color: rgba(56, 189, 248, 0.88);
+                        color: #f0f9ff;
+                        box-shadow: 0 0 24px rgba(56, 189, 248, 0.38), inset 0 0 14px rgba(56, 189, 248, 0.22);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow[data-fan-mode="cryo"] {
+                        background: linear-gradient(135deg, rgba(22, 78, 99, 0.65), rgba(49, 46, 129, 0.58), rgba(14, 116, 144, 0.62));
+                        border-color: rgba(186, 230, 253, 0.92);
+                        color: #ffffff;
+                        box-shadow: 0 0 28px rgba(165, 243, 252, 0.42), inset 0 0 16px rgba(224, 242, 254, 0.28);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow .mode-btn-fx {
+                        position: absolute;
+                        inset: 0;
+                        pointer-events: none;
+                        z-index: 0;
+                        opacity: 0;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow .mode-btn-icon {
+                        position: relative;
+                        z-index: 1;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        width: 16px;
+                        height: 16px;
+                        flex-shrink: 0;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow #boost-btn-text {
+                        position: relative;
+                        z-index: 1;
+                        display: inline-block;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow .mode-dots {
+                        position: relative;
+                        z-index: 1;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 3px;
+                        margin-left: 4px;
+                        padding-left: 6px;
+                        border-left: 1px solid rgba(148, 163, 184, 0.28);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow .mode-dots i {
+                        display: block;
+                        width: 5px;
+                        height: 5px;
+                        border-radius: 999px;
+                        background: rgba(148, 163, 184, 0.35);
+                        transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow .mode-dots i.active {
+                        transform: scale(1.35);
+                        background: currentColor;
+                        box-shadow: 0 0 8px currentColor;
+                    }
+
+                    /* Button Animation 1: ECO — Soft Bio-Ripple Wave & Swaying Leaf */
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-eco {
+                        animation: hvacBtnEcoBreath 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-eco .mode-btn-fx {
+                        background: radial-gradient(circle at 16px 50%, rgba(52, 211, 153, 0.55) 0%, rgba(16, 185, 129, 0.18) 45%, transparent 72%);
+                        animation: hvacBtnEcoRipple 0.75s ease-out forwards;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-eco .mode-btn-icon {
+                        animation: hvacIconEcoLeaf 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-eco #boost-btn-text {
+                        animation: hvacTextSoftRise 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+
+                    /* Button Animation 2: STANDARD — Blueprint Laser Scan & 360° Calibration Lock */
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-std {
+                        animation: hvacBtnStdLock 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-std .mode-btn-fx {
+                        background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.12) 38%, rgba(224, 242, 254, 0.85) 50%, rgba(56, 189, 248, 0.12) 62%, transparent 100%);
+                        animation: hvacBtnStdLaser 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-std .mode-btn-icon {
+                        animation: hvacIconStdSpinLock 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-std #boost-btn-text {
+                        animation: hvacTextCalibSnap 0.42s ease-out;
+                    }
+
+                    /* Button Animation 3: TURBO — High-Voltage Jolt & Supersonic Speed Streak */
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-turbo {
+                        animation: hvacBtnTurboJolt 0.52s linear;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-turbo .mode-btn-fx {
+                        background: repeating-linear-gradient(-55deg, transparent 0px, transparent 10px, rgba(125, 211, 252, 0.42) 10px, rgba(255, 255, 255, 0.85) 14px, transparent 18px);
+                        animation: hvacBtnTurboStreak 0.55s ease-out forwards;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-turbo .mode-btn-icon {
+                        animation: hvacIconTurboStrike 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-turbo #boost-btn-text {
+                        animation: hvacTextTurboSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+                    }
+
+                    /* Button Animation 4: CRYO — Sub-Zero Frost Rim Freeze & Crystal Shimmer */
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-cryo {
+                        animation: hvacBtnCryoFreeze 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-cryo .mode-btn-fx {
+                        background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(165, 243, 252, 0.48) 38%, rgba(129, 140, 248, 0.25) 70%, transparent 100%);
+                        box-shadow: inset 0 0 18px #e0f2fe;
+                        animation: hvacBtnCryoCrystallize 0.82s ease-out forwards;
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-cryo .mode-btn-icon {
+                        animation: hvacIconCryoSnap 0.78s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    }
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-cryo #boost-btn-text {
+                        animation: hvacTextCryoShimmer 0.65s ease-out;
+                    }
+
+                    @keyframes hvacBtnEcoBreath {
+                        0% { transform: scale(0.96); }
+                        45% { transform: scale(1.04); box-shadow: 0 0 28px rgba(52, 211, 153, 0.55); }
+                        100% { transform: scale(1); }
+                    }
+                    @keyframes hvacBtnEcoRipple {
+                        0% { opacity: 0.95; transform: scaleX(0.25); transform-origin: left center; }
+                        100% { opacity: 0; transform: scaleX(2.2); transform-origin: left center; }
+                    }
+                    @keyframes hvacIconEcoLeaf {
+                        0% { transform: rotate(-28deg) scale(0.75); }
+                        50% { transform: rotate(18deg) scale(1.22); }
+                        100% { transform: rotate(0deg) scale(1); }
+                    }
+                    @keyframes hvacTextSoftRise {
+                        0% { opacity: 0; transform: translateY(7px); }
+                        100% { opacity: 1; transform: translateY(0); }
+                    }
+                    @keyframes hvacBtnStdLock {
+                        0% { transform: scale(0.97); border-color: #ffffff; }
+                        40% { transform: scale(1.025); box-shadow: 0 0 24px rgba(56, 189, 248, 0.65); }
+                        100% { transform: scale(1); }
+                    }
+                    @keyframes hvacBtnStdLaser {
+                        0% { opacity: 1; transform: translateX(-110%); }
+                        100% { opacity: 0; transform: translateX(110%); }
+                    }
+                    @keyframes hvacIconStdSpinLock {
+                        0% { transform: rotate(0deg) scale(0.8); }
+                        75% { transform: rotate(375deg) scale(1.12); }
+                        100% { transform: rotate(360deg) scale(1); }
+                    }
+                    @keyframes hvacTextCalibSnap {
+                        0% { opacity: 0.2; letter-spacing: 0.08em; }
+                        100% { opacity: 1; letter-spacing: normal; }
+                    }
+                    @keyframes hvacBtnTurboJolt {
+                        0%, 100% { transform: translate(0, 0) scale(1); }
+                        15% { transform: translate(-3px, 1px) scale(1.05); box-shadow: 0 0 36px rgba(56, 189, 248, 0.95); }
+                        30% { transform: translate(3px, -1.5px) scale(1.04); }
+                        45% { transform: translate(-2px, -1px) scale(1.03); }
+                        65% { transform: translate(2px, 1px) scale(1.01); }
+                    }
+                    @keyframes hvacBtnTurboStreak {
+                        0% { opacity: 0.95; transform: translateX(-80%) skewX(-18deg); }
+                        100% { opacity: 0; transform: translateX(90%) skewX(-18deg); }
+                    }
+                    @keyframes hvacIconTurboStrike {
+                        0% { transform: scale(0.6) translateY(-5px); filter: drop-shadow(0 0 12px #fff); }
+                        40% { transform: scale(1.42) rotate(-12deg); filter: drop-shadow(0 0 14px #38bdf8); }
+                        70% { transform: scale(0.92) rotate(8deg); }
+                        100% { transform: scale(1) rotate(0deg); }
+                    }
+                    @keyframes hvacTextTurboSlide {
+                        0% { opacity: 0; transform: translateX(-12px) skewX(-12deg); }
+                        100% { opacity: 1; transform: translateX(0) skewX(0deg); }
+                    }
+                    @keyframes hvacBtnCryoFreeze {
+                        0% { transform: scale(0.95); filter: brightness(1.65); }
+                        45% { transform: scale(1.045); box-shadow: 0 0 36px rgba(224, 242, 254, 0.9), inset 0 0 20px rgba(255, 255, 255, 0.65); }
+                        100% { transform: scale(1); filter: brightness(1); }
+                    }
+                    @keyframes hvacBtnCryoCrystallize {
+                        0% { opacity: 1; transform: scale(0.65); }
+                        50% { opacity: 0.85; transform: scale(1.15); }
+                        100% { opacity: 0; transform: scale(1.35); }
+                    }
+                    @keyframes hvacIconCryoSnap {
+                        0% { transform: rotate(-120deg) scale(0.5); filter: drop-shadow(0 0 14px #fff); }
+                        60% { transform: rotate(15deg) scale(1.3); filter: drop-shadow(0 0 12px #bae6fd); }
+                        100% { transform: rotate(0deg) scale(1); }
+                    }
+                    @keyframes hvacTextCryoShimmer {
+                        0% { opacity: 0; transform: scale(1.08); text-shadow: 0 0 16px #ffffff, 0 0 28px #38bdf8; }
+                        100% { opacity: 1; transform: scale(1); text-shadow: none; }
+                    }
+
+                    /* 3D Viewport HUD Mode FX Overlay (#hvac3d-mode-fx) */
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx {
+                        position: absolute;
+                        inset: 0;
+                        z-index: 22;
+                        pointer-events: none;
+                        overflow: hidden;
+                    }
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx .mode-fx-layer {
+                        position: absolute;
+                        inset: 0;
+                        opacity: 0;
+                        pointer-events: none;
+                    }
+                    /* Viewport FX 1: ECO Bio-Laminar Aura */
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx.fx-eco .mode-fx-eco {
+                        background: radial-gradient(circle at 50% 54%, rgba(16, 185, 129, 0.24) 0%, rgba(52, 211, 153, 0.10) 36%, transparent 68%);
+                        animation: hvacVpEcoWave 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                    }
+                    /* Viewport FX 2: STD Blueprint Laser Scanline */
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx.fx-std .mode-fx-std {
+                        inset: -10% 0 auto 0;
+                        height: 68px;
+                        background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.18) 78%, rgba(224, 242, 254, 0.88) 96%, rgba(56, 189, 248, 0.65) 100%);
+                        box-shadow: 0 4px 20px rgba(56, 189, 248, 0.55);
+                        animation: hvacVpStdScan 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                    }
+                    /* Viewport FX 3: TURBO Supersonic Shockwave + Wind Streaks */
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx.fx-turbo .mode-fx-turbo {
+                        left: 50%;
+                        top: 50%;
+                        right: auto;
+                        bottom: auto;
+                        width: 160px;
+                        height: 160px;
+                        margin: -80px 0 0 -80px;
+                        border-radius: 9999px;
+                        border: 2.5px solid rgba(125, 211, 252, 0.92);
+                        box-shadow: 0 0 35px rgba(56, 189, 248, 0.85), inset 0 0 24px rgba(255, 255, 255, 0.65);
+                        animation: hvacVpTurboShock 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+                    }
+                    /* Viewport FX 4: CRYO Sub-Zero Frost Rim Crystallization */
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx.fx-cryo .mode-fx-cryo {
+                        box-shadow: inset 0 0 68px rgba(186, 230, 253, 0.52), inset 0 0 22px rgba(255, 255, 255, 0.65);
+                        background:
+                            radial-gradient(circle at 0% 0%, rgba(224, 242, 254, 0.42) 0%, transparent 32%),
+                            radial-gradient(circle at 100% 0%, rgba(165, 243, 252, 0.42) 0%, transparent 32%),
+                            radial-gradient(circle at 0% 100%, rgba(165, 243, 252, 0.42) 0%, transparent 32%),
+                            radial-gradient(circle at 100% 100%, rgba(224, 242, 254, 0.42) 0%, transparent 32%);
+                        animation: hvacVpCryoFrost 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                    }
+                    /* Floating HUD Mode Toast Pill */
+                    #mo-hinh-3d-hvac #hvac3d-mode-toast {
+                        position: absolute;
+                        top: 12px;
+                        right: 16px;
+                        padding: 5px 12px;
+                        border-radius: 9999px;
+                        font-size: 10.5px;
+                        font-weight: 700;
+                        letter-spacing: 0.06em;
+                        backdrop-filter: blur(10px);
+                        -webkit-backdrop-filter: blur(10px);
+                        opacity: 0;
+                        transform: translateY(-8px) scale(0.94);
+                        transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+                    #mo-hinh-3d-hvac #hvac3d-mode-toast.is-shown {
+                        opacity: 1;
+                        transform: translateY(0) scale(1);
+                    }
+                    @keyframes hvacVpEcoWave {
+                        0% { opacity: 0; transform: scale(0.45); }
+                        35% { opacity: 1; }
+                        100% { opacity: 0; transform: scale(1.65); }
+                    }
+                    @keyframes hvacVpStdScan {
+                        0% { opacity: 0; transform: translateY(-40px); }
+                        15% { opacity: 0.95; }
+                        85% { opacity: 0.85; }
+                        100% { opacity: 0; transform: translateY(520px); }
+                    }
+                    @keyframes hvacVpTurboShock {
+                        0% { opacity: 1; transform: scale(0.25); }
+                        100% { opacity: 0; transform: scale(4.4); }
+                    }
+                    @keyframes hvacVpCryoFrost {
+                        0% { opacity: 0; transform: scale(1.04); }
+                        28% { opacity: 1; transform: scale(1); }
+                        100% { opacity: 0; transform: scale(1); }
+                    }
                 </style>
 
                 <!-- Section Heading harmonized with HVAC Toolkit -->
@@ -1803,7 +2113,16 @@ window.hvacSetIcon = function(id, name) {
                             </div>
 
                             <!-- Vùng chứa Canvas Three.js (Alpha: true) -->
-                            <div id="canvas-container" title="Click để Bung hoặc Đóng cụm chi tiết AHU • Di chuột để xoay góc nhìn 3D • Double-Click để bật Turbo"></div>
+                            <div id="canvas-container" title="Click để Bung hoặc Đóng cụm chi tiết AHU • Di chuột để xoay góc nhìn 3D • Double-Click để chuyển Chế độ quạt"></div>
+
+                            <!-- Lớp hiệu ứng chuyển đổi 4 chế độ (Eco / Std / Turbo / Cryo) -->
+                            <div id="hvac3d-mode-fx" aria-hidden="true">
+                                <div class="mode-fx-layer mode-fx-eco"></div>
+                                <div class="mode-fx-layer mode-fx-std"></div>
+                                <div class="mode-fx-layer mode-fx-turbo"></div>
+                                <div class="mode-fx-layer mode-fx-cryo"></div>
+                                <div id="hvac3d-mode-toast" class="font-mono-tech"></div>
+                            </div>
 
                             <!-- SVG Leader Lines nối từ tâm từng cụm 3D tới nhãn MEP -->
                             <svg id="cad-leader-svg" aria-hidden="true">
@@ -1918,11 +2237,16 @@ window.hvacSetIcon = function(id, name) {
                                     <span id="explode-btn-text">Bung Cụm Chi Tiết (Exploded View)</span>
                                 </button>
 
-                                <button id="btn-boost-airflow" type="button" class="pop-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/30 active:scale-95 transition flex items-center gap-1.5">
-                                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                    </svg>
-                                    <span id="boost-btn-text">Tăng Tốc Quạt EC (Turbo)</span>
+                                <button id="btn-boost-airflow" type="button" data-fan-mode="std" class="pop-btn px-3.5 py-2 rounded-xl text-xs font-semibold border active:scale-95 flex items-center gap-1.5" title="Bấm để chuyển đổi 4 chế độ vận hành quạt EC (Eco → Tiêu Chuẩn → Turbo → Cryo)">
+                                    <span class="mode-btn-fx" aria-hidden="true"></span>
+                                    <span id="boost-btn-icon" class="mode-btn-icon" aria-hidden="true">
+                                        <svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="3" stroke-width="2"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3c2.2 0 3.5 1.8 2.8 3.8L13.5 9m8.5 3c0 2.2-1.8 3.5-3.8 2.8L15 13.5M12 21c-2.2 0-3.5-1.8-2.8-3.8L10.5 15M3 12c0-2.2 1.8-3.5 3.8-2.8L9 10.5"/>
+                                        </svg>
+                                    </span>
+                                    <span id="boost-btn-text">Chế Độ: Tiêu Chuẩn 1,850 RPM</span>
+                                    <span id="boost-mode-dots" class="mode-dots" aria-hidden="true"><i></i><i class="active"></i><i></i><i></i></span>
                                 </button>
                             </div>
                         </div>
@@ -9610,11 +9934,16 @@ return c1+c2+c3+c4; })()
         #hvacScrollTopBtn.is-thrust .jet-turbine{animation-duration:.1s}
         #hvacScrollTopBtn.is-thrust .jet-flame{opacity:1;transform:scaleY(1.18);filter:drop-shadow(0 0 18px rgba(251,146,60,1))}
 
-        /* Phase 3 - Supersonic Liftoff */
-        #hvacScrollTopBtn.is-flying .jet-craft{transform:translate3d(0,calc(var(--jet-dist,110vh) * -1),0) scale(.9);transition:transform .78s cubic-bezier(.52,0,.88,.32)}
+        /* Phase 3 - Supersonic Liftoff (transform driven in 1:1 rAF lockstep with page scroll) */
+        #hvacScrollTopBtn.is-flying .jet-craft{transition:none !important;will-change:transform}
         #hvacScrollTopBtn.is-flying .jet-body{animation:none}
-        #hvacScrollTopBtn.is-flying .jet-flame{transform:scaleY(1.85)}
-        #hvacScrollTopBtn.is-flying .jet-trail{opacity:1;transform:scaleY(1);transition:transform .5s cubic-bezier(.2,.8,.3,1) .02s,opacity .14s ease}
+        #hvacScrollTopBtn.is-flying .jet-flame{opacity:1;transform:scaleY(1.85)}
+        #hvacScrollTopBtn.is-flying .jet-trail{opacity:1;transform:scaleY(1);transition:transform .38s cubic-bezier(.2,.8,.3,1),opacity .14s ease}
+
+        /* Bypass html.scroll-smooth & hover/reveal repaints during supersonic ascent for 0-jank lockstep */
+        html.is-jet-scrolling,html.is-jet-scrolling body{scroll-behavior:auto !important}
+        html.is-jet-scrolling body>*:not(#hvacScrollTopBtn):not(#hvacJetFx){pointer-events:none !important}
+        html.is-jet-scrolling .slay-reveal,html.is-jet-scrolling .slay-reveal-child{transition:none !important;filter:none !important}
 
         /* Cooldown / return */
         #hvacScrollTopBtn.is-landing .jet-craft{animation:hvacJetLand .55s cubic-bezier(.16,1,.3,1)}
@@ -9727,13 +10056,14 @@ return c1+c2+c3+c4; })()
         var btn = document.getElementById('hvacScrollTopBtn');
         if (!btn) return;
         var craft = btn.querySelector('.jet-craft');
+        var trailEl = btn.querySelector('.jet-trail');
         var ticking = false, launching = false, timers = [];
-        var scrollTimer = null, trailTimer = null;
+        var flightRaf = null;
         var fx = null, audioCtx = null, noiseBuf = null;
         var canFx = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
         var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
         var lite = mq('(pointer: coarse)') || mq('(max-width: 640px)') || mq('(prefers-reduced-motion: reduce)');
-        var T_THRUST = 300, T_LIFT = 520, T_FLIGHT = 780;
+        var T_THRUST = 110, T_LIFT = 210;
 
         /* ---------- Multilingual tooltip ---------- */
         var titles = {
@@ -9817,21 +10147,6 @@ return c1+c2+c3+c4; })()
                 { transform: 'scale(1.55)', opacity: 0 }
             ], 600, 'ease-out');
         }
-        function stopTrail() { if (trailTimer !== null) { clearInterval(trailTimer); trailTimer = null; } }
-        function startTrail() {
-            stopTrail();
-            var end = Date.now() + T_FLIGHT;
-            trailTimer = setInterval(function () {
-                var r = craft.getBoundingClientRect();
-                if (Date.now() > end || r.bottom < -30) { stopTrail(); return; }
-                var cx = r.left + r.width / 2, cy = r.bottom + 12;
-                particle('jet-smoke', cx + rand(-5, 5), cy, rand(13, 24), [
-                    { transform: 'translate(0,0) scale(.45)', opacity: 0.85 },
-                    { transform: 'translate(' + rand(-26, 26) + 'px,' + rand(20, 52) + 'px) scale(' + rand(2.2, 3.2) + ')', opacity: 0 }
-                ], rand(620, 960), 'ease-out');
-                if (Math.random() < 0.75) sparks(2, cx, cy, 36);
-            }, lite ? 85 : 52);
-        }
 
         /* ---------- Jet engine sound (Web Audio API, synthesized, plays on click only) ---------- */
         function playJetSound() {
@@ -9893,38 +10208,54 @@ return c1+c2+c3+c4; })()
             } catch (e) {}
         }
 
-        /* ---------- Frame-by-frame 60 FPS smooth scroll (easeInOutCubic) ---------- */
-        function cancelSmoothScroll() {
-            if (scrollTimer !== null) { clearInterval(scrollTimer); scrollTimer = null; }
-        }
-        function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-        function smoothScrollToTop(duration) {
-            cancelSmoothScroll();
-            var startPosition = getTop();
-            if (startPosition <= 0) return;
-            var dur = duration || Math.min(1150, Math.max(720, Math.floor(Math.sqrt(startPosition) * 12)));
-            var startTime = performance.now();
-            scrollTimer = setInterval(function () {
-                var elapsed = performance.now() - startTime;
-                var progress = Math.min(elapsed / dur, 1);
-                var nextY = Math.round(startPosition * (1 - easeInOutCubic(progress)));
-                window.scrollTo(0, nextY);
-                if (progress >= 1) {
-                    cancelSmoothScroll();
-                    window.scrollTo(0, 0);
+        /* ---------- Unified VSync rAF Flight + Scroll Engine (1:1 Lockstep) ---------- */
+        function makeCubicBezier(x1, y1, x2, y2) {
+            var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+            var cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+            function sampleX(t) { return ((ax * t + bx) * t + cx) * t; }
+            function sampleDX(t) { return (3 * ax * t + 2 * bx) * t + cx; }
+            function sampleY(t) { return ((ay * t + by) * t + cy) * t; }
+            return function (x) {
+                if (x <= 0) return 0;
+                if (x >= 1) return 1;
+                var t = x;
+                for (var i = 0; i < 6; i++) {
+                    var err = sampleX(t) - x;
+                    if (Math.abs(err) < 1e-5) break;
+                    var d = sampleDX(t);
+                    if (Math.abs(d) < 1e-6) break;
+                    t -= err / d;
                 }
-            }, 16);
+                return sampleY(Math.max(0, Math.min(1, t)));
+            };
         }
-        window.addEventListener('wheel', cancelSmoothScroll, { passive: true });
-        window.addEventListener('touchmove', cancelSmoothScroll, { passive: true });
+        /* Smooth rocket thrust acceleration (0->30%), supersonic climb, zero-jerk cushioned arrival */
+        var jetEase = makeCubicBezier(0.32, 0.0, 0.15, 1.0);
 
-        /* ---------- Jet Engine Launch sequence ---------- */
+        function setScrollInstant(y) {
+            try {
+                window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+            } catch (e) {
+                window.scrollTo(0, y);
+            }
+        }
+
+        function cancelFlightLoop() {
+            if (flightRaf !== null) {
+                cancelAnimationFrame(flightRaf);
+                flightRaf = null;
+            }
+            document.documentElement.classList.remove('is-jet-scrolling');
+        }
+
         function finishLaunch() {
             for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
             timers = [];
-            stopTrail();
+            cancelFlightLoop();
             btn.classList.add('is-resetting');
             btn.classList.remove('is-visible', 'is-launching', 'is-igniting', 'is-thrust', 'is-flying', 'is-landing');
+            if (craft) craft.style.transform = '';
+            if (trailEl) trailEl.style.opacity = '';
             void btn.offsetWidth;
             btn.classList.remove('is-resetting');
             launching = false;
@@ -9933,45 +10264,120 @@ return c1+c2+c3+c4; })()
                 later(function () { btn.classList.remove('is-landing'); }, 600);
             }
         }
+
+        function abortByUser() {
+            if (!launching) return;
+            finishLaunch();
+        }
+        window.addEventListener('wheel', abortByUser, { passive: true });
+        window.addEventListener('touchstart', abortByUser, { passive: true });
+
+        function startSynchronizedAscent(startCx, startNozzleY, startRectTop, startRectH) {
+            cancelFlightLoop();
+            var startScrollY = getTop();
+            if (startScrollY <= 0) {
+                finishLaunch();
+                return;
+            }
+            document.documentElement.classList.add('is-jet-scrolling');
+            document.body.classList.add('is-scrolling');
+
+            var flightDur = lite
+                ? 680
+                : Math.min(900, Math.max(600, Math.round(400 + Math.sqrt(startScrollY) * 4.6)));
+            var distToTopEdge = Math.max(120, startRectTop + startRectH * 0.35);
+            var exitCarryPx = startRectH + 95;
+            var trailInterval = lite ? 95 : 64;
+            var startTs = null, lastTrailTs = 0;
+
+            function step(now) {
+                if (!launching) return;
+                if (startTs === null) {
+                    startTs = now;
+                    lastTrailTs = now;
+                    startScrollY = getTop();
+                }
+                var rawT = Math.min(1, Math.max(0, (now - startTs) / flightDur));
+                var p = jetEase(rawT);
+
+                /* 1. Move page in exact VSync lockstep */
+                var nextScrollY = rawT >= 1 ? 0 : Math.round(startScrollY * (1 - p));
+                setScrollInstant(nextScrollY);
+
+                /* 2. Move jet on exact same progress curve + smooth top-bezel exit carry */
+                if (craft) {
+                    var jetOffset = distToTopEdge * p + exitCarryPx * (rawT * rawT * rawT);
+                    var scale = 1 - 0.1 * p;
+                    craft.style.transform = 'translate3d(0,' + (-jetOffset).toFixed(2) + 'px,0) scale(' + scale.toFixed(3) + ')';
+
+                    if (trailEl && rawT > 0.8) {
+                        trailEl.style.opacity = String(Math.max(0, 1 - (rawT - 0.8) / 0.2).toFixed(2));
+                    }
+
+                    /* 3. Zero-layout-thrashing exhaust particles using mathematical coordinates */
+                    if (canFx && fx && (now - lastTrailTs >= trailInterval)) {
+                        var curNozzleY = startNozzleY - jetOffset;
+                        if (curNozzleY > -20 && fx.childElementCount < 72) {
+                            lastTrailTs = now;
+                            particle('jet-smoke', startCx + rand(-4, 4), curNozzleY, rand(12, 21), [
+                                { transform: 'translate3d(0,0,0) scale(.45)', opacity: 0.8 },
+                                { transform: 'translate3d(' + rand(-22, 22).toFixed(1) + 'px,' + rand(18, 44).toFixed(1) + 'px,0) scale(' + rand(2.0, 2.8).toFixed(2) + ')', opacity: 0 }
+                            ], rand(480, 760), 'ease-out');
+                            if (!lite && Math.random() < 0.65) sparks(1, startCx, curNozzleY, 28);
+                        }
+                    }
+                }
+
+                if (rawT < 1) {
+                    flightRaf = requestAnimationFrame(step);
+                } else {
+                    flightRaf = null;
+                    setScrollInstant(0);
+                    later(finishLaunch, 60);
+                }
+            }
+
+            flightRaf = requestAnimationFrame(step);
+        }
+
         function launch() {
             if (launching) return;
+            if (getTop() <= 0) return;
             launching = true;
             for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
             timers = [];
             btn.classList.remove('is-landing');
-            cancelSmoothScroll();
-            var scrollDur = Math.min(1150, Math.max(750, Math.floor(Math.sqrt(getTop()) * 12)));
+            cancelFlightLoop();
+            document.body.classList.add('is-scrolling');
             playJetSound();
             btn.classList.add('is-launching');
+            var r = btn.getBoundingClientRect();
+            var cx = r.left + r.width / 2, cy = r.top + r.height / 2, py = r.bottom + 4;
+            var rTop = r.top, rH = r.height;
             if (!canFx) {
-                smoothScrollToTop(scrollDur);
-                later(finishLaunch, scrollDur + 150);
+                btn.classList.add('is-flying');
+                startSynchronizedAscent(cx, py + 8, rTop, rH);
                 return;
             }
             ensureFx();
-            var r = btn.getBoundingClientRect();
-            var cx = r.left + r.width / 2, cy = r.top + r.height / 2, py = r.bottom + 4;
-            craft.style.setProperty('--jet-dist', Math.ceil(r.bottom + 180) + 'px');
             btn.classList.add('is-igniting');
             shockwave(cx, cy, 2.2);
-            sparks(cnt(7), cx, py, 38);
-            smoke(cnt(5), cx, py);
+            sparks(cnt(6), cx, py, 36);
+            smoke(cnt(4), cx, py);
             later(function () {
                 btn.classList.add('is-thrust');
                 flash(cx, py);
-                smoke(cnt(11), cx, py);
-                sparks(cnt(14), cx, py, 80);
+                smoke(cnt(8), cx, py);
+                sparks(cnt(10), cx, py, 72);
             }, T_THRUST);
             later(function () {
                 btn.classList.add('is-flying');
-                smoothScrollToTop(scrollDur);
-                shockwave(cx, cy, 3.1);
+                shockwave(cx, cy, 2.9);
                 flash(cx, py);
-                smoke(cnt(15), cx, py);
-                sparks(cnt(18), cx, py, 100);
-                startTrail();
+                smoke(cnt(10), cx, py);
+                sparks(cnt(12), cx, py, 88);
+                startSynchronizedAscent(cx, py + 8, rTop, rH);
             }, T_LIFT);
-            later(finishLaunch, T_LIFT + Math.max(T_FLIGHT, scrollDur) + 160);
         }
 
         /* ---------- Show / hide on scroll ---------- */
@@ -10038,8 +10444,16 @@ return c1+c2+c3+c4; })()
                 audioOff: 'Âm thanh: TẮT',
                 explodeOpen: 'Bung Cụm Chi Tiết (Exploded View)',
                 explodeClose: 'Đóng Cụm Thiết Bị (Assemble)',
-                turboOff: 'Tăng Tốc Quạt EC (Turbo)',
+                turboOff: 'Chế Độ: Tiêu Chuẩn 1,850 RPM',
                 turboOn: 'Chế Độ: Turbo 3,200 RPM',
+                modeEco: 'Chế Độ: Eco 1,200 RPM',
+                modeStd: 'Chế Độ: Tiêu Chuẩn 1,850 RPM',
+                modeTurbo: 'Chế Độ: Turbo 3,200 RPM',
+                modeCryo: 'Chế Độ: Cấp Lạnh Sâu Cryo 3,800 RPM',
+                toastEco: '🌿 ECO LAMINAR • 1,200 RPM • 16.5°C',
+                toastStd: '🌀 TIÊU CHUẨN ASHRAE • 1,850 RPM • 14.0°C',
+                toastTurbo: '⚡ TURBO BOOST • 3,200 RPM • 12.2°C',
+                toastCryo: '❄️ CRYO CẤP LẠNH SÂU • 3,800 RPM • 7.5°C',
                 cadTitle0: 'KHOANG LỌC SƠ CẤP G4 & LỌC TÚI F8',
                 cad0: 'Khung nhôm định hình 50mm • Chênh áp ΔP: 85 Pa',
                 cadTitle1: 'KHOANG DÀN LẠNH CHILLER & VỎ PANEL PU',
@@ -10089,8 +10503,16 @@ return c1+c2+c3+c4; })()
                 audioOff: 'Audio: OFF',
                 explodeOpen: 'Explode Assembly (Exploded View)',
                 explodeClose: 'Assemble Unit (Close)',
-                turboOff: 'Boost EC Fan (Turbo)',
+                turboOff: 'Mode: Standard 1,850 RPM',
                 turboOn: 'Mode: Turbo 3,200 RPM',
+                modeEco: 'Mode: Eco 1,200 RPM',
+                modeStd: 'Mode: Standard 1,850 RPM',
+                modeTurbo: 'Mode: Turbo 3,200 RPM',
+                modeCryo: 'Mode: Deep Cryo 3,800 RPM',
+                toastEco: '🌿 ECO LAMINAR • 1,200 RPM • 16.5°C',
+                toastStd: '🌀 STANDARD CALIBRATED • 1,850 RPM • 14.0°C',
+                toastTurbo: '⚡ TURBO OVERDRIVE • 3,200 RPM • 12.2°C',
+                toastCryo: '❄️ DEEP CRYO BLAST • 3,800 RPM • 7.5°C',
                 cadTitle0: 'G4 PRE-FILTER & F8 POCKET BAG CHAMBER',
                 cad0: '50mm Penta-Post Frame • Pressure Drop ΔP: 85 Pa',
                 cadTitle1: 'CHILLED WATER COIL & 50MM PU CASING',
@@ -10140,8 +10562,16 @@ return c1+c2+c3+c4; })()
                 audioOff: '音效：关闭',
                 explodeOpen: '分解组件 (Exploded View)',
                 explodeClose: '合拢组件 (Assemble)',
-                turboOff: 'EC 风机加速 (Turbo)',
+                turboOff: '模式：标准 1,850 RPM',
                 turboOn: '模式：涡轮 3,200 RPM',
+                modeEco: '模式：节能 Eco 1,200 RPM',
+                modeStd: '模式：标准 1,850 RPM',
+                modeTurbo: '模式：涡轮 3,200 RPM',
+                modeCryo: '模式：深冷 Cryo 3,800 RPM',
+                toastEco: '🌿 节能层流模式 • 1,200 RPM • 16.5°C',
+                toastStd: '🌀 标准设计工况 • 1,850 RPM • 14.0°C',
+                toastTurbo: '⚡ 涡轮增压模式 • 3,200 RPM • 12.2°C',
+                toastCryo: '❄️ 极速深冷模式 • 3,800 RPM • 7.5°C',
                 cadTitle0: 'G4 初效与 F8 中效袋式过滤段',
                 cad0: '50mm 断桥铝型材框架 • 压差 ΔP: 85 Pa',
                 cadTitle1: '冷水表冷器段与 PU 保温箱体',
@@ -10191,8 +10621,16 @@ return c1+c2+c3+c4; })()
                 audioOff: 'サウンド: OFF',
                 explodeOpen: 'ユニット分解 (Exploded View)',
                 explodeClose: 'ユニット組立 (Assemble)',
-                turboOff: 'ECファン加速 (Turbo)',
+                turboOff: 'モード: 標準 1,850 RPM',
                 turboOn: 'モード: ターボ 3,200 RPM',
+                modeEco: 'モード: エコ 1,200 RPM',
+                modeStd: 'モード: 標準 1,850 RPM',
+                modeTurbo: 'モード: ターボ 3,200 RPM',
+                modeCryo: 'モード: 急冷クライオ 3,800 RPM',
+                toastEco: '🌿 エコ層流モード • 1,200 RPM • 16.5°C',
+                toastStd: '🌀 標準設計モード • 1,850 RPM • 14.0°C',
+                toastTurbo: '⚡ ターボ加速モード • 3,200 RPM • 12.2°C',
+                toastCryo: '❄️ 急冷クライオ • 3,800 RPM • 7.5°C',
                 cadTitle0: 'G4 プレフィルタ＆F8 ポケットフィルタ室',
                 cad0: '50mm アルミ押出フレーム • 差圧 ΔP: 85 Pa',
                 cadTitle1: '冷水コイル室＆50mm PU 断熱パネル筐体',
@@ -10226,6 +10664,7 @@ return c1+c2+c3+c4; })()
         var uiStateRef = {
             isExploded: false,
             isTurbo: false,
+            fanMode: 1,
             labelMode: 'auto',
             bgState: 0,
             isMuted: true
@@ -10259,7 +10698,9 @@ return c1+c2+c3+c4; })()
             setTxt('hvac3d-leg-supply', dict.legSupply);
             setTxt('audio-btn-text', uiStateRef.isMuted ? dict.audioOff : dict.audioOn);
             setTxt('explode-btn-text', uiStateRef.isExploded ? dict.explodeClose : dict.explodeOpen);
-            setTxt('boost-btn-text', uiStateRef.isTurbo ? dict.turboOn : dict.turboOff);
+            var modeLabelKeys = ['modeEco', 'modeStd', 'modeTurbo', 'modeCryo'];
+            var mKey = modeLabelKeys[uiStateRef.fanMode] || 'modeStd';
+            setTxt('boost-btn-text', dict[mKey] || dict.modeStd);
 
             setTxt('cad-title-0', dict.cadTitle0);
             setTxt('cad-desc-0', dict.cad0);
@@ -11593,9 +12034,11 @@ return c1+c2+c3+c4; })()
             var cloudTexture = createVolumetricMistTexture();
 
             var colorEmerald = new THREE.Color(0x059669);
+            var colorEcoMint = new THREE.Color(0x34d399);
             var colorAquaTrans = new THREE.Color(0x0d9488);
             var colorCyan = new THREE.Color(0x0284c7);
             var colorSoftSky = new THREE.Color(0x38bdf8);
+            var colorCryoIce = new THREE.Color(0xe0f2fe);
             var tempColor = new THREE.Color();
 
             function computeThermodynamicColor(z, zFilter, zAHU, zFan, iceBias, targetColor) {
@@ -11610,6 +12053,12 @@ return c1+c2+c3+c4; })()
                     }
                 } else {
                     targetColor.copy(colorCyan).lerp(colorSoftSky, iceBias * 0.55);
+                    if (simState.ecoIntensity > 0.01) {
+                        targetColor.lerp(colorEcoMint, simState.ecoIntensity * 0.42);
+                    }
+                    if (simState.cryoIntensity > 0.01) {
+                        targetColor.lerp(colorCryoIce, simState.cryoIntensity * (0.45 + iceBias * 0.42));
+                    }
                 }
                 return targetColor;
             }
@@ -11696,7 +12145,8 @@ return c1+c2+c3+c4; })()
                 uniforms: {
                     uTime: { value: 0 },
                     uExplode: { value: 0.0 },
-                    uTurbo: { value: 0.0 }
+                    uTurbo: { value: 0.0 },
+                    uCryo: { value: 0.0 }
                 },
                 vertexShader: [
                     'attribute vec4 aParams1;',
@@ -11784,6 +12234,7 @@ return c1+c2+c3+c4; })()
                     'varying float vSpeed;',
                     'uniform float uTime;',
                     'uniform float uTurbo;',
+                    'uniform float uCryo;',
                     'void main() {',
                     '    float crossDist = abs(vUv.x - 0.5) * 2.0;',
                     '    float radialProfile = pow(max(0.0, 1.0 - crossDist * crossDist), 1.75);',
@@ -11800,6 +12251,7 @@ return c1+c2+c3+c4; })()
                     '    vec3 colTeal    = vec3(0.051, 0.580, 0.533);',
                     '    vec3 colDeepSky = vec3(0.008, 0.518, 0.780);',
                     '    vec3 colSoftSky = vec3(0.220, 0.741, 0.973);',
+                    '    vec3 colCryoIce = vec3(0.820, 0.955, 1.000);',
                     '    vec3 baseColor;',
                     '    if (vTempProgress < 0.28) {',
                     '        baseColor = mix(colEmerald, colTeal, smoothstep(0.12, 0.28, vTempProgress));',
@@ -11808,9 +12260,10 @@ return c1+c2+c3+c4; })()
                     '    } else {',
                     '        float chillCore = smoothstep(0.52, 0.92, vTempProgress);',
                     '        baseColor = mix(colDeepSky, colSoftSky, chillCore * 0.45 * radialProfile);',
+                    '        baseColor = mix(baseColor, colCryoIce, uCryo * (0.55 + 0.35 * radialProfile));',
                     '    }',
-                    '    vec3 tonedColor = baseColor / (baseColor + vec3(0.62));',
-                    '    float alpha = radialProfile * vaporDensity * lengthwiseEnvelope * (0.19 + uTurbo * 0.08);',
+                    '    vec3 tonedColor = baseColor / (baseColor + vec3(0.62 - uCryo * 0.18));',
+                    '    float alpha = radialProfile * vaporDensity * lengthwiseEnvelope * (0.19 + uTurbo * 0.08 + uCryo * 0.06);',
                     '    gl_FragColor = vec4(tonedColor, alpha);',
                     '}'
                 ].join('\n'),
@@ -11926,7 +12379,8 @@ return c1+c2+c3+c4; })()
             var diffuserJetShaderMat = new THREE.ShaderMaterial({
                 uniforms: {
                     uTime: { value: 0 },
-                    uTurbo: { value: 0.0 }
+                    uTurbo: { value: 0.0 },
+                    uCryo: { value: 0.0 }
                 },
                 vertexShader: [
                     'varying vec2 vUv;',
@@ -11944,6 +12398,7 @@ return c1+c2+c3+c4; })()
                     'varying vec2 vUv;',
                     'uniform float uTime;',
                     'uniform float uTurbo;',
+                    'uniform float uCryo;',
                     'void main() {',
                     '    float edgeX = sin(vUv.x * 3.14159265);',
                     '    float fadeY = smoothstep(0.0, 0.18, vUv.y) * (1.0 - smoothstep(0.35, 1.0, vUv.y));',
@@ -11953,8 +12408,10 @@ return c1+c2+c3+c4; })()
                     '    float mistPattern = 0.42 + 0.35 * w1 + 0.20 * w2;',
                     '    vec3 colDeepCyan = vec3(0.008, 0.518, 0.780);',
                     '    vec3 colSoftSky  = vec3(0.220, 0.741, 0.973);',
+                    '    vec3 colCryoIce  = vec3(0.860, 0.965, 1.000);',
                     '    vec3 col = mix(colDeepCyan, colSoftSky, pow(edgeX, 2.0) * 0.45);',
-                    '    float alpha = pow(edgeX, 1.45) * fadeY * mistPattern * (0.14 + uTurbo * 0.07);',
+                    '    col = mix(col, colCryoIce, uCryo * 0.62);',
+                    '    float alpha = pow(edgeX, 1.45) * fadeY * mistPattern * (0.14 + uTurbo * 0.07 + uCryo * 0.06);',
                     '    gl_FragColor = vec4(col, alpha);',
                     '}'
                 ].join('\n'),
@@ -12408,29 +12865,75 @@ return c1+c2+c3+c4; })()
                     }
                 },
 
-                playBoostSFX: function (isBoosting) {
+                playModeSFX: function (modeIdx) {
                     if (!this.isInitialized || this.isMuted || !this.ctx) return;
                     var now = this.ctx.currentTime;
-                    var surgeOsc = this.ctx.createOscillator();
-                    var surgeGain = this.ctx.createGain();
-                    surgeOsc.type = 'sine';
+                    var ctx = this.ctx;
+                    var out = this.masterGain;
 
-                    if (isBoosting) {
-                        surgeOsc.frequency.setValueAtTime(180, now);
-                        surgeOsc.frequency.exponentialRampToValueAtTime(740, now + 0.55);
+                    if (modeIdx === 0) {
+                        /* Mode 0 (Eco): Calm soft harmonic downward breeze chord */
+                        [523.25, 392.0].forEach(function (freq, idx) {
+                            var o = ctx.createOscillator();
+                            var g = ctx.createGain();
+                            o.type = 'sine';
+                            o.frequency.setValueAtTime(freq, now + idx * 0.06);
+                            o.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.52);
+                            g.gain.setValueAtTime(0.001, now + idx * 0.06);
+                            g.gain.linearRampToValueAtTime(0.065, now + idx * 0.06 + 0.08);
+                            g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+                            o.connect(g); g.connect(out);
+                            o.start(now + idx * 0.06); o.stop(now + 0.6);
+                        });
+                    } else if (modeIdx === 1) {
+                        /* Mode 1 (Std): Precision 2-step digital calibration lock */
+                        [440, 659.25].forEach(function (freq, idx) {
+                            var o = ctx.createOscillator();
+                            var g = ctx.createGain();
+                            o.type = 'triangle';
+                            var t0 = now + idx * 0.085;
+                            o.frequency.setValueAtTime(freq, t0);
+                            g.gain.setValueAtTime(0.001, t0);
+                            g.gain.linearRampToValueAtTime(0.075, t0 + 0.02);
+                            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.18);
+                            o.connect(g); g.connect(out);
+                            o.start(t0); o.stop(t0 + 0.2);
+                        });
+                    } else if (modeIdx === 2) {
+                        /* Mode 2 (Turbo): High-energy turbine spool surge */
+                        var surgeOsc = ctx.createOscillator();
+                        var surgeGain = ctx.createGain();
+                        surgeOsc.type = 'sawtooth';
+                        var lp = ctx.createBiquadFilter();
+                        lp.type = 'lowpass';
+                        lp.frequency.setValueAtTime(600, now);
+                        lp.frequency.exponentialRampToValueAtTime(2200, now + 0.48);
+                        surgeOsc.frequency.setValueAtTime(165, now);
+                        surgeOsc.frequency.exponentialRampToValueAtTime(780, now + 0.52);
+                        surgeGain.gain.setValueAtTime(0.001, now);
+                        surgeGain.gain.linearRampToValueAtTime(0.095, now + 0.1);
+                        surgeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+                        surgeOsc.connect(lp); lp.connect(surgeGain); surgeGain.connect(out);
+                        surgeOsc.start(now); surgeOsc.stop(now + 0.6);
                     } else {
-                        surgeOsc.frequency.setValueAtTime(680, now);
-                        surgeOsc.frequency.exponentialRampToValueAtTime(190, now + 0.55);
+                        /* Mode 3 (Cryo): Shimmering sub-zero ice crystal bell harmonics */
+                        [1174.66, 1567.98, 2349.32].forEach(function (freq, idx) {
+                            var o = ctx.createOscillator();
+                            var g = ctx.createGain();
+                            o.type = 'sine';
+                            var t0 = now + idx * 0.045;
+                            o.frequency.setValueAtTime(freq, t0);
+                            o.frequency.exponentialRampToValueAtTime(freq * 1.03, t0 + 0.55);
+                            g.gain.setValueAtTime(0.001, t0);
+                            g.gain.linearRampToValueAtTime(0.055 / (idx + 1), t0 + 0.025);
+                            g.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.65);
+                            o.connect(g); g.connect(out);
+                            o.start(t0); o.stop(t0 + 0.68);
+                        });
                     }
-
-                    surgeGain.gain.setValueAtTime(0.001, now);
-                    surgeGain.gain.linearRampToValueAtTime(0.09, now + 0.12);
-                    surgeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
-
-                    surgeOsc.connect(surgeGain);
-                    surgeGain.connect(this.masterGain);
-                    surgeOsc.start(now);
-                    surgeOsc.stop(now + 0.62);
+                },
+                playBoostSFX: function (isBoosting) {
+                    this.playModeSFX(isBoosting ? 2 : 1);
                 }
             };
 
@@ -12439,15 +12942,145 @@ return c1+c2+c3+c4; })()
              * ------------------------------------------------------------------------ */
             var isExploded = false;
             var isTurbo = false;
+            var fanMode = 1; /* 0: Eco, 1: Standard, 2: Turbo, 3: Cryo */
             var labelMode = 'auto';
             var bgState = 0;
             var targetZoomScalar = 1.0;
+
+            var FAN_MODES = [
+                {
+                    key: 'eco',
+                    labelKey: 'modeEco',
+                    toastKey: 'toastEco',
+                    toastStyle: 'background:rgba(6,78,59,0.85);border:1px solid rgba(52,211,153,0.6);color:#a7f3d0;box-shadow:0 0 20px rgba(16,185,129,0.35);',
+                    fanSpeed: 0.055,
+                    fanSpeedExp: 0.072,
+                    airflow: 0.62,
+                    airflowExp: 0.85,
+                    turbo: 0.0,
+                    cryo: 0.0,
+                    eco: 1.0,
+                    cfm: 1520,
+                    cfmExp: 1920,
+                    vel: 2.6,
+                    velExp: 3.4,
+                    pa: 165,
+                    paExp: 215,
+                    temp: 16.5,
+                    damperAng: 0.56,
+                    iconSvg: '<svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8 2 22m15.5-7H9"/></svg>'
+                },
+                {
+                    key: 'std',
+                    labelKey: 'modeStd',
+                    toastKey: 'toastStd',
+                    toastStyle: 'background:rgba(15,23,42,0.88);border:1px solid rgba(56,189,248,0.55);color:#bae6fd;box-shadow:0 0 20px rgba(56,189,248,0.28);',
+                    fanSpeed: 0.085,
+                    fanSpeedExp: 0.112,
+                    airflow: 1.0,
+                    airflowExp: 1.48,
+                    turbo: 0.0,
+                    cryo: 0.0,
+                    eco: 0.0,
+                    cfm: 2450,
+                    cfmExp: 3120,
+                    vel: 4.2,
+                    velExp: 5.8,
+                    pa: 320,
+                    paExp: 410,
+                    temp: 14.0,
+                    damperAng: 0.42,
+                    iconSvg: '<svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3c2.2 0 3.5 1.8 2.8 3.8L13.5 9m8.5 3c0 2.2-1.8 3.5-3.8 2.8L15 13.5M12 21c-2.2 0-3.5-1.8-2.8-3.8L10.5 15M3 12c0-2.2 1.8-3.5 3.8-2.8L9 10.5"/></svg>'
+                },
+                {
+                    key: 'turbo',
+                    labelKey: 'modeTurbo',
+                    toastKey: 'toastTurbo',
+                    toastStyle: 'background:rgba(12,74,110,0.88);border:1px solid rgba(125,211,252,0.9);color:#ffffff;box-shadow:0 0 26px rgba(56,189,248,0.55);',
+                    fanSpeed: 0.147,
+                    fanSpeedExp: 0.147,
+                    airflow: 2.35,
+                    airflowExp: 2.35,
+                    turbo: 1.0,
+                    cryo: 0.0,
+                    eco: 0.0,
+                    cfm: 4680,
+                    cfmExp: 4680,
+                    vel: 8.6,
+                    velExp: 8.6,
+                    pa: 580,
+                    paExp: 580,
+                    temp: 12.2,
+                    damperAng: 0.06,
+                    iconSvg: '<svg class="w-4 h-4 text-sky-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'
+                },
+                {
+                    key: 'cryo',
+                    labelKey: 'modeCryo',
+                    toastKey: 'toastCryo',
+                    toastStyle: 'background:rgba(22,78,99,0.90);border:1px solid rgba(224,242,254,0.95);color:#ffffff;box-shadow:0 0 30px rgba(165,243,252,0.65);',
+                    fanSpeed: 0.175,
+                    fanSpeedExp: 0.175,
+                    airflow: 2.95,
+                    airflowExp: 2.95,
+                    turbo: 1.32,
+                    cryo: 1.0,
+                    eco: 0.0,
+                    cfm: 5650,
+                    cfmExp: 5650,
+                    vel: 10.4,
+                    velExp: 10.4,
+                    pa: 720,
+                    paExp: 720,
+                    temp: 7.5,
+                    damperAng: 0.0,
+                    iconSvg: '<svg class="w-4 h-4 text-cyan-100" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v20M4.93 6l14.14 12M19.07 6 4.93 18M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>'
+                }
+            ];
+
+            /* 3D Mode Signature FX Meshes (Shock/Scan Rings + Cryo Ice Shards) */
+            var modeFx3DGroup = new THREE.Group();
+            floatGroup.add(modeFx3DGroup);
+
+            var modeRingGeo = new THREE.TorusGeometry(1.15, 0.028, 12, 48);
+            var modeRings3D = [];
+            for (var rI = 0; rI < 3; rI++) {
+                var rMat = new THREE.MeshBasicMaterial({
+                    color: 0x38bdf8,
+                    transparent: true,
+                    opacity: 0,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                var rMesh = new THREE.Mesh(modeRingGeo, rMat);
+                rMesh.visible = false;
+                modeFx3DGroup.add(rMesh);
+                modeRings3D.push(rMesh);
+            }
+
+            var cryoShardGeo = new THREE.OctahedronGeometry(0.085, 0);
+            var cryoShards3D = [];
+            for (var cI = 0; cI < 28; cI++) {
+                var cMat = new THREE.MeshBasicMaterial({
+                    color: cI % 2 === 0 ? 0xe0f2fe : 0x7dd3fc,
+                    transparent: true,
+                    opacity: 0,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                var cMesh = new THREE.Mesh(cryoShardGeo, cMat);
+                cMesh.visible = false;
+                modeFx3DGroup.add(cMesh);
+                cryoShards3D.push(cMesh);
+            }
 
             var simState = {
                 fanSpeed: 0.085,
                 airflowMultiplier: 1.0,
                 explodeProgress: 0.0,
                 turboIntensity: 0.0,
+                cryoIntensity: 0.0,
+                ecoIntensity: 0.0,
                 cfm: 2450,
                 vel: 4.2,
                 pa: 320,
@@ -12456,7 +13089,23 @@ return c1+c2+c3+c4; })()
 
             var targetMouse = { x: 0, y: 0 };
             var currentMouse = { x: 0, y: 0 };
+            var isPointerInside = false;
             var pointerDownPos = { x: 0, y: 0 };
+            var cachedContainerRect = null;
+            var ROT_Y_SENSITIVITY = 0.88;
+            var ROT_X_SENSITIVITY = 0.52;
+
+            function refreshContainerRect() {
+                cachedContainerRect = container.getBoundingClientRect();
+                return cachedContainerRect;
+            }
+
+            function applyMouseRotationImmediate() {
+                rootGroup.rotation.y = orientState.baseRotY + currentMouse.x * ROT_Y_SENSITIVITY;
+                rootGroup.rotation.x = orientState.baseRotX - currentMouse.y * ROT_X_SENSITIVITY;
+                mouseSweepLight.position.x = currentMouse.x * 6.5;
+                mouseSweepLight.position.y = 1.5 + currentMouse.y * 4.5;
+            }
 
             function getResponsiveCamScale() {
                 var sz = getContainerSize();
@@ -12484,19 +13133,44 @@ return c1+c2+c3+c4; })()
                 }
             }
 
-            appBody.addEventListener('pointermove', function (e) {
-                var rect = container.getBoundingClientRect();
-                if (rect.width <= 0 || rect.height <= 0) return;
+            var viewportStage = document.getElementById('hvac3d-viewport') || container;
+
+            function updatePointerFromEvent(e) {
+                var rect = cachedContainerRect || refreshContainerRect();
+                if (!rect || rect.width <= 0 || rect.height <= 0) return;
                 var nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
                 var ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-                targetMouse.x = THREE.MathUtils.clamp(nx, -1.15, 1.15);
-                targetMouse.y = THREE.MathUtils.clamp(ny, -1.15, 1.15);
-            });
+                var cx = THREE.MathUtils.clamp(nx, -1.05, 1.05);
+                var cy = THREE.MathUtils.clamp(ny, -1.05, 1.05);
+                isPointerInside = true;
+                targetMouse.x = cx;
+                targetMouse.y = cy;
+                currentMouse.x = cx;
+                currentMouse.y = cy;
+                applyMouseRotationImmediate();
+                if (rafId === null) {
+                    isViewportVisible = true;
+                    clock.getDelta();
+                    animate();
+                }
+            }
 
-            appBody.addEventListener('pointerleave', function () {
+            viewportStage.addEventListener('pointerenter', function (e) {
+                refreshContainerRect();
+                updatePointerFromEvent(e);
+            }, { passive: true });
+
+            viewportStage.addEventListener('pointermove', updatePointerFromEvent, { passive: true });
+
+            viewportStage.addEventListener('pointerleave', function () {
+                isPointerInside = false;
                 targetMouse.x = 0;
                 targetMouse.y = 0;
-            });
+            }, { passive: true });
+
+            window.addEventListener('scroll', function () {
+                cachedContainerRect = null;
+            }, { passive: true });
 
             container.addEventListener('pointerdown', function (e) {
                 pointerDownPos.x = e.clientX;
@@ -12541,22 +13215,29 @@ return c1+c2+c3+c4; })()
                 if (hudRpmEl) hudRpmEl.textContent = rpmFormatted;
 
                 volumetricRibbonMat.uniforms.uTurbo.value = simState.turboIntensity;
+                volumetricRibbonMat.uniforms.uCryo.value = simState.cryoIntensity;
                 diffuserJetShaderMat.uniforms.uTurbo.value = simState.turboIntensity;
+                diffuserJetShaderMat.uniforms.uCryo.value = simState.cryoIntensity;
             }
 
             function updateSimulationSpeeds(instant) {
-                var targetFanSpeed = isTurbo ? 0.147 : (isExploded ? 0.112 : 0.085);
-                var targetAirflow = isTurbo ? 2.35 : (isExploded ? 1.48 : 1.0);
-                var targetTurbo = isTurbo ? 1.0 : 0.0;
-                var targetCfm = isTurbo ? 4680 : (isExploded ? 3120 : 2450);
-                var targetVel = isTurbo ? 8.6 : (isExploded ? 5.8 : 4.2);
-                var targetPa = isTurbo ? 580 : (isExploded ? 410 : 320);
-                var targetTemp = isTurbo ? 12.2 : 14.0;
+                var cfg = FAN_MODES[fanMode] || FAN_MODES[1];
+                var targetFanSpeed = isExploded ? cfg.fanSpeedExp : cfg.fanSpeed;
+                var targetAirflow = isExploded ? cfg.airflowExp : cfg.airflow;
+                var targetTurbo = cfg.turbo;
+                var targetCryo = cfg.cryo;
+                var targetEco = cfg.eco;
+                var targetCfm = isExploded ? cfg.cfmExp : cfg.cfm;
+                var targetVel = isExploded ? cfg.velExp : cfg.vel;
+                var targetPa = isExploded ? cfg.paExp : cfg.pa;
+                var targetTemp = cfg.temp;
 
                 if (instant) {
                     simState.fanSpeed = targetFanSpeed;
                     simState.airflowMultiplier = targetAirflow;
                     simState.turboIntensity = targetTurbo;
+                    simState.cryoIntensity = targetCryo;
+                    simState.ecoIntensity = targetEco;
                     simState.cfm = targetCfm;
                     simState.vel = targetVel;
                     simState.pa = targetPa;
@@ -12569,12 +13250,14 @@ return c1+c2+c3+c4; })()
                     fanSpeed: targetFanSpeed,
                     airflowMultiplier: targetAirflow,
                     turboIntensity: targetTurbo,
+                    cryoIntensity: targetCryo,
+                    ecoIntensity: targetEco,
                     cfm: targetCfm,
                     vel: targetVel,
                     pa: targetPa,
                     temp: targetTemp,
-                    duration: 1.25,
-                    ease: 'power2.inOut',
+                    duration: 1.05,
+                    ease: 'power2.out',
                     onUpdate: renderTelemetryDom
                 });
             }
@@ -12612,8 +13295,9 @@ return c1+c2+c3+c4; })()
                     }
                 });
 
+                var curDamperAng = (FAN_MODES[fanMode] && typeof FAN_MODES[fanMode].damperAng === 'number') ? FAN_MODES[fanMode].damperAng : 0.42;
                 damperBlades.forEach(function (blade) {
-                    var targetAngle = isExploded ? blade.userData.dir * 0.06 : blade.userData.dir * 0.42;
+                    var targetAngle = isExploded ? blade.userData.dir * 0.06 : blade.userData.dir * curDamperAng;
                     if (instant) {
                         blade.rotation.x = targetAngle;
                     } else {
@@ -12674,22 +13358,210 @@ return c1+c2+c3+c4; })()
                 refreshCadLabelsVisibility();
             }
 
-            function toggleTurboAirflow(forceState, instant) {
-                isTurbo = typeof forceState === 'boolean' ? forceState : !isTurbo;
-                uiStateRef.isTurbo = isTurbo;
+            var modeToastTimer = null;
+            var modeVpFxTimer = null;
+            var modeBtnFxTimer = null;
+
+            function triggerModeSignatureFX(modeIdx) {
+                var cfg = FAN_MODES[modeIdx] || FAN_MODES[1];
                 var dict = i18n3D[getActiveLang()] || i18n3D.vi;
-                if (!instant) hvacSoundEngine.playBoostSFX(isTurbo);
-                updateSimulationSpeeds(instant);
+                var boostBtn = document.getElementById('btn-boost-airflow');
+                var vpFx = document.getElementById('hvac3d-mode-fx');
+                var toastEl = document.getElementById('hvac3d-mode-toast');
+
+                /* 1. Distinct Button Animation per Mode */
+                if (boostBtn) {
+                    boostBtn.classList.remove('is-anim-eco', 'is-anim-std', 'is-anim-turbo', 'is-anim-cryo');
+                    void boostBtn.offsetWidth;
+                    boostBtn.classList.add('is-anim-' + cfg.key);
+                    if (modeBtnFxTimer) clearTimeout(modeBtnFxTimer);
+                    modeBtnFxTimer = setTimeout(function () {
+                        boostBtn.classList.remove('is-anim-eco', 'is-anim-std', 'is-anim-turbo', 'is-anim-cryo');
+                    }, 860);
+                }
+
+                /* 2. Distinct Viewport HUD Overlay + Mode Toast Pill */
+                if (vpFx) {
+                    vpFx.classList.remove('fx-eco', 'fx-std', 'fx-turbo', 'fx-cryo');
+                    void vpFx.offsetWidth;
+                    vpFx.classList.add('fx-' + cfg.key);
+                    if (modeVpFxTimer) clearTimeout(modeVpFxTimer);
+                    modeVpFxTimer = setTimeout(function () {
+                        vpFx.classList.remove('fx-eco', 'fx-std', 'fx-turbo', 'fx-cryo');
+                    }, 1100);
+                }
+                if (toastEl) {
+                    toastEl.textContent = dict[cfg.toastKey] || '';
+                    toastEl.setAttribute('style', cfg.toastStyle);
+                    toastEl.classList.add('is-shown');
+                    if (modeToastTimer) clearTimeout(modeToastTimer);
+                    modeToastTimer = setTimeout(function () {
+                        toastEl.classList.remove('is-shown');
+                    }, 1850);
+                }
+
+                /* 3. Distinct 3D WebGL Mechanical, Lighting & Particle/Ring Animation per Mode */
+                modeRings3D.forEach(function (r) { gsap.killTweensOf(r.position); gsap.killTweensOf(r.scale); gsap.killTweensOf(r.material); r.visible = false; });
+                cryoShards3D.forEach(function (s) { gsap.killTweensOf(s.position); gsap.killTweensOf(s.rotation); gsap.killTweensOf(s.scale); gsap.killTweensOf(s.material); s.visible = false; });
+
+                var zFlt = part1Filter.position.z;
+                var zCoil = part2AHU.position.z;
+                var zFn = part3Fan.position.z;
+                var zDif = part5Diffuser.position.z + 0.25;
+
+                if (modeIdx === 0) {
+                    /* ECO 3D ANIMATION: Soft emerald laminar halo ring + gentle float settle + warm emerald intake glow */
+                    var ecoRing = modeRings3D[0];
+                    ecoRing.visible = true;
+                    ecoRing.material.color.setHex(0x34d399);
+                    ecoRing.material.opacity = 0.85;
+                    ecoRing.position.set(0, 0, zFlt - 0.3);
+                    ecoRing.scale.set(0.65, 0.55, 1);
+                    gsap.to(ecoRing.position, { z: zDif + 1.4, duration: 1.35, ease: 'sine.out' });
+                    gsap.to(ecoRing.scale, { x: 1.55, y: 1.35, duration: 1.35, ease: 'sine.out' });
+                    gsap.to(ecoRing.material, { opacity: 0, duration: 1.35, ease: 'power1.out', onComplete: function () { ecoRing.visible = false; } });
+
+                    gsap.fromTo(floatGroup.position, { z: 0 }, { z: -0.12, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut' });
+                    gsap.to(emeraldIntakeLight, { intensity: 2.8, duration: 0.4, yoyo: true, repeat: 1 });
+                    gsap.to(cyanSupplyLight.color, { r: 0.06, g: 0.68, b: 0.58, duration: 0.7 });
+                    gsap.to(cyanSupplyLight, { intensity: 1.45, duration: 0.7 });
+                } else if (modeIdx === 1) {
+                    /* STANDARD 3D ANIMATION: Precision Blueprint CAD Laser Scan Ring sweeping M-01 -> M-05 + axis lock */
+                    var scanRing = modeRings3D[0];
+                    scanRing.visible = true;
+                    scanRing.material.color.setHex(0x38bdf8);
+                    scanRing.material.opacity = 0.95;
+                    scanRing.position.set(0, 0, zFlt - 0.6);
+                    scanRing.scale.set(1.25, 1.02, 1);
+                    gsap.to(scanRing.position, { z: zDif + 0.8, duration: 0.88, ease: 'power2.inOut' });
+                    gsap.to(scanRing.material, { opacity: 0, duration: 0.28, delay: 0.65, onComplete: function () { scanRing.visible = false; } });
+
+                    gsap.fromTo(floatGroup.rotation, { x: 0.035 }, { x: 0, duration: 0.55, ease: 'back.out(2.2)' });
+                    gsap.to(cyanSupplyLight.color, { r: 0.008, g: 0.518, b: 0.78, duration: 0.55 });
+                    gsap.to(cyanSupplyLight, { intensity: 1.9, duration: 0.55 });
+                    gsap.to(backRimLight.color, { r: 0.22, g: 0.74, b: 0.97, duration: 0.55 });
+                } else if (modeIdx === 2) {
+                    /* TURBO 3D ANIMATION: Rotational torque kick + 3 Supersonic Mach Shock-Rings blasting out diffuser + FOV punch */
+                    modeRings3D.forEach(function (ring, idx) {
+                        ring.visible = true;
+                        ring.material.color.setHex(idx === 0 ? 0xffffff : 0x38bdf8);
+                        ring.material.opacity = 0.95;
+                        ring.position.set(0, 0, zFn + idx * 0.25);
+                        ring.scale.set(0.45, 0.45, 1);
+                        gsap.to(ring.position, { z: zDif + 2.8 + idx * 0.55, duration: 0.78, delay: idx * 0.09, ease: 'power3.out' });
+                        gsap.to(ring.scale, { x: 1.95 + idx * 0.35, y: 1.75 + idx * 0.3, duration: 0.78, delay: idx * 0.09, ease: 'power2.out' });
+                        gsap.to(ring.material, { opacity: 0, duration: 0.78, delay: idx * 0.09, ease: 'power2.in', onComplete: function () { ring.visible = false; } });
+                    });
+
+                    gsap.fromTo(floatGroup.rotation, { z: -0.055 }, { z: 0, duration: 0.62, ease: 'elastic.out(1.1, 0.42)' });
+                    gsap.fromTo(floatGroup.position, { z: -0.22 }, { z: 0, duration: 0.58, ease: 'back.out(2)' });
+                    gsap.to(camera, {
+                        fov: 34.3,
+                        duration: 0.2,
+                        yoyo: true,
+                        repeat: 1,
+                        ease: 'power2.out',
+                        onUpdate: function () { camera.updateProjectionMatrix(); }
+                    });
+                    gsap.to(cyanSupplyLight.color, { r: 0.22, g: 0.74, b: 0.98, duration: 0.4 });
+                    gsap.to(cyanSupplyLight, { intensity: 3.1, duration: 0.45 });
+                } else {
+                    /* CRYO 3D ANIMATION: 28 Sparkling 3D Ice-Crystal Shards bursting from Coil & Diffuser + Sub-Zero Flash */
+                    cryoShards3D.forEach(function (shard, idx) {
+                        shard.visible = true;
+                        var fromCoil = idx < 10;
+                        var zOrigin = fromCoil ? zCoil : zDif;
+                        var angle = (idx / (fromCoil ? 10 : 18)) * Math.PI * 2 + Math.random() * 0.4;
+                        var rad = fromCoil ? (1.15 + Math.random() * 0.65) : (1.55 + Math.random() * 1.45);
+                        shard.position.set((Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.5, zOrigin);
+                        shard.scale.set(0.2, 0.2, 0.2);
+                        shard.material.opacity = 1.0;
+
+                        gsap.to(shard.position, {
+                            x: Math.cos(angle) * rad,
+                            y: Math.sin(angle) * rad * 0.85,
+                            z: zOrigin + (fromCoil ? (Math.random() - 0.3) * 1.1 : (1.1 + Math.random() * 2.4)),
+                            duration: 0.95 + Math.random() * 0.35,
+                            ease: 'power3.out'
+                        });
+                        gsap.to(shard.rotation, {
+                            x: Math.random() * 6.28,
+                            y: Math.random() * 6.28,
+                            z: Math.random() * 6.28,
+                            duration: 1.15,
+                            ease: 'none'
+                        });
+                        gsap.to(shard.scale, {
+                            x: 1.35, y: 1.35, z: 1.35,
+                            duration: 0.32,
+                            yoyo: true,
+                            repeat: 1,
+                            ease: 'power2.out'
+                        });
+                        gsap.to(shard.material, {
+                            opacity: 0,
+                            duration: 0.55,
+                            delay: 0.52,
+                            ease: 'power2.in',
+                            onComplete: function () { shard.visible = false; }
+                        });
+                    });
+
+                    gsap.fromTo(part2AHU.scale, { x: 0.965, y: 0.965 }, { x: 1, y: 1, duration: 0.55, ease: 'elastic.out(1.2, 0.45)' });
+                    gsap.fromTo(part5Diffuser.scale, { x: 1.08, y: 1.08 }, { x: 1, y: 1, duration: 0.62, ease: 'elastic.out(1.1, 0.45)' });
+                    gsap.to(cyanSupplyLight.color, { r: 0.85, g: 0.96, b: 1.0, duration: 0.45 });
+                    gsap.to(cyanSupplyLight, { intensity: 3.6, duration: 0.45 });
+                    gsap.to(backRimLight.color, { r: 0.75, g: 0.92, b: 1.0, duration: 0.45 });
+                }
+
+                /* Adjust VCD damper blade opening angle per mode */
+                if (!isExploded) {
+                    damperBlades.forEach(function (blade) {
+                        gsap.to(blade.rotation, {
+                            x: blade.userData.dir * cfg.damperAng,
+                            duration: 0.65,
+                            ease: 'back.out(1.6)'
+                        });
+                    });
+                }
+            }
+
+            function setFanMode(nextMode, instant) {
+                fanMode = ((nextMode % 4) + 4) % 4;
+                isTurbo = fanMode >= 2;
+                uiStateRef.fanMode = fanMode;
+                uiStateRef.isTurbo = isTurbo;
+
+                var cfg = FAN_MODES[fanMode] || FAN_MODES[1];
+                var dict = i18n3D[getActiveLang()] || i18n3D.vi;
 
                 var boostBtn = document.getElementById('btn-boost-airflow');
                 var boostBtnText = document.getElementById('boost-btn-text');
+                var boostBtnIcon = document.getElementById('boost-btn-icon');
+                var dotsWrap = document.getElementById('boost-mode-dots');
 
-                if (isTurbo) {
-                    if (boostBtnText) boostBtnText.textContent = dict.turboOn;
-                    if (boostBtn) boostBtn.classList.add('bg-sky-500/25', 'border-sky-400');
+                if (boostBtn) boostBtn.setAttribute('data-fan-mode', cfg.key);
+                if (boostBtnText) boostBtnText.textContent = dict[cfg.labelKey] || dict.modeStd;
+                if (boostBtnIcon) boostBtnIcon.innerHTML = cfg.iconSvg;
+                if (dotsWrap) {
+                    var dots = dotsWrap.querySelectorAll('i');
+                    for (var dI = 0; dI < dots.length; dI++) {
+                        dots[dI].classList.toggle('active', dI === fanMode);
+                    }
+                }
+
+                updateSimulationSpeeds(instant);
+                if (!instant) {
+                    hvacSoundEngine.playModeSFX(fanMode);
+                    triggerModeSignatureFX(fanMode);
+                }
+            }
+
+            function toggleTurboAirflow(forceState, instant) {
+                if (typeof forceState === 'boolean') {
+                    setFanMode(forceState ? 2 : 1, instant);
                 } else {
-                    if (boostBtnText) boostBtnText.textContent = dict.turboOff;
-                    if (boostBtn) boostBtn.classList.remove('bg-sky-500/25', 'border-sky-400');
+                    setFanMode((fanMode + 1) % 4, instant);
                 }
             }
 
@@ -12779,6 +13651,7 @@ return c1+c2+c3+c4; })()
 
             document.getElementById('btn-reset-cam').addEventListener('click', function () {
                 targetZoomScalar = 1.0;
+                isPointerInside = false;
                 targetMouse.x = 0;
                 targetMouse.y = 0;
                 syncCameraDistance(0.55);
@@ -12910,6 +13783,8 @@ return c1+c2+c3+c4; })()
                     toggleExplodedView(event.data.value, Boolean(event.data.instant));
                 } else if (event.data.action === 'SET_TURBO') {
                     toggleTurboAirflow(Boolean(event.data.value), Boolean(event.data.instant));
+                } else if (event.data.action === 'SET_FAN_MODE') {
+                    setFanMode(Number(event.data.value) || 0, Boolean(event.data.instant));
                 }
             });
 
@@ -12932,14 +13807,16 @@ return c1+c2+c3+c4; })()
                 floatGroup.position.y = Math.sin(elapsed * 1.6) * 0.11;
                 floatGroup.rotation.z = Math.cos(elapsed * 1.1) * 0.015;
 
-                currentMouse.x += (targetMouse.x - currentMouse.x) * 0.065;
-                currentMouse.y += (targetMouse.y - currentMouse.y) * 0.065;
+                if (isPointerInside) {
+                    currentMouse.x = targetMouse.x;
+                    currentMouse.y = targetMouse.y;
+                } else {
+                    var settleRate = 1 - Math.exp(-12 * dt);
+                    currentMouse.x += (targetMouse.x - currentMouse.x) * settleRate;
+                    currentMouse.y += (targetMouse.y - currentMouse.y) * settleRate;
+                }
 
-                rootGroup.rotation.y = orientState.baseRotY + currentMouse.x * 0.55;
-                rootGroup.rotation.x = orientState.baseRotX - currentMouse.y * 0.35;
-
-                mouseSweepLight.position.x = currentMouse.x * 6.5;
-                mouseSweepLight.position.y = 1.5 + currentMouse.y * 4.5;
+                applyMouseRotationImmediate();
 
                 impellerRotor.rotation.z -= simState.fanSpeed;
 
@@ -12959,13 +13836,15 @@ return c1+c2+c3+c4; })()
                     zVCD: zVCD,
                     zDiffuser: zDiffuser,
                     minZ: zFilter - 1.55,
-                    maxZ: zDiffuser + (isTurbo ? 3.35 : 2.65),
+                    maxZ: zDiffuser + (fanMode === 3 ? 3.85 : (fanMode === 2 ? 3.35 : (fanMode === 0 ? 2.15 : 2.65))),
                     explodeGapFactor: explodeGapFactor
                 };
 
                 volumetricRibbonMat.uniforms.uTime.value = elapsed;
                 volumetricRibbonMat.uniforms.uExplode.value = simState.explodeProgress;
+                volumetricRibbonMat.uniforms.uCryo.value = simState.cryoIntensity;
                 diffuserJetShaderMat.uniforms.uTime.value = elapsed;
+                diffuserJetShaderMat.uniforms.uCryo.value = simState.cryoIntensity;
 
                 var mPosArr = mistGeo.attributes.position.array;
                 var mColArr = mistGeo.attributes.customColor.array;
@@ -13016,10 +13895,11 @@ return c1+c2+c3+c4; })()
                     mRotArr[i] += m.rotSpeed * dt * simState.airflowMultiplier;
 
                     var outDist = Math.max(0, mz - zDiffuser);
-                    var plumeExpansion = 1.0 + outDist * (isTurbo ? 1.12 : 0.82);
+                    var expFactor = fanMode === 3 ? 1.28 : (fanMode === 2 ? 1.12 : (fanMode === 0 ? 0.65 : 0.82));
+                    var plumeExpansion = 1.0 + outDist * expFactor;
                     mSizeArr[i] = m.baseSize * plumeExpansion;
 
-                    var mistBoost = mz > zFan ? (isTurbo ? 0.22 : 0.16) : 0.12;
+                    var mistBoost = mz > zFan ? (fanMode === 3 ? 0.28 : (fanMode === 2 ? 0.22 : (fanMode === 0 ? 0.12 : 0.16))) : 0.12;
                     mAlphaArr[i] = field.alpha * mistBoost;
 
                     computeThermodynamicColor(mz, zFilter, zAHU, zFan, m.iceBias, tempColor);
@@ -13040,6 +13920,7 @@ return c1+c2+c3+c4; })()
             }
 
             function handleResize() {
+                cachedContainerRect = null;
                 var sz = getContainerSize();
                 camera.aspect = sz.width / sz.height;
                 camera.updateProjectionMatrix();

@@ -604,28 +604,6 @@
         body [class*="text-[10px]"].text-slate-400,
         body [class*="text-[11px]"].text-slate-400,
         body [class~="text-xs"].text-slate-400 { color: #d0d9e5 !important; font-weight: 600 !important; }
-        #hvacBrandTitle { position: relative; isolation: isolate; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-        #hvacBrandTitle:focus-visible { outline: 2px solid rgba(125, 211, 252, 0.9); outline-offset: 7px; border-radius: 8px; }
-        #hvacBrandTitle::before { content: ""; position: absolute; z-index: 0; inset: -8px -10px; border: 1px solid transparent; border-radius: 17px; opacity: 0; pointer-events: none; filter: blur(0); }
-        #hvacBrandTitle .hvac-title-word { position: relative; z-index: 1; }
-        #hvacBrandTitle.hvac-title-fire::before { opacity: 0.96; border-color: rgba(251, 146, 60, 0.62); background: radial-gradient(ellipse at 50% 95%, rgba(251, 146, 60, 0.56), rgba(239, 68, 68, 0.28) 48%, transparent 78%); box-shadow: 0 0 32px rgba(249, 115, 22, 0.42); animation: hvacFireAuraPulse 1.15s ease-in-out infinite alternate; }
-        @keyframes hvacFireAuraPulse { from { opacity: 0.82; } to { opacity: 1; } }
-        #hvacBrandTitle.hvac-title-fire .hvac-title-word { animation: hvacFireTint 650ms ease-out both, hvacFireFlicker 760ms ease-in-out 650ms 2 alternate forwards; }
-        #hvacBrandTitle.hvac-title-water::before { opacity: 0.58; border-color: rgba(125, 211, 252, 0.38); background: radial-gradient(ellipse at 50% 100%, rgba(56, 189, 248, 0.38), transparent 72%); }
-        #hvacBrandTitle.hvac-title-water .hvac-title-word { animation: hvacWaterWash 780ms ease-out both; }
-        @keyframes hvacFreezeTint { 0% { filter: none; } 55% { color: #e0fbff; text-shadow: 0 0 10px rgba(165, 243, 252, 0.9), 0 0 28px rgba(34, 211, 238, 0.8); -webkit-text-stroke: 0.7px rgba(224, 251, 255, 0.55); } 100% { color: #e0fbff; text-shadow: 0 0 8px rgba(165, 243, 252, 0.9), 0 0 22px rgba(34, 211, 238, 0.72); -webkit-text-stroke: 0.45px rgba(224, 251, 255, 0.4); } }
-        @keyframes hvacFireTint { 0% { color: inherit; } 60% { color: #fdba74; text-shadow: 0 0 12px rgba(251, 146, 60, 0.95), 0 0 28px rgba(239, 68, 68, 0.82); } 100% { color: #fed7aa; text-shadow: 0 0 10px rgba(251, 146, 60, 0.9), 0 0 24px rgba(239, 68, 68, 0.7); } }
-        @keyframes hvacFireFlicker { from { text-shadow: 0 0 8px rgba(251, 146, 60, 0.72), 0 0 20px rgba(239, 68, 68, 0.52); } to { text-shadow: 0 0 15px rgba(253, 186, 116, 1), 0 0 31px rgba(239, 68, 68, 0.9); } }
-        @keyframes hvacWaterWash { 0% { color: #bae6fd; text-shadow: 0 0 16px rgba(56, 189, 248, 0.95); } 100% { color: #f8fafc; text-shadow: 0 0 3px rgba(56, 189, 248, 0.2); } }
-        @media (prefers-reduced-motion: reduce) {
-            #hvacBrandTitle.hvac-title-fire .hvac-title-word, #hvacBrandTitle.hvac-title-water .hvac-title-word { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
-        }
-        #hvacFireCanvas, #hvacWaterCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-        #hvacFireCanvas { z-index: 20; mix-blend-mode: screen; }
-        #hvacWaterCanvas { z-index: 21; }
-        #hvacBrandTitle.hvac-title-doused .hvac-title-word { text-shadow: 0 0 8px rgba(125, 211, 252, 0.72), 0 0 20px rgba(14, 165, 233, 0.42); transition: text-shadow 500ms ease; }
-        #hvacBrandTitle.hvac-title-fire .hvac-title-word { text-shadow: 0 0 8px rgba(251, 146, 60, 0.72), 0 0 20px rgba(239, 68, 68, 0.52); }
-        #hvacBrandTitle.hvac-title-water .hvac-title-word { text-shadow: 0 0 14px rgba(125, 211, 252, 0.92), 0 0 26px rgba(14, 165, 233, 0.65); }
         html[lang="zh-CN"] body, html[lang="zh-CN"] button, html[lang="zh-CN"] input, html[lang="zh-CN"] select, html[lang="zh-CN"] textarea { font-family: 'Plus Jakarta Sans', "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; font-synthesis: none; }
         #languageSwitcherMenu { transform-origin: top right; animation: languageMenuIn 150ms ease-out; }
         #languageSwitcherMenu .language-option { display: inline-flex; align-items: center; gap: 0.7rem; }
@@ -743,16 +721,15 @@ main section h3,
     color: var(--hvac-heading) !important;
 }
 
-/* Keep Hero title crisp white normally while preserving fire/water click animations */
-#hvacBrandTitle:not(.hvac-title-fire):not(.hvac-title-water),
-#hvacBrandTitle:not(.hvac-title-fire):not(.hvac-title-water) .hvac-title-word {
+/* Keep the hero title crisp white. */
+#hvacBrandTitle {
     color: var(--hvac-heading) !important;
 }
 
 /* Subtle single-accent hover on jump-word */
 header h1 .jump-word:hover,
 main section h3 .jump-word:hover,
-#hvacBrandTitle:not(.hvac-title-fire):not(.hvac-title-water) .jump-word:hover {
+#hvacBrandTitle .jump-word:hover {
     color: var(--hvac-accent-soft) !important;
 }
 
@@ -1449,10 +1426,10 @@ window.hvacSetIcon = function(id, name) {
                         <div class="pop-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-bold uppercase tracking-wider cursor-pointer">
                             <svg class="hvac-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#hvac-icon-ruler"></use></svg> Kỹ Thuật Thủy Lực HVAC &amp; Tính Toán Tiết Diện
                         </div>
-                        <h2 id="hvacBrandTitle" role="button" tabindex="0" aria-label="Cẩm Nang và Bộ Tính HVAC. Bấm khi lửa cháy để tưới nước dập lửa; bấm lại để nhóm lửa." class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
-                            <span class="jump-word hvac-title-word">Cẩm</span> <span class="jump-word hvac-title-word">Nang</span>
-                            <span class="jump-word hvac-title-word">&amp;</span> <span class="jump-word hvac-title-word">Bộ</span>
-                            <span class="jump-word hvac-title-word">Tính</span> <span class="jump-word hvac-title-word">HVAC</span>
+                        <h2 id="hvacBrandTitle" class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
+                            <span class="jump-word">Cẩm</span> <span class="jump-word">Nang</span>
+                            <span class="jump-word">&amp;</span> <span class="jump-word">Bộ</span>
+                            <span class="jump-word">Tính</span> <span class="jump-word">HVAC</span>
                         </h2>
                         <p id="designIntro" class="text-slate-300 text-sm md:text-base leading-relaxed">
                             Chương trình hỗ trợ thiết kế theo phương pháp Ma Sát Đồng Đều (Equal Friction Method), tính đường kính tương đương (D<sub>eq</sub>), vận tốc thực tế (V<sub>act</sub>), tổn thất ma sát (&Delta;P/L) và kiểm tra độ ồn âm học (NC Rating) theo chuẩn ASHRAE Fundamentals.
@@ -1493,11 +1470,6 @@ window.hvacSetIcon = function(id, name) {
                         </div>
                     </div>
                 </div>
-                <canvas id="hvacFireCanvas" aria-hidden="true"></canvas>
-                <canvas id="hvacWaterCanvas" aria-hidden="true"></canvas>
-                <button id="hintBtn" type="button" hidden tabindex="-1" aria-hidden="true"><span id="hintText"></span></button>
-                <span id="iconFlame" hidden aria-hidden="true"></span>
-                <span id="iconDrop" hidden aria-hidden="true"></span>
             </section>
 
             <!-- ═══════════════════════════════════════════════════════════════════════════
@@ -1678,38 +1650,58 @@ window.hvacSetIcon = function(id, name) {
                     #mo-hinh-3d-hvac .cad-corner-br { bottom: 10px; right: 14px; border-bottom: 1.5px solid #34D399; border-right: 1.5px solid #34D399; }
 
                     /* =========================================================================
-                       4-MODE BUTTON & 3D VIEWPORT DISTINCT ANIMATION SYSTEM
-                       Modes: eco (1,200) | std (1,850) | turbo (3,200) | cryo (3,800)
+                       INDUSTRIAL CAD 4-STAGE MECHANICAL EVOLUTION UI & STUDIO AMBIENCE
+                       Stages: I eco (1,200) | II std (1,850) | III turbo (3,200) | IV cryo (3,800)
                        ========================================================================= */
+                    #mo-hinh-3d-hvac #app-body {
+                        transition: border-color 0.55s ease, box-shadow 0.55s ease;
+                    }
+                    #mo-hinh-3d-hvac #app-body[data-fan-mode="eco"] {
+                        border-color: rgba(52, 211, 153, 0.34);
+                        box-shadow: 0 25px 70px -15px rgba(2, 6, 23, 0.94), inset 0 1px 0 rgba(148, 163, 184, 0.12);
+                    }
+                    #mo-hinh-3d-hvac #app-body[data-fan-mode="std"] {
+                        border-color: rgba(56, 189, 248, 0.34);
+                        box-shadow: 0 25px 70px -15px rgba(2, 6, 23, 0.94), inset 0 1px 0 rgba(148, 163, 184, 0.14);
+                    }
+                    #mo-hinh-3d-hvac #app-body[data-fan-mode="turbo"] {
+                        border-color: rgba(125, 211, 252, 0.48);
+                        box-shadow: 0 25px 70px -15px rgba(2, 6, 23, 0.96), 0 0 38px rgba(14, 165, 233, 0.12), inset 0 1px 0 rgba(226, 232, 240, 0.18);
+                    }
+                    #mo-hinh-3d-hvac #app-body[data-fan-mode="cryo"] {
+                        border-color: rgba(203, 213, 225, 0.58);
+                        box-shadow: 0 25px 70px -15px rgba(2, 6, 23, 0.96), 0 0 42px rgba(186, 230, 253, 0.14), inset 0 1px 0 rgba(248, 250, 252, 0.24);
+                    }
+
                     #mo-hinh-3d-hvac #btn-boost-airflow {
                         position: relative;
                         overflow: hidden;
                         isolation: isolate;
-                        transition: background-color 0.32s ease, border-color 0.32s ease, color 0.32s ease, box-shadow 0.32s ease, transform 0.2s ease;
+                        transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease, transform 0.18s ease;
                     }
                     #mo-hinh-3d-hvac #btn-boost-airflow[data-fan-mode="eco"] {
-                        background: linear-gradient(135deg, rgba(6, 78, 59, 0.52), rgba(15, 23, 42, 0.92));
-                        border-color: rgba(52, 211, 153, 0.52);
-                        color: #a7f3d0;
-                        box-shadow: 0 0 18px rgba(16, 185, 129, 0.18), inset 0 0 12px rgba(52, 211, 153, 0.08);
+                        background: linear-gradient(180deg, rgba(15, 34, 32, 0.94), rgba(9, 18, 28, 0.96));
+                        border-color: rgba(52, 211, 153, 0.48);
+                        color: #d1fae5;
+                        box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.14), 0 4px 14px rgba(2, 6, 23, 0.55);
                     }
                     #mo-hinh-3d-hvac #btn-boost-airflow[data-fan-mode="std"] {
-                        background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(12, 74, 110, 0.42));
-                        border-color: rgba(56, 189, 248, 0.42);
-                        color: #bae6fd;
-                        box-shadow: 0 0 16px rgba(56, 189, 248, 0.14);
+                        background: linear-gradient(180deg, rgba(15, 27, 46, 0.95), rgba(9, 16, 29, 0.97));
+                        border-color: rgba(56, 189, 248, 0.48);
+                        color: #e0f2fe;
+                        box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.14), 0 4px 14px rgba(2, 6, 23, 0.55);
                     }
                     #mo-hinh-3d-hvac #btn-boost-airflow[data-fan-mode="turbo"] {
-                        background: linear-gradient(135deg, rgba(3, 105, 161, 0.52), rgba(30, 58, 138, 0.58));
-                        border-color: rgba(56, 189, 248, 0.88);
-                        color: #f0f9ff;
-                        box-shadow: 0 0 24px rgba(56, 189, 248, 0.38), inset 0 0 14px rgba(56, 189, 248, 0.22);
+                        background: linear-gradient(180deg, rgba(22, 42, 68, 0.96), rgba(11, 22, 38, 0.98));
+                        border-color: rgba(125, 211, 252, 0.72);
+                        color: #f8fafc;
+                        box-shadow: inset 0 1px 0 rgba(226, 232, 240, 0.24), 0 6px 18px rgba(2, 132, 199, 0.22);
                     }
                     #mo-hinh-3d-hvac #btn-boost-airflow[data-fan-mode="cryo"] {
-                        background: linear-gradient(135deg, rgba(22, 78, 99, 0.65), rgba(49, 46, 129, 0.58), rgba(14, 116, 144, 0.62));
-                        border-color: rgba(186, 230, 253, 0.92);
+                        background: linear-gradient(180deg, rgba(30, 48, 72, 0.96), rgba(14, 25, 42, 0.98));
+                        border-color: rgba(226, 232, 240, 0.82);
                         color: #ffffff;
-                        box-shadow: 0 0 28px rgba(165, 243, 252, 0.42), inset 0 0 16px rgba(224, 242, 254, 0.28);
+                        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 6px 20px rgba(148, 163, 184, 0.24);
                     }
                     #mo-hinh-3d-hvac #btn-boost-airflow .mode-btn-fx {
                         position: absolute;
@@ -1717,6 +1709,7 @@ window.hvacSetIcon = function(id, name) {
                         pointer-events: none;
                         z-index: 0;
                         opacity: 0;
+                        background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.22) 48%, rgba(255, 255, 255, 0.04) 60%, transparent 80%);
                     }
                     #mo-hinh-3d-hvac #btn-boost-airflow .mode-btn-icon {
                         position: relative;
@@ -1724,9 +1717,10 @@ window.hvacSetIcon = function(id, name) {
                         display: inline-flex;
                         align-items: center;
                         justify-content: center;
-                        width: 16px;
-                        height: 16px;
+                        width: 17px;
+                        height: 17px;
                         flex-shrink: 0;
+                        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
                     }
                     #mo-hinh-3d-hvac #btn-boost-airflow #boost-btn-text {
                         position: relative;
@@ -1739,252 +1733,116 @@ window.hvacSetIcon = function(id, name) {
                         display: inline-flex;
                         align-items: center;
                         gap: 3px;
-                        margin-left: 4px;
-                        padding-left: 6px;
+                        margin-left: 5px;
+                        padding-left: 8px;
                         border-left: 1px solid rgba(148, 163, 184, 0.28);
                     }
                     #mo-hinh-3d-hvac #btn-boost-airflow .mode-dots i {
                         display: block;
-                        width: 5px;
-                        height: 5px;
-                        border-radius: 999px;
-                        background: rgba(148, 163, 184, 0.35);
-                        transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+                        width: 9px;
+                        height: 3.5px;
+                        border-radius: 1.5px;
+                        background: rgba(148, 163, 184, 0.26);
+                        transition: background-color 0.28s ease, transform 0.28s ease;
                     }
                     #mo-hinh-3d-hvac #btn-boost-airflow .mode-dots i.active {
-                        transform: scale(1.35);
                         background: currentColor;
-                        box-shadow: 0 0 8px currentColor;
+                        transform: scaleY(1.35);
                     }
-
-                    /* Button Animation 1: ECO — Soft Bio-Ripple Wave & Swaying Leaf */
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-eco {
-                        animation: hvacBtnEcoBreath 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-actuating {
+                        animation: hvacBtnMechDetent 0.42s cubic-bezier(0.22, 1, 0.36, 1);
                     }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-eco .mode-btn-fx {
-                        background: radial-gradient(circle at 16px 50%, rgba(52, 211, 153, 0.55) 0%, rgba(16, 185, 129, 0.18) 45%, transparent 72%);
-                        animation: hvacBtnEcoRipple 0.75s ease-out forwards;
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-actuating .mode-btn-fx {
+                        animation: hvacBtnAnodizedSheen 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
                     }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-eco .mode-btn-icon {
-                        animation: hvacIconEcoLeaf 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    #mo-hinh-3d-hvac #btn-boost-airflow.is-actuating .mode-btn-icon {
+                        animation: hvacIconMechStep 0.52s cubic-bezier(0.22, 1, 0.36, 1);
                     }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-eco #boost-btn-text {
-                        animation: hvacTextSoftRise 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-                    }
-
-                    /* Button Animation 2: STANDARD — Blueprint Laser Scan & 360° Calibration Lock */
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-std {
-                        animation: hvacBtnStdLock 0.56s cubic-bezier(0.16, 1, 0.3, 1);
-                    }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-std .mode-btn-fx {
-                        background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.12) 38%, rgba(224, 242, 254, 0.85) 50%, rgba(56, 189, 248, 0.12) 62%, transparent 100%);
-                        animation: hvacBtnStdLaser 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-                    }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-std .mode-btn-icon {
-                        animation: hvacIconStdSpinLock 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-                    }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-std #boost-btn-text {
-                        animation: hvacTextCalibSnap 0.42s ease-out;
-                    }
-
-                    /* Button Animation 3: TURBO — High-Voltage Jolt & Supersonic Speed Streak */
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-turbo {
-                        animation: hvacBtnTurboJolt 0.52s linear;
-                    }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-turbo .mode-btn-fx {
-                        background: repeating-linear-gradient(-55deg, transparent 0px, transparent 10px, rgba(125, 211, 252, 0.42) 10px, rgba(255, 255, 255, 0.85) 14px, transparent 18px);
-                        animation: hvacBtnTurboStreak 0.55s ease-out forwards;
-                    }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-turbo .mode-btn-icon {
-                        animation: hvacIconTurboStrike 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-                    }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-turbo #boost-btn-text {
-                        animation: hvacTextTurboSlide 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-                    }
-
-                    /* Button Animation 4: CRYO — Sub-Zero Frost Rim Freeze & Crystal Shimmer */
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-cryo {
-                        animation: hvacBtnCryoFreeze 0.78s cubic-bezier(0.22, 1, 0.36, 1);
-                    }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-cryo .mode-btn-fx {
-                        background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(165, 243, 252, 0.48) 38%, rgba(129, 140, 248, 0.25) 70%, transparent 100%);
-                        box-shadow: inset 0 0 18px #e0f2fe;
-                        animation: hvacBtnCryoCrystallize 0.82s ease-out forwards;
-                    }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-cryo .mode-btn-icon {
-                        animation: hvacIconCryoSnap 0.78s cubic-bezier(0.34, 1.56, 0.64, 1);
-                    }
-                    #mo-hinh-3d-hvac #btn-boost-airflow.is-anim-cryo #boost-btn-text {
-                        animation: hvacTextCryoShimmer 0.65s ease-out;
-                    }
-
-                    @keyframes hvacBtnEcoBreath {
-                        0% { transform: scale(0.96); }
-                        45% { transform: scale(1.04); box-shadow: 0 0 28px rgba(52, 211, 153, 0.55); }
+                    @keyframes hvacBtnMechDetent {
+                        0% { transform: scale(0.975); }
+                        45% { transform: scale(1.015); }
                         100% { transform: scale(1); }
                     }
-                    @keyframes hvacBtnEcoRipple {
-                        0% { opacity: 0.95; transform: scaleX(0.25); transform-origin: left center; }
-                        100% { opacity: 0; transform: scaleX(2.2); transform-origin: left center; }
-                    }
-                    @keyframes hvacIconEcoLeaf {
-                        0% { transform: rotate(-28deg) scale(0.75); }
-                        50% { transform: rotate(18deg) scale(1.22); }
-                        100% { transform: rotate(0deg) scale(1); }
-                    }
-                    @keyframes hvacTextSoftRise {
-                        0% { opacity: 0; transform: translateY(7px); }
-                        100% { opacity: 1; transform: translateY(0); }
-                    }
-                    @keyframes hvacBtnStdLock {
-                        0% { transform: scale(0.97); border-color: #ffffff; }
-                        40% { transform: scale(1.025); box-shadow: 0 0 24px rgba(56, 189, 248, 0.65); }
-                        100% { transform: scale(1); }
-                    }
-                    @keyframes hvacBtnStdLaser {
+                    @keyframes hvacBtnAnodizedSheen {
                         0% { opacity: 1; transform: translateX(-110%); }
                         100% { opacity: 0; transform: translateX(110%); }
                     }
-                    @keyframes hvacIconStdSpinLock {
-                        0% { transform: rotate(0deg) scale(0.8); }
-                        75% { transform: rotate(375deg) scale(1.12); }
-                        100% { transform: rotate(360deg) scale(1); }
-                    }
-                    @keyframes hvacTextCalibSnap {
-                        0% { opacity: 0.2; letter-spacing: 0.08em; }
-                        100% { opacity: 1; letter-spacing: normal; }
-                    }
-                    @keyframes hvacBtnTurboJolt {
-                        0%, 100% { transform: translate(0, 0) scale(1); }
-                        15% { transform: translate(-3px, 1px) scale(1.05); box-shadow: 0 0 36px rgba(56, 189, 248, 0.95); }
-                        30% { transform: translate(3px, -1.5px) scale(1.04); }
-                        45% { transform: translate(-2px, -1px) scale(1.03); }
-                        65% { transform: translate(2px, 1px) scale(1.01); }
-                    }
-                    @keyframes hvacBtnTurboStreak {
-                        0% { opacity: 0.95; transform: translateX(-80%) skewX(-18deg); }
-                        100% { opacity: 0; transform: translateX(90%) skewX(-18deg); }
-                    }
-                    @keyframes hvacIconTurboStrike {
-                        0% { transform: scale(0.6) translateY(-5px); filter: drop-shadow(0 0 12px #fff); }
-                        40% { transform: scale(1.42) rotate(-12deg); filter: drop-shadow(0 0 14px #38bdf8); }
-                        70% { transform: scale(0.92) rotate(8deg); }
-                        100% { transform: scale(1) rotate(0deg); }
-                    }
-                    @keyframes hvacTextTurboSlide {
-                        0% { opacity: 0; transform: translateX(-12px) skewX(-12deg); }
-                        100% { opacity: 1; transform: translateX(0) skewX(0deg); }
-                    }
-                    @keyframes hvacBtnCryoFreeze {
-                        0% { transform: scale(0.95); filter: brightness(1.65); }
-                        45% { transform: scale(1.045); box-shadow: 0 0 36px rgba(224, 242, 254, 0.9), inset 0 0 20px rgba(255, 255, 255, 0.65); }
-                        100% { transform: scale(1); filter: brightness(1); }
-                    }
-                    @keyframes hvacBtnCryoCrystallize {
-                        0% { opacity: 1; transform: scale(0.65); }
-                        50% { opacity: 0.85; transform: scale(1.15); }
-                        100% { opacity: 0; transform: scale(1.35); }
-                    }
-                    @keyframes hvacIconCryoSnap {
-                        0% { transform: rotate(-120deg) scale(0.5); filter: drop-shadow(0 0 14px #fff); }
-                        60% { transform: rotate(15deg) scale(1.3); filter: drop-shadow(0 0 12px #bae6fd); }
+                    @keyframes hvacIconMechStep {
+                        0% { transform: rotate(-28deg) scale(0.88); }
                         100% { transform: rotate(0deg) scale(1); }
                     }
-                    @keyframes hvacTextCryoShimmer {
-                        0% { opacity: 0; transform: scale(1.08); text-shadow: 0 0 16px #ffffff, 0 0 28px #38bdf8; }
-                        100% { opacity: 1; transform: scale(1); text-shadow: none; }
-                    }
 
-                    /* 3D Viewport HUD Mode FX Overlay (#hvac3d-mode-fx) */
+                    /* Top-Right Architectural Stage Specification Pill (#hvac3d-stage-pill) */
+                    #mo-hinh-3d-hvac #hvac3d-stage-pill {
+                        position: absolute;
+                        top: 12px;
+                        right: 20px;
+                        z-index: 24;
+                        pointer-events: none;
+                        overflow: hidden;
+                        background: rgba(2, 6, 23, 0.82);
+                        border: 1px solid rgba(51, 65, 85, 0.85);
+                        border-radius: 6px;
+                        padding: 5px 10px;
+                        backdrop-filter: blur(8px);
+                        -webkit-backdrop-filter: blur(8px);
+                        transition: border-color 0.4s ease, box-shadow 0.4s ease;
+                    }
+                    #mo-hinh-3d-hvac #hvac3d-stage-pill::after {
+                        content: '';
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.14) 50%, transparent 75%);
+                        transform: translateX(-120%);
+                        pointer-events: none;
+                    }
+                    #mo-hinh-3d-hvac #hvac3d-stage-pill.is-reconfiguring::after {
+                        animation: hvacStageSheen 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+                    }
+                    @keyframes hvacStageSheen {
+                        0% { transform: translateX(-120%); }
+                        100% { transform: translateX(120%); }
+                    }
+                    #mo-hinh-3d-hvac .stage-bars {
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 2.5px;
+                    }
+                    #mo-hinh-3d-hvac .stage-bars b {
+                        display: block;
+                        width: 10px;
+                        height: 3px;
+                        border-radius: 1px;
+                        background: rgba(100, 116, 139, 0.32);
+                        transition: background-color 0.35s ease;
+                    }
+                    #mo-hinh-3d-hvac .stage-bars b.is-lit {
+                        background: #e2e8f0;
+                    }
+                    #mo-hinh-3d-hvac #hvac3d-stage-pill[data-stage="0"] .stage-bars b.is-lit { background: #34d399; }
+                    #mo-hinh-3d-hvac #hvac3d-stage-pill[data-stage="1"] .stage-bars b.is-lit { background: #38bdf8; }
+                    #mo-hinh-3d-hvac #hvac3d-stage-pill[data-stage="2"] .stage-bars b.is-lit { background: #7dd3fc; }
+                    #mo-hinh-3d-hvac #hvac3d-stage-pill[data-stage="3"] .stage-bars b.is-lit { background: #f1f5f9; }
+
+                    /* Restrained Studio Keylight Vignette (#hvac3d-mode-fx) */
                     #mo-hinh-3d-hvac #hvac3d-mode-fx {
                         position: absolute;
                         inset: 0;
-                        z-index: 22;
+                        z-index: 18;
                         pointer-events: none;
-                        overflow: hidden;
+                        transition: background 0.75s ease;
                     }
-                    #mo-hinh-3d-hvac #hvac3d-mode-fx .mode-fx-layer {
-                        position: absolute;
-                        inset: 0;
-                        opacity: 0;
-                        pointer-events: none;
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx[data-stage="0"] {
+                        background: radial-gradient(ellipse at 50% 55%, rgba(16, 185, 129, 0.04) 0%, transparent 68%);
                     }
-                    /* Viewport FX 1: ECO Bio-Laminar Aura */
-                    #mo-hinh-3d-hvac #hvac3d-mode-fx.fx-eco .mode-fx-eco {
-                        background: radial-gradient(circle at 50% 54%, rgba(16, 185, 129, 0.24) 0%, rgba(52, 211, 153, 0.10) 36%, transparent 68%);
-                        animation: hvacVpEcoWave 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx[data-stage="1"] {
+                        background: radial-gradient(ellipse at 50% 55%, rgba(56, 189, 248, 0.04) 0%, transparent 68%);
                     }
-                    /* Viewport FX 2: STD Blueprint Laser Scanline */
-                    #mo-hinh-3d-hvac #hvac3d-mode-fx.fx-std .mode-fx-std {
-                        inset: -10% 0 auto 0;
-                        height: 68px;
-                        background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.18) 78%, rgba(224, 242, 254, 0.88) 96%, rgba(56, 189, 248, 0.65) 100%);
-                        box-shadow: 0 4px 20px rgba(56, 189, 248, 0.55);
-                        animation: hvacVpStdScan 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx[data-stage="2"] {
+                        background: radial-gradient(ellipse at 50% 52%, rgba(56, 189, 248, 0.08) 0%, transparent 72%);
                     }
-                    /* Viewport FX 3: TURBO Supersonic Shockwave + Wind Streaks */
-                    #mo-hinh-3d-hvac #hvac3d-mode-fx.fx-turbo .mode-fx-turbo {
-                        left: 50%;
-                        top: 50%;
-                        right: auto;
-                        bottom: auto;
-                        width: 160px;
-                        height: 160px;
-                        margin: -80px 0 0 -80px;
-                        border-radius: 9999px;
-                        border: 2.5px solid rgba(125, 211, 252, 0.92);
-                        box-shadow: 0 0 35px rgba(56, 189, 248, 0.85), inset 0 0 24px rgba(255, 255, 255, 0.65);
-                        animation: hvacVpTurboShock 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-                    }
-                    /* Viewport FX 4: CRYO Sub-Zero Frost Rim Crystallization */
-                    #mo-hinh-3d-hvac #hvac3d-mode-fx.fx-cryo .mode-fx-cryo {
-                        box-shadow: inset 0 0 68px rgba(186, 230, 253, 0.52), inset 0 0 22px rgba(255, 255, 255, 0.65);
-                        background:
-                            radial-gradient(circle at 0% 0%, rgba(224, 242, 254, 0.42) 0%, transparent 32%),
-                            radial-gradient(circle at 100% 0%, rgba(165, 243, 252, 0.42) 0%, transparent 32%),
-                            radial-gradient(circle at 0% 100%, rgba(165, 243, 252, 0.42) 0%, transparent 32%),
-                            radial-gradient(circle at 100% 100%, rgba(224, 242, 254, 0.42) 0%, transparent 32%);
-                        animation: hvacVpCryoFrost 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-                    }
-                    /* Floating HUD Mode Toast Pill */
-                    #mo-hinh-3d-hvac #hvac3d-mode-toast {
-                        position: absolute;
-                        top: 12px;
-                        right: 16px;
-                        padding: 5px 12px;
-                        border-radius: 9999px;
-                        font-size: 10.5px;
-                        font-weight: 700;
-                        letter-spacing: 0.06em;
-                        backdrop-filter: blur(10px);
-                        -webkit-backdrop-filter: blur(10px);
-                        opacity: 0;
-                        transform: translateY(-8px) scale(0.94);
-                        transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-                    }
-                    #mo-hinh-3d-hvac #hvac3d-mode-toast.is-shown {
-                        opacity: 1;
-                        transform: translateY(0) scale(1);
-                    }
-                    @keyframes hvacVpEcoWave {
-                        0% { opacity: 0; transform: scale(0.45); }
-                        35% { opacity: 1; }
-                        100% { opacity: 0; transform: scale(1.65); }
-                    }
-                    @keyframes hvacVpStdScan {
-                        0% { opacity: 0; transform: translateY(-40px); }
-                        15% { opacity: 0.95; }
-                        85% { opacity: 0.85; }
-                        100% { opacity: 0; transform: translateY(520px); }
-                    }
-                    @keyframes hvacVpTurboShock {
-                        0% { opacity: 1; transform: scale(0.25); }
-                        100% { opacity: 0; transform: scale(4.4); }
-                    }
-                    @keyframes hvacVpCryoFrost {
-                        0% { opacity: 0; transform: scale(1.04); }
-                        28% { opacity: 1; transform: scale(1); }
-                        100% { opacity: 0; transform: scale(1); }
+                    #mo-hinh-3d-hvac #hvac3d-mode-fx[data-stage="3"] {
+                        background: radial-gradient(ellipse at 50% 50%, rgba(224, 242, 254, 0.10) 0%, rgba(15, 23, 42, 0.0) 74%);
                     }
                 </style>
 
@@ -2115,13 +1973,14 @@ window.hvacSetIcon = function(id, name) {
                             <!-- Vùng chứa Canvas Three.js (Alpha: true) -->
                             <div id="canvas-container" title="Click để Bung hoặc Đóng cụm chi tiết AHU • Di chuột để xoay góc nhìn 3D • Double-Click để chuyển Chế độ quạt"></div>
 
-                            <!-- Lớp hiệu ứng chuyển đổi 4 chế độ (Eco / Std / Turbo / Cryo) -->
-                            <div id="hvac3d-mode-fx" aria-hidden="true">
-                                <div class="mode-fx-layer mode-fx-eco"></div>
-                                <div class="mode-fx-layer mode-fx-std"></div>
-                                <div class="mode-fx-layer mode-fx-turbo"></div>
-                                <div class="mode-fx-layer mode-fx-cryo"></div>
-                                <div id="hvac3d-mode-toast" class="font-mono-tech"></div>
+                            <!-- Lớp ánh sáng nền studio tinh tế & bảng thông số cấp độ cơ khí -->
+                            <div id="hvac3d-mode-fx" data-stage="1" aria-hidden="true"></div>
+                            <div id="hvac3d-stage-pill" data-stage="1" class="hidden sm:flex flex-col items-end gap-0.5 font-mono-tech">
+                                <div class="flex items-center gap-2">
+                                    <span id="hvac3d-stage-title" class="text-[10px] font-bold tracking-wider text-slate-100">HÌNH THÁI II · TIÊU CHUẨN ASHRAE</span>
+                                    <span class="stage-bars" id="hvac3d-stage-bars"><b class="is-lit"></b><b class="is-lit"></b><b></b><b></b></span>
+                                </div>
+                                <div id="hvac3d-stage-spec" class="text-[9.5px] text-slate-400 tracking-wide">Cửa hút mở 100% • Coil đồng 6 hàng chuẩn</div>
                             </div>
 
                             <!-- SVG Leader Lines nối từ tâm từng cụm 3D tới nhãn MEP -->
@@ -2214,7 +2073,7 @@ window.hvacSetIcon = function(id, name) {
                                 <div class="h-3 w-[1px] bg-slate-700 hidden sm:block"></div>
                                 <div class="flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-full bg-[#0284C7] shadow-[0_0_10px_#0284C7]"></span>
-                                    <span class="text-slate-300"><span id="hvac3d-leg-supply">Gió lạnh cấp sau Coil Chiller</span> <span class="font-mono-tech text-sky-400">(14.0°C)</span></span>
+                                    <span class="text-slate-300"><span id="hvac3d-leg-supply">Gió lạnh cấp sau Coil Chiller</span> <span id="hud-leg-temp" class="font-mono-tech text-sky-400">(14.0°C)</span></span>
                                 </div>
                             </div>
 
@@ -7057,781 +6916,6 @@ return c1+c2+c3+c4; })()
             updateHvacUnitOptions();
         })();
     </script>
-    <script>
-        (function(){
-          // ---- Phần tử DOM ----
-          var stage=document.getElementById('tong-quan');
-          var titleWrap=document.getElementById('hvacBrandTitle');
-          var h1=document.getElementById('hvacBrandTitle');
-          var cv=document.getElementById('hvacFireCanvas');
-          var ctx=cv.getContext('2d');          // canvas lửa
-          var wv=document.getElementById('hvacWaterCanvas');
-          var wc=wv.getContext('2d');           // canvas nước
-          var hintBtn=document.getElementById('hintBtn');
-          var hintText=document.getElementById('hintText');
-          var iconFlame=document.getElementById('iconFlame');
-          var iconDrop=document.getElementById('iconDrop');
-        
-          var reduced=false;
-          try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-        
-          // ---- Thông số ----
-          var POUR_MS = reduced ? 300 : 1750;  // thời gian vòi nước quét hết chữ
-          var IGN_MS  = reduced ? 300 : 1100;  // thời gian lửa bén lại
-          var TAIL_MS = 480;                   // nước còn chảy thêm một chút sau khi quét xong
-          var FIRE_RATE = 9.5;                 // hạt lửa/giây mỗi nguồn (đồng đều toàn dòng chữ)
-          var FLARE_RATE = 16;                 // hạt đợt bùng/giây khi bùng ngọn lửa / gặp nước
-          var SWELL_DIST = 78;                 // khoảng cách phía trước mặt nước mà lửa bắt đầu phồng
-          var STREAM_GAP = 30;                 // khoảng cách giữa các tia nước
-          var RING_LIFE = 0.9;                 // thời gian một vòng sóng lan ra rồi tan
-          var MAX_PARTS = 1500, MAX_DROPS = 80;
-          var STREAM_FADE = 0.7, STREAM_CLEAN = 0.8;
-        
-          var rnd=function(a,b){return a+Math.random()*(b-a);};
-        
-          // ---- Hiệu ứng âm thanh Web Audio: Nước dội vào lửa xèo xèo bốc hơi & Nhóm lửa bùng ----
-          var sfxNoiseBuf = null, activeSfxNodes = [], activeSfxTimers = [];
-          function stopHeroSFX(){
-            while(activeSfxTimers.length){ clearTimeout(activeSfxTimers.pop()); }
-            while(activeSfxNodes.length){
-              var nd=activeSfxNodes.pop();
-              try{ if(nd.stop) nd.stop(); }catch(e){}
-              try{ if(nd.disconnect) nd.disconnect(); }catch(e){}
-            }
-          }
-          function ensureSfxCtx(){
-            try{
-              if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-              if(audioCtx.state === 'suspended') audioCtx.resume().catch(function(){});
-              if(!sfxNoiseBuf){
-                var sr = audioCtx.sampleRate, len = Math.floor(sr * 3.2);
-                sfxNoiseBuf = audioCtx.createBuffer(1, len, sr);
-                var ch = sfxNoiseBuf.getChannelData(0), b0 = 0, b1 = 0, b2 = 0;
-                for(var i=0;i<len;i++){
-                  var w = Math.random()*2 - 1;
-                  b0 = 0.997*b0 + w*0.029;
-                  b1 = 0.985*b1 + w*0.032;
-                  b2 = 0.950*b2 + w*0.048;
-                  // Pha tiếng ồn trắng + hồng + gai nổ lách tách của giọt nước sôi trên lửa nóng
-                  var crackle = (Math.random() < 0.018) ? (Math.random()*2 - 1)*0.85 : 0;
-                  ch[i] = Math.max(-1, Math.min(1, w*0.52 + (b0+b1+b2)*1.35 + crackle));
-                }
-              }
-              return audioCtx;
-            }catch(e){ return null; }
-          }
-          function playPourSteamSFX(){
-            var ac = ensureSfxCtx();
-            if(!ac || !sfxNoiseBuf) return;
-            stopHeroSFX();
-            var now = ac.currentTime;
-            var dur = (POUR_MS + TAIL_MS) / 1000;
-
-            // 1. Tiếng nước xối từ giàn phun xuống chữ
-            var waterSrc = ac.createBufferSource();
-            waterSrc.buffer = sfxNoiseBuf; waterSrc.loop = true;
-            var waterBp = ac.createBiquadFilter();
-            waterBp.type = 'bandpass'; waterBp.Q.value = 0.85;
-            waterBp.frequency.setValueAtTime(480, now);
-            waterBp.frequency.linearRampToValueAtTime(860, now + dur * 0.35);
-            waterBp.frequency.linearRampToValueAtTime(410, now + dur + 0.25);
-            var waterLp = ac.createBiquadFilter();
-            waterLp.type = 'lowpass'; waterLp.frequency.value = 2300;
-            var waterGain = ac.createGain();
-            waterGain.gain.setValueAtTime(0.0001, now);
-            waterGain.gain.linearRampToValueAtTime(0.18, now + 0.10);
-            waterGain.gain.setValueAtTime(0.16, now + dur * 0.72);
-            waterGain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.35);
-            waterSrc.connect(waterBp); waterBp.connect(waterLp); waterLp.connect(waterGain); waterGain.connect(ac.destination);
-            waterSrc.start(now); waterSrc.stop(now + dur + 0.4);
-            activeSfxNodes.push(waterSrc, waterGain);
-
-            // 2. Tiếng "XÈO XÈO!" đặc trưng khi nước chạm vào lửa đang cháy rực & bốc hơi sôi
-            var sizzleSrc = ac.createBufferSource();
-            sizzleSrc.buffer = sfxNoiseBuf; sizzleSrc.loop = true;
-            sizzleSrc.playbackRate.setValueAtTime(1.12, now);
-            sizzleSrc.playbackRate.linearRampToValueAtTime(0.92, now + dur + 0.85);
-            var sizzleHp = ac.createBiquadFilter();
-            sizzleHp.type = 'highpass'; sizzleHp.frequency.value = 2300;
-            var sizzlePeak = ac.createBiquadFilter();
-            sizzlePeak.type = 'peaking'; sizzlePeak.frequency.value = 4700; sizzlePeak.Q.value = 1.1; sizzlePeak.gain.value = 6.5;
-            var sizzleGain = ac.createGain();
-            sizzleGain.gain.setValueAtTime(0.0001, now);
-            sizzleGain.gain.linearRampToValueAtTime(0.28, now + 0.14);
-            sizzleGain.gain.setValueAtTime(0.25, now + dur * 0.78);
-            sizzleGain.gain.exponentialRampToValueAtTime(0.055, now + dur + 0.35);
-            sizzleGain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.95);
-            sizzleSrc.connect(sizzleHp); sizzleHp.connect(sizzlePeak); sizzlePeak.connect(sizzleGain); sizzleGain.connect(ac.destination);
-            sizzleSrc.start(now + 0.04); sizzleSrc.stop(now + dur + 1.0);
-            activeSfxNodes.push(sizzleSrc, sizzleGain);
-
-            // 3. Tiếng luồng hơi nước nóng bốc lên nghi ngút (mid-body steam whoosh)
-            var steamSrc = ac.createBufferSource();
-            steamSrc.buffer = sfxNoiseBuf; steamSrc.loop = true;
-            var steamBp = ac.createBiquadFilter();
-            steamBp.type = 'bandpass'; steamBp.Q.value = 0.65;
-            steamBp.frequency.setValueAtTime(1750, now + 0.06);
-            steamBp.frequency.exponentialRampToValueAtTime(640, now + dur + 0.9);
-            var steamGain = ac.createGain();
-            steamGain.gain.setValueAtTime(0.0001, now);
-            steamGain.gain.linearRampToValueAtTime(0.21, now + 0.24);
-            steamGain.gain.setValueAtTime(0.16, now + dur * 0.75);
-            steamGain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.95);
-            steamSrc.connect(steamBp); steamBp.connect(steamGain); steamGain.connect(ac.destination);
-            steamSrc.start(now + 0.05); steamSrc.stop(now + dur + 1.0);
-            activeSfxNodes.push(steamSrc, steamGain);
-
-            // 4. Tiếng bùng hơi trầm lúc nước mới dội trúng lửa + tiếng giọt nước bắn tý tách
-            var thump = ac.createOscillator(), thumpGain = ac.createGain();
-            thump.type = 'sine';
-            thump.frequency.setValueAtTime(115, now + 0.05);
-            thump.frequency.exponentialRampToValueAtTime(38, now + 0.34);
-            thumpGain.gain.setValueAtTime(0.0001, now + 0.04);
-            thumpGain.gain.linearRampToValueAtTime(0.18, now + 0.08);
-            thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
-            thump.connect(thumpGain); thumpGain.connect(ac.destination);
-            thump.start(now + 0.04); thump.stop(now + 0.38);
-            activeSfxNodes.push(thump, thumpGain);
-
-            var dropCount = reduced ? 3 : 12;
-            for(var d=0; d<dropCount; d++){
-              (function(delay){
-                var tid = setTimeout(function(){
-                  if(state !== 'pouring' && state !== 'doused') return;
-                  try{
-                    var t0 = ac.currentTime;
-                    var o = ac.createOscillator(), g = ac.createGain();
-                    var f0 = rnd(720, 1480);
-                    o.type = 'sine';
-                    o.frequency.setValueAtTime(f0, t0);
-                    o.frequency.exponentialRampToValueAtTime(f0 * rnd(1.25, 1.55), t0 + 0.042);
-                    g.gain.setValueAtTime(0.026, t0);
-                    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.048);
-                    o.connect(g); g.connect(ac.destination);
-                    o.start(t0); o.stop(t0 + 0.052);
-                  }catch(e){}
-                }, delay);
-                activeSfxTimers.push(tid);
-              })(Math.round(70 + (d / dropCount) * POUR_MS * 0.92 + rnd(0, 65)));
-            }
-          }
-          function playIgniteFireSFX(){
-            var ac = ensureSfxCtx();
-            if(!ac || !sfxNoiseBuf) return;
-            stopHeroSFX();
-            var now = ac.currentTime;
-            var dur = IGN_MS / 1000;
-            // Tiếng lửa táp "BÙNG!" ấm và dày khi nhóm lửa trở lại
-            var fireSrc = ac.createBufferSource();
-            fireSrc.buffer = sfxNoiseBuf; fireSrc.loop = true;
-            fireSrc.playbackRate.value = 0.78;
-            var fireBp = ac.createBiquadFilter();
-            fireBp.type = 'bandpass'; fireBp.Q.value = 0.75;
-            fireBp.frequency.setValueAtTime(140, now);
-            fireBp.frequency.exponentialRampToValueAtTime(540, now + dur * 0.42);
-            fireBp.frequency.exponentialRampToValueAtTime(210, now + dur + 0.25);
-            var fireGain = ac.createGain();
-            fireGain.gain.setValueAtTime(0.0001, now);
-            fireGain.gain.linearRampToValueAtTime(0.24, now + 0.16);
-            fireGain.gain.exponentialRampToValueAtTime(0.0001, now + dur + 0.30);
-            fireSrc.connect(fireBp); fireBp.connect(fireGain); fireGain.connect(ac.destination);
-            fireSrc.start(now); fireSrc.stop(now + dur + 0.34);
-            activeSfxNodes.push(fireSrc, fireGain);
-          }
-        
-          // ---- Trạng thái ----
-          var state='burning', phaseT=0, pipeA=0, last=0, curT=0, steamAcc=0, afterSteamT=0;
-          var frameOn=true, rafId=0;
-          var W=0, H=0, dpr=1;
-          var lines=[], emitters=[], nozzles=[], parts=[], streams=[], rings=[], wdrops=[];
-          var geo={left:0,right:0,barY:0,bottom:0};
-        
-          // Sprite tạo sẵn một lần, vẽ bằng drawImage cho nhẹ máy
-          function sprite(stops){
-            var c=document.createElement('canvas');
-            c.width=c.height=64;
-            var g=c.getContext('2d');
-            var grd=g.createRadialGradient(32,32,0,32,32,32);
-            stops.forEach(function(s){grd.addColorStop(s[0],s[1]);});
-            g.fillStyle=grd;
-            g.fillRect(0,0,64,64);
-            return c;
-          }
-          var SP={
-            hot:  sprite([[0,'rgba(255,254,238,1)'],[0.34,'rgba(255,212,105,0.95)'],[0.68,'rgba(255,105,28,0.44)'],[1,'rgba(255,60,10,0)']]),
-            mid:  sprite([[0,'rgba(255,200,88,0.98)'],[0.48,'rgba(255,96,24,0.58)'],[1,'rgba(190,32,5,0)']]),
-            deep: sprite([[0,'rgba(242,78,22,0.88)'],[0.58,'rgba(155,28,6,0.42)'],[1,'rgba(65,10,2,0)']]),
-            smoke:sprite([[0,'rgba(170,178,190,0.85)'],[0.5,'rgba(120,128,140,0.42)'],[1,'rgba(100,106,114,0)']]),
-            steam:sprite([[0,'rgba(250,253,255,0.94)'],[0.36,'rgba(226,243,254,0.66)'],[0.72,'rgba(192,224,244,0.22)'],[1,'rgba(180,215,240,0)']]),
-            wdrop:sprite([[0,'rgba(235,250,255,1)'],[0.45,'rgba(90,180,240,0.9)'],[1,'rgba(20,90,170,0)']])
-          };
-        
-          function mkLine(l,t,r,b){
-            // imp: điểm tia nước chạm tới, gần đường chân chữ (baseline) thay vì phần trên chữ
-            return {l:l,t:t,r:r,b:b,w:r-l,h:b-t,imp:t+(b-t)*0.8};
-          }
-          function mkEm(x,y,sp,h){
-            return {
-              x:x, y:y, sp:sp,
-              h:h,                          // độ sáng nền của nguồn (0..1)
-              on:true, gt:rnd(0.5,2), gl:1, // trạng thái phập phùng
-              seed:rnd(0,100),
-              acc:0, fAcc:0,                // bộ đếm hạt thường và hạt của đợt bùng
-              flareT:0,                     // thời gian còn lại của đợt bùng
-              wet:false,                    // đã bị nước quét qua hay chưa
-              prev:h
-            };
-          }
-        
-          // Đo đúng vị trí từng từ trên DOM (tránh nhân đôi rect của span + text node) để lửa cháy đều 100% chiều dài dòng chữ
-          function measure(){
-            var sr=stage.getBoundingClientRect();
-            if(sr.width<4 || sr.height<4) return;
-            W=sr.width; H=sr.height;
-            dpr=window.devicePixelRatio||1;
-            [cv,wv].forEach(function(c){
-              c.width=Math.round(W*dpr);
-              c.height=Math.round(H*dpr);
-            });
-        
-            var wordEls=h1.querySelectorAll('.hvac-title-word');
-            var wordBoxes=[];
-            for(var wi=0;wi<wordEls.length;wi++){
-              var wr=wordEls[wi].getBoundingClientRect();
-              if(wr.width<2 || wr.height<2) continue;
-              wordBoxes.push(mkLine(wr.left-sr.left,wr.top-sr.top,wr.right-sr.left,wr.bottom-sr.top));
-            }
-            if(!wordBoxes.length){
-              var hr=h1.getBoundingClientRect();
-              if(hr.width>=2) wordBoxes.push(mkLine(hr.left-sr.left,hr.top-sr.top,hr.right-sr.left,hr.bottom-sr.top));
-            }
-            if(!wordBoxes.length) return;
-        
-            // Gộp các từ nằm cùng một hàng thành từng dòng chuẩn cho giàn vòi nước & vùng giới hạn
-            lines=[];
-            wordBoxes.forEach(function(wb){
-              var row=null;
-              for(var li=0;li<lines.length;li++){
-                if(Math.abs(wb.t-lines[li].t)<wb.h*0.55){ row=lines[li]; break; }
-              }
-              if(!row){
-                lines.push(mkLine(wb.l,wb.t,wb.r,wb.b));
-              } else {
-                var nl=Math.min(row.l,wb.l), nt=Math.min(row.t,wb.t), nr=Math.max(row.r,wb.r), nb=Math.max(row.b,wb.b);
-                row.l=nl; row.t=nt; row.r=nr; row.b=nb; row.w=nr-nl; row.h=nb-nt; row.imp=nt+(nb-nt)*0.8;
-              }
-            });
-        
-            geo.left=Math.min.apply(null,lines.map(function(q){return q.l;}));
-            geo.right=Math.max.apply(null,lines.map(function(q){return q.r;}));
-            geo.barY=Math.min.apply(null,lines.map(function(q){return q.t;}))-36;
-            geo.bottom=Math.max.apply(null,lines.map(function(q){return q.b;}));
-        
-            // Rải nguồn lửa chia đều theo từng đoạn từ đầu đến cuối mỗi chữ (không chồng lấp, không dồn góc)
-            var lit=(state==='burning')?1:0;
-            emitters=[];
-            wordBoxes.forEach(function(wb){
-              var n=Math.max(3,Math.round(wb.w/9));
-              var stepW=wb.w/n;
-              for(var k=0;k<n;k++){
-                var ex=wb.l+(k+0.5)*stepW+rnd(-stepW*0.28,stepW*0.28);
-                var ey=rnd(wb.t+wb.h*0.58,wb.t+wb.h*0.95);
-                emitters.push(mkEm(ex,ey,3.2,lit));
-              }
-            });
-        
-            // Các đầu phun trên ống nước, cách nhau 16px phủ hết toàn bộ dòng chữ
-            nozzles=[];
-            for(var x=geo.left;x<=geo.right+8;x+=16) nozzles.push({x:x,acc:0});
-          }
-        
-          // boost = true: hạt lửa bùng vọt cao hoặc cụm hơi nước bốc mạnh khi gặp lửa nóng
-          function spawnPart(k,x,y,boost){
-            if(parts.length>=MAX_PARTS) return;
-            var q={k:k,x:x,y:y,vx:0,vy:0,life:1,age:0,s:10,grow:0,seed:rnd(0,6.28)};
-            if(k==='fire'){
-              q.vx=rnd(-18,18); q.vy=-rnd(95,195); q.life=rnd(0.50,1.02); q.s=rnd(18,30);
-              if(boost){ q.vx=rnd(-34,34); q.vy=-rnd(185,295); q.life=rnd(0.52,0.92); q.s=rnd(28,44); }
-            }
-            else if(k==='ember'){ q.vx=rnd(-32,32); q.vy=-rnd(145,260); q.life=rnd(0.95,1.65); q.s=rnd(3.2,5.2); }
-            else if(k==='smoke'){ q.vx=rnd(-12,12); q.vy=-rnd(22,42);  q.life=rnd(2.2,3.2);  q.s=rnd(18,28); q.grow=11; }
-            else if(k==='steam'){
-              if(boost){ q.vx=rnd(-26,26); q.vy=-rnd(58,116); q.life=rnd(1.4,2.3); q.s=rnd(28,44); q.grow=rnd(30,48); }
-              else     { q.vx=rnd(-18,18); q.vy=-rnd(42,86);  q.life=rnd(1.2,1.95); q.s=rnd(20,32); q.grow=rnd(22,36); }
-            }
-            parts.push(q);
-          }
-        
-          // Giọt bắn ra quanh chỗ tia nước chạm chữ
-          function spawnDrop(x,y){
-            if(wdrops.length>=MAX_DROPS) return;
-            wdrops.push({x:x,y:y,vx:rnd(-50,50),vy:rnd(-90,-30),age:0,life:rnd(0.4,0.7),r:rnd(1.5,3)});
-          }
-        
-          // Điểm chạm của tia nước: dòng chữ đầu tiên mà tia rơi trúng theo phương ngang
-          function impactFor(x){
-            for(var i=0;i<lines.length;i++){
-              var ln=lines[i];
-              if(x>=ln.l-6 && x<=ln.r+6) return {x:x,y:ln.imp};
-            }
-            return {x:x,y:lines[0].imp};
-          }
-        
-          // Một tia nước: từ ống phía trên xuống chạm chữ, lắc nhẹ như dòng nước thật
-          function mkStream(x0){
-            var im=impactFor(x0);
-            return {
-              x0:x0,
-              phase:rnd(0,6.28),
-              speed:rnd(2.2,3.2),
-              amp:rnd(1.5,3.5),   // độ lắc ngang rất nhỏ
-              top:geo.barY+9,
-              impX:im.x,
-              impY:im.y,
-              started:false, born:-1, dieAt:-1, nextRing:0
-            };
-          }
-        
-          // Nối các điểm bằng đường cong bậc hai qua trung điểm cho mượt
-          function traceSmooth(c,pts,move){
-            if(move) c.moveTo(pts[0].x,pts[0].y);
-            else c.lineTo(pts[0].x,pts[0].y);
-            for(var i=1;i<pts.length-1;i++){
-              var mx=(pts[i].x+pts[i+1].x)/2, my=(pts[i].y+pts[i+1].y)/2;
-              c.quadraticCurveTo(pts[i].x,pts[i].y,mx,my);
-            }
-            var last=pts[pts.length-1];
-            c.lineTo(last.x,last.y);
-          }
-        
-          // Hình dạng tia nước tại thời điểm tt: lắc nhẹ tăng dần về phía dưới
-          function streamPts(st,tt){
-            var N=24, pts=[];
-            for(var i=0;i<N;i++){
-              var s=i/(N-1);
-              var x=st.x0+st.amp*Math.sin(2*Math.PI*1.5*s+st.phase+tt*st.speed)*s;
-              var y=st.top+(st.impY-st.top)*s;
-              pts.push({x:x,y:y});
-            }
-            return pts;
-          }
-        
-          // Vẽ tia nước: quầng xanh bên ngoài, thân xanh sáng, lõi trắng
-          function drawStream(st,a){
-            var pts=streamPts(st,curT);
-            wc.globalAlpha=a;
-            wc.lineCap='round';
-            wc.beginPath(); traceSmooth(wc,pts,true);
-            wc.strokeStyle='rgba(80,220,255,0.28)';
-            wc.lineWidth=9;
-            wc.stroke();
-            wc.beginPath(); traceSmooth(wc,pts,true);
-            wc.strokeStyle='rgba(150,235,255,0.9)';
-            wc.lineWidth=3.2;
-            wc.stroke();
-            wc.beginPath(); traceSmooth(wc,pts,true);
-            wc.strokeStyle='rgba(255,255,255,0.95)';
-            wc.lineWidth=1.1;
-            wc.stroke();
-            wc.globalAlpha=1;
-          }
-        
-          // Vòng sóng lan ra từ điểm chạm: dẹt theo phối cảnh, mờ dần khi lan rộng
-          function drawRing(rg){
-            var k=rg.age/RING_LIFE;
-            var rx=4+24*k, ry=rx*0.28;
-            wc.globalAlpha=(1-k)*0.9;
-            wc.beginPath();
-            wc.ellipse(rg.x,rg.y,rx,ry,0,0,Math.PI*2);
-            wc.strokeStyle='rgba(235,252,255,1)';
-            wc.lineWidth=1.6;
-            wc.stroke();
-            wc.beginPath();
-            wc.ellipse(rg.x,rg.y,rx*0.6,ry*0.6,0,0,Math.PI*2);
-            wc.strokeStyle='rgba(160,235,255,1)';
-            wc.lineWidth=1;
-            wc.stroke();
-            wc.globalAlpha=1;
-          }
-        
-          var TXT={burning:'Nhấn để dập lửa',pouring:'Đang tưới nước…',doused:'Nhấn để nhóm lại lửa',igniting:'Đang nhóm lửa…'};
-          function setState(s){
-            state=s;
-            phaseT=0;
-            stage.dataset.state=s;
-            titleWrap.classList.toggle('hvac-title-fire',s==='burning'||s==='igniting');
-            titleWrap.classList.toggle('hvac-title-water',s==='pouring');
-            titleWrap.classList.toggle('hvac-title-doused',s==='doused');
-            hintText.textContent=TXT[s];
-            var wet=(s==='pouring'||s==='doused');
-            iconFlame.hidden=wet;
-            iconDrop.hidden=!wet;
-            titleWrap.setAttribute('aria-pressed',wet?'true':'false');
-        
-            // Bắt đầu tưới: tạo các tia nước dọc chữ, tia nào được mặt nước quét tới sẽ chảy
-            if(s==='pouring' && geo.right>geo.left){
-              var N=Math.max(4,Math.round((geo.right-geo.left)/STREAM_GAP));
-              for(var i=0;i<N;i++){
-                var x0=geo.left+(i+0.5)*(geo.right-geo.left)/N+rnd(-6,6);
-                streams.push(mkStream(x0));
-              }
-            }
-            // Dừng tưới: các tia đang chảy bắt đầu mờ dần, hơi nước ấm còn bốc thêm một lúc
-            if(s==='doused'){
-              afterSteamT=1.35;
-              streams.forEach(function(st){ if(st.started && st.dieAt<0) st.dieAt=curT; });
-            }
-          }
-        
-          // Mỗi frame: cập nhật trạng thái, lửa, nước và hơi nước bốc hơi
-          function step(dt,t){
-            curT=t;
-            phaseT+=dt*1000;
-        
-            // Mặt nước quét từ trái sang phải (pouring) hoặc lửa bén lại (igniting)
-            var front=geo.left, p=0;
-            if(state==='pouring'){
-              p=Math.min(1,phaseT/POUR_MS);
-              front=geo.left+(geo.right-geo.left)*p;
-              if(phaseT>POUR_MS+TAIL_MS) setState('doused');
-            } else if(state==='igniting'){
-              p=Math.min(1,phaseT/IGN_MS);
-              front=geo.left+(geo.right-geo.left)*p;
-              if(p>=1) setState('burning');
-            }
-        
-            // ---- Nguồn lửa (duyệt từ vị trí ngẫu nhiên mỗi frame để phân bổ hạt đều 100% trái -> phải) ----
-            var eLen=emitters.length, startIdx=eLen?((Math.random()*eLen)|0):0;
-            for(var i=0;i<eLen;i++){
-              var e=emitters[(startIdx+i)%eLen];
-        
-              // Mục tiêu độ sáng: đang cháy = 1, phía sau mặt nước = 0
-              var target;
-              if(state==='burning') target=1;
-              else if(state==='pouring') target=(e.x>front)?1:0;
-              else if(state==='igniting') target=(e.x<=front)?1:0;
-              else target=0;
-        
-              // Đang cháy bình thường: thỉnh thoảng tự bùng ngọn lửa cao "bùng bùng" sống động trên toàn dòng chữ
-              if(state==='burning' && e.flareT<=0 && Math.random()<dt*0.85){
-                e.flareT=rnd(0.22,0.42);
-              }
-              // Nguồn vừa bị nước quét qua: bùng lên một đợt ngắn rồi tắt và bốc hơi mạnh
-              if(state==='pouring' && target===0 && !e.wet){
-                e.wet=true;
-                e.flareT=0.40;
-              }
-              // Nguồn vừa bén lại: cũng bùng mạnh một nhịp
-              if(state==='igniting' && target===1 && e.wet){
-                e.wet=false;
-                e.flareT=0.35;
-              }
-        
-              // Tắt nhanh khi bị nước dội, bật lại chậm hơn như lửa bén dần
-              var rate=(target<e.h)?9:3.4;
-              e.h+=Math.max(-rate*dt,Math.min(rate*dt,target-e.h));
-        
-              // Phập phùng: nguồn lúc bùng mạnh lúc dịu nhẹ
-              e.gt-=dt;
-              if(e.gt<=0){
-                e.on=!e.on;
-                e.gt=e.on?rnd(0.7,2.4):rnd(0.08,0.28);
-              }
-              e.gl+=((e.on?1.08:0.42)-e.gl)*Math.min(1,dt*10);
-        
-              // Sóng gió lùa dọc dòng chữ làm ngọn lửa bùng cuộn từng đợt
-              var gust=0.92+0.34*Math.sin(t*4.6-e.x*0.02)+0.20*Math.sin(t*8.4+e.seed*1.3);
-        
-              // Lửa ngay phía trước mặt nước phồng to trước khi nước tới (hơi nóng đẩy lửa)
-              var swell=0;
-              if(state==='pouring' && target===1){
-                var ahead=e.x-front;
-                if(ahead<SWELL_DIST) swell=1.05*(1-Math.max(0,ahead)/SWELL_DIST);
-              }
-        
-              // Hạt lửa thường + tàn lửa bay lên
-              var inten=e.h*e.gl*Math.max(0.45,gust)*(1+swell);
-              e.acc+=inten*FIRE_RATE*dt;
-              while(e.acc>=1){
-                e.acc-=1;
-                if(parts.length<MAX_PARTS){
-                  spawnPart(Math.random()<0.12?'ember':'fire', e.x+rnd(-e.sp,e.sp), e.y+rnd(-3,2), false);
-                }
-              }
-        
-              // Đợt bùng ("bùng bùng"): lưỡi lửa lớn, nóng rực, vọt cao kèm tia lửa
-              if(e.flareT>0){
-                var fr=Math.min(1,e.flareT/0.4);
-                e.fAcc+=FLARE_RATE*fr*dt;
-                while(e.fAcc>=1){
-                  e.fAcc-=1;
-                  if(parts.length<MAX_PARTS){
-                    spawnPart(Math.random()<0.18?'ember':'fire', e.x+rnd(-e.sp*1.2,e.sp*1.2), e.y, true);
-                  }
-                }
-                e.flareT-=dt;
-              }
-        
-              // Nguồn lửa vừa gặp nước tắt đi -> nước sôi bốc hơi trắng xóa nghi ngút + khói nhẹ
-              if(e.prev>0.45 && e.h<=0.45 && state!=='burning'){
-                spawnPart('steam',e.x+rnd(-6,6),e.y-rnd(0,6),true);
-                spawnPart('steam',e.x+rnd(-10,10),e.y-rnd(4,12),false);
-                spawnPart('smoke',e.x+rnd(-4,4),e.y-2,false);
-              }
-              e.prev=e.h;
-            }
-        
-            // Khói & hơi nước ấm còn bốc lảng bảng sau khi vừa dập lửa xong
-            if(state==='doused' && afterSteamT>0){
-              afterSteamT=Math.max(0,afterSteamT-dt);
-              if(emitters.length && Math.random()<dt*16*(afterSteamT/1.35)){
-                var se=emitters[(Math.random()*emitters.length)|0];
-                spawnPart('steam',se.x+rnd(-8,8),se.y-rnd(2,8),false);
-              }
-            }
-            if((state==='doused'||state==='pouring') && Math.random()<0.06 && emitters.length){
-              var ee=emitters[(Math.random()*emitters.length)|0];
-              if(ee.h<0.2) spawnPart('smoke',ee.x+rnd(-4,4),ee.y-6,false);
-            }
-        
-            // Ống nước: hiện khi đang tưới, mờ dần khi xong
-            var pipeTarget=(state==='pouring')?1:0;
-            pipeA+=(pipeTarget-pipeA)*Math.min(1,dt*6);
-        
-            // Luồng hơi nước sôi bốc mạnh ngay tại ranh giới nước chạm vào chữ đang cháy
-            if(state==='pouring' && lines.length){
-              steamAcc+=dt*(p<0.98?30:14);
-              while(steamAcc>=1 && parts.length<MAX_PARTS){
-                steamAcc-=1;
-                var ly=lines[(Math.random()*lines.length)|0];
-                var sx=Math.max(ly.l,Math.min(ly.r,front+rnd(-18,14)));
-                spawnPart('steam',sx,rnd(ly.t+ly.h*0.35,ly.b),p<0.95 && Math.random()<0.55);
-              }
-              if(steamAcc>3) steamAcc=3;
-            }
-        
-            // ---- Nước: tia nước bắt đầu chảy khi mặt nước quét tới; chạm chữ nóng tạo sóng, giọt bắn & hơi nước ----
-            for(var ri=0;ri<streams.length;ri++){
-              var st=streams[ri];
-              if(!st.started && state==='pouring' && front>=st.x0-2){
-                st.started=true;
-                st.born=t;
-                st.nextRing=t;
-                spawnPart('steam',st.impX+rnd(-5,5),st.impY-2,true);
-              }
-              if(st.started && st.dieAt<0 && state==='pouring' && t>=st.nextRing){
-                var rx=st.x0+st.amp*Math.sin(2*Math.PI*1.5+st.phase+t*st.speed);
-                rings.push({x:rx,y:st.impY,age:0});
-                spawnDrop(rx,st.impY);
-                if(t-st.born<1.15) spawnPart('steam',rx+rnd(-6,6),st.impY-3,t-st.born<0.55);
-                st.nextRing=t+rnd(0.28,0.46);
-              }
-            }
-            // Tia nước đã mờ hẳn thì bỏ đi
-            streams=streams.filter(function(st){ return !(st.dieAt>=0 && t-st.dieAt>STREAM_CLEAN); });
-        
-            // Vòng sóng: lan rồi tan
-            for(var gi=rings.length-1;gi>=0;gi--){
-              rings[gi].age+=dt;
-              if(rings[gi].age>RING_LIFE) rings.splice(gi,1);
-            }
-        
-            // Giọt bắn: rơi có trọng lực
-            for(var di=wdrops.length-1;di>=0;di--){
-              var w=wdrops[di];
-              w.age+=dt;
-              w.vy+=800*dt;
-              w.x+=w.vx*dt;
-              w.y+=w.vy*dt;
-              if(w.age>w.life || w.y>H+10) wdrops.splice(di,1);
-            }
-        
-            // ---- Cập nhật hạt lửa, khói, hơi nước ----
-            for(var pi=parts.length-1;pi>=0;pi--){
-              var q=parts[pi];
-              q.age+=dt;
-              if(q.age>q.life){parts.splice(pi,1);continue;}
-              if(q.k==='fire'||q.k==='ember'){
-                q.vx+=Math.sin(t*10.5+q.seed-q.y*0.03)*58*dt; // gió xoáy làm lưỡi lửa uốn lượn bùng bùng
-                q.vx*=(1-1.35*dt);
-                q.vy-=(q.k==='ember'?38:28)*dt;               // lực nổi mạnh đẩy ngọn lửa vọt cao
-                q.vy*=(1-0.55*dt);
-              } else {
-                q.vx*=(1-0.55*dt);
-                q.vy*=(1-0.28*dt);
-                q.s+=(q.grow||(q.k==='smoke'?10:26))*dt;      // hơi nước & khói nở phồng bồng bềnh khi bay lên
-              }
-              var wob=q.k==='steam'?Math.sin(t*2.6+q.seed)*14:(q.k==='smoke'?Math.sin(t*1.7+q.seed)*6:0);
-              q.x+=(q.vx+wob)*dt;
-              q.y+=q.vy*dt;
-            }
-          }
-        
-          function draw(){
-            // ---- Canvas lửa ----
-            ctx.setTransform(dpr,0,0,dpr,0,0);
-            ctx.clearRect(0,0,W,H);
-        
-            // 1. Khói âm ỉ phía sau
-            ctx.globalCompositeOperation='source-over';
-            for(var i=0;i<parts.length;i++){
-              var q=parts[i];
-              if(q.k!=='smoke') continue;
-              var tt=q.age/q.life;
-              ctx.globalAlpha=Math.min(1,tt*6)*(1-tt)*0.42;
-              ctx.drawImage(SP.smoke,q.x-q.s/2,q.y-q.s/2,q.s,q.s);
-            }
-        
-            // 2. Ống nước phía trên chữ, chỉ hiện khi đang tưới
-            if(pipeA>0.01){
-              ctx.globalAlpha=pipeA;
-              var px=geo.left-8, pw=geo.right-geo.left+16;
-              ctx.fillStyle='#4a525c';
-              ctx.fillRect(px,geo.barY,pw,9);
-              ctx.fillStyle='#9aa4b0';
-              ctx.fillRect(px,geo.barY,pw,2);
-              ctx.fillStyle='#2b3037';
-              for(var j=0;j<nozzles.length;j++) ctx.fillRect(nozzles[j].x-2,geo.barY+9,4,5);
-              ctx.globalAlpha=1;
-            }
-        
-            // 3. Lửa cháy bùng bùng: pha cộng sáng, kéo thon theo chiều dọc thành hình lưỡi lửa
-            ctx.globalCompositeOperation='lighter';
-            for(var f=0;f<parts.length;f++){
-              var F=parts[f];
-              if(F.k!=='fire'&&F.k!=='ember') continue;
-              var u=F.age/F.life;
-              var spr=(F.k==='ember')?SP.hot:(u<0.28?SP.hot:(u<0.64?SP.mid:SP.deep));
-              ctx.globalAlpha=Math.min(1,(1-u)*1.3)*(F.k==='ember'?0.95:0.58);
-              if(F.k==='ember'){
-                ctx.drawImage(spr,F.x-F.s/2,F.y-F.s/2,F.s,F.s);
-              } else {
-                var shape=u<0.26?(0.85+u*1.15):Math.max(0.32,1.15-(u-0.26)*1.08);
-                var dw=F.s*shape, dh=dw*1.32;
-                ctx.drawImage(spr,F.x-dw/2,F.y-dh*0.58,dw,dh);
-              }
-            }
-            ctx.globalAlpha=1;
-            ctx.globalCompositeOperation='source-over';
-        
-            // ---- Canvas nước & hơi nước bốc hơi (lớp trên) ----
-            wc.setTransform(dpr,0,0,dpr,0,0);
-            wc.clearRect(0,0,W,H);
-        
-            // Các tia nước sáng, mỗi tia mờ dần khi tưới xong
-            for(var r=0;r<streams.length;r++){
-              var st=streams[r];
-              if(!st.started) continue;
-              var a=Math.min(1,(curT-st.born)*4);
-              if(st.dieAt>=0) a*=Math.max(0,1-(curT-st.dieAt)/STREAM_FADE);
-              if(a<=0.01) continue;
-              drawStream(st,a);
-            }
-        
-            // Vòng sóng lan ra từ chỗ chạm chữ
-            for(var g=0;g<rings.length;g++) drawRing(rings[g]);
-        
-            // Giọt bắn quanh chỗ chạm
-            for(var d=0;d<wdrops.length;d++){
-              var D=wdrops[d];
-              wc.globalAlpha=Math.min(1,(1-D.age/D.life)*2.5)*0.9;
-              wc.drawImage(SP.wdrop,D.x-D.r,D.y-D.r,D.r*2,D.r*2);
-            }
-        
-            // Hơi nước trắng bốc hơi nghi ngút khi nước dội vào lửa nóng
-            for(var sIdx=0;sIdx<parts.length;sIdx++){
-              var stP=parts[sIdx];
-              if(stP.k!=='steam') continue;
-              var stT=stP.age/stP.life;
-              var fadeIn=Math.min(1,stT*5.5);
-              var fadeOut=(1-stT)*(1-stT);
-              wc.globalAlpha=fadeIn*fadeOut*0.64;
-              wc.drawImage(SP.steam,stP.x-stP.s*0.56,stP.y-stP.s*0.48,stP.s*1.12,stP.s*0.96);
-            }
-            wc.globalAlpha=1;
-          }
-        
-          // Bấm chữ: đang cháy thì tưới nước (phát tiếng xèo xèo + bốc hơi), đã dập thì nhóm lửa lại
-          function toggle(){
-            if(state==='burning'){
-              setState('pouring');
-              playPourSteamSFX();
-              wakeFrame();
-            } else if(state==='doused'){
-              setState('igniting');
-              playIgniteFireSFX();
-              wakeFrame();
-            }
-          }
-        
-          titleWrap.addEventListener('click',toggle);
-          titleWrap.addEventListener('keydown',function(e){
-            if(e.key==='Enter'||e.key===' '){
-              e.preventDefault();
-              toggle();
-            }
-          });
-          hintBtn.addEventListener('click',toggle);
-        
-          // Khởi tạo: đo lại khi khung / dòng chữ đổi kích thước, đổi ngôn ngữ hoặc font tải xong
-          setState('burning');
-          var measurePending = false;
-          function scheduleMeasure(){
-            if(measurePending) return;
-            measurePending = true;
-            requestAnimationFrame(function(){
-              measurePending = false;
-              measure();
-            });
-          }
-          if(window.ResizeObserver){
-            var ro = new ResizeObserver(scheduleMeasure);
-            ro.observe(stage);
-            ro.observe(titleWrap);
-          }
-          if(window.MutationObserver){
-            new MutationObserver(scheduleMeasure).observe(titleWrap, { childList: true, subtree: true, characterData: true });
-          }
-          if(document.fonts&&document.fonts.ready) document.fonts.ready.then(scheduleMeasure);
-        
-          var heroInView = true;
-          function wakeFrame(){
-            if(frameOn || !heroInView || document.hidden) return;
-            if(state==='doused'&&afterSteamT<=0.01&&!parts.length&&!streams.length&&!rings.length&&!wdrops.length&&pipeA<0.01) return;
-            frameOn=true;
-            last=0;
-            rafId=requestAnimationFrame(frame);
-          }
-          if ('IntersectionObserver' in window) {
-            new IntersectionObserver(function(entries) {
-              heroInView = entries.some(function(e) { return e.isIntersecting; });
-              if (heroInView) wakeFrame();
-              else frameOn = false;
-            }, { rootMargin: '140px' }).observe(stage);
-          }
-          document.addEventListener('visibilitychange', function() {
-            if (document.hidden) frameOn = false;
-            else wakeFrame();
-          });
-        
-          function frame(ts){
-            if(!frameOn || !heroInView || document.hidden){ frameOn=false; return; }
-            if(document.body.classList.contains('is-scrolling')){ last=0; rafId=requestAnimationFrame(frame); return; }
-            var t=ts/1000;
-            var dt=last?Math.min(0.05,t-last):0.016;
-            last=t;
-            step(dt,t);
-            draw();
-            if(state==='doused'&&afterSteamT<=0.01&&!parts.length&&!streams.length&&!rings.length&&!wdrops.length&&pipeA<0.01){
-              frameOn=false;
-              return;
-            }
-            rafId=requestAnimationFrame(frame);
-          }
-          measure();
-          rafId=requestAnimationFrame(frame);
-        })();
-    </script>
 <script id="hvacLanguageSwitcher">
 (function () {
     "use strict";
@@ -8575,10 +7659,10 @@ return c1+c2+c3+c4; })()
         var brand=document.getElementById("hvacBrandTitle"),section=document.getElementById("ductSizerSectionTitle");
         if(brand) {
             var b={
-                vi:'<span class="jump-word hvac-title-word">Cẩm</span> <span class="jump-word hvac-title-word">Nang</span> <span class="jump-word hvac-title-word">&amp;</span> <span class="jump-word hvac-title-word">Bộ</span> <span class="jump-word hvac-title-word">Tính</span> <span class="jump-word hvac-title-word">HVAC</span>',
-                en:'<span class="jump-word hvac-title-word">HVAC</span> <span class="jump-word hvac-title-word">Duct</span> <span class="jump-word hvac-title-word">&amp;</span> <span class="jump-word hvac-title-word">Grille</span> <span class="jump-word hvac-title-word">Sizing</span> <span class="jump-word hvac-title-word">Guide</span>',
-                zh:'<span class="jump-word hvac-title-word">HVAC</span> <span class="jump-word hvac-title-word">风管</span> <span class="jump-word hvac-title-word">&amp;</span> <span class="jump-word hvac-title-word">风口</span> <span class="jump-word hvac-title-word">尺寸</span> <span class="jump-word hvac-title-word">指南</span>',
-                ja:'<span class="jump-word hvac-title-word">HVAC</span> <span class="jump-word hvac-title-word">ダクト</span> <span class="jump-word hvac-title-word">&amp;</span> <span class="jump-word hvac-title-word">吹出口</span> <span class="jump-word hvac-title-word">設計</span> <span class="jump-word hvac-title-word">ガイド</span>'
+                vi:'<span class="jump-word">Cẩm</span> <span class="jump-word">Nang</span> <span class="jump-word">&amp;</span> <span class="jump-word">Bộ</span> <span class="jump-word">Tính</span> <span class="jump-word">HVAC</span>',
+                en:'<span class="jump-word">HVAC</span> <span class="jump-word">Duct</span> <span class="jump-word">&amp;</span> <span class="jump-word">Grille</span> <span class="jump-word">Sizing</span> <span class="jump-word">Guide</span>',
+                zh:'<span class="jump-word">HVAC</span> <span class="jump-word">风管</span> <span class="jump-word">&amp;</span> <span class="jump-word">风口</span> <span class="jump-word">尺寸</span> <span class="jump-word">指南</span>',
+                ja:'<span class="jump-word">HVAC</span> <span class="jump-word">ダクト</span> <span class="jump-word">&amp;</span> <span class="jump-word">吹出口</span> <span class="jump-word">設計</span> <span class="jump-word">ガイド</span>'
             }; brand.innerHTML=b[lang];
         }
         if(section) {
@@ -10449,11 +9533,15 @@ return c1+c2+c3+c4; })()
                 modeEco: 'Chế Độ: Eco 1,200 RPM',
                 modeStd: 'Chế Độ: Tiêu Chuẩn 1,850 RPM',
                 modeTurbo: 'Chế Độ: Turbo 3,200 RPM',
-                modeCryo: 'Chế Độ: Cấp Lạnh Sâu Cryo 3,800 RPM',
-                toastEco: '🌿 ECO LAMINAR • 1,200 RPM • 16.5°C',
-                toastStd: '🌀 TIÊU CHUẨN ASHRAE • 1,850 RPM • 14.0°C',
-                toastTurbo: '⚡ TURBO BOOST • 3,200 RPM • 12.2°C',
-                toastCryo: '❄️ CRYO CẤP LẠNH SÂU • 3,800 RPM • 7.5°C',
+                modeCryo: 'Chế Độ: Cryo 3,800 RPM',
+                stageTitle0: 'HÌNH THÁI I · TIÊU ÂM THU GỌN',
+                stageSpec0: 'Chớp hút khép 37° • Vỏ kín tiêu âm • 1 Rô-to đơn',
+                stageTitle1: 'HÌNH THÁI II · TIÊU CHUẨN ASHRAE',
+                stageSpec1: 'Cửa hút mở ngang • Coil đồng 6 hàng chuẩn',
+                stageTitle2: 'HÌNH THÁI III · TĂNG ÁP KÉP AERO',
+                stageSpec2: '2 Tua-bin hông + Rô-to kép ngược chiều + Họng gió biến thiên',
+                stageTitle3: 'HÌNH THÁI IV · SIÊU LẠNH CRYO-CHILLER',
+                stageSpec3: '2 Dàn tản V-Bank + Bình tích lạnh áp lực + 4 Rô-to 3,800 RPM',
                 cadTitle0: 'KHOANG LỌC SƠ CẤP G4 & LỌC TÚI F8',
                 cad0: 'Khung nhôm định hình 50mm • Chênh áp ΔP: 85 Pa',
                 cadTitle1: 'KHOANG DÀN LẠNH CHILLER & VỎ PANEL PU',
@@ -10508,11 +9596,15 @@ return c1+c2+c3+c4; })()
                 modeEco: 'Mode: Eco 1,200 RPM',
                 modeStd: 'Mode: Standard 1,850 RPM',
                 modeTurbo: 'Mode: Turbo 3,200 RPM',
-                modeCryo: 'Mode: Deep Cryo 3,800 RPM',
-                toastEco: '🌿 ECO LAMINAR • 1,200 RPM • 16.5°C',
-                toastStd: '🌀 STANDARD CALIBRATED • 1,850 RPM • 14.0°C',
-                toastTurbo: '⚡ TURBO OVERDRIVE • 3,200 RPM • 12.2°C',
-                toastCryo: '❄️ DEEP CRYO BLAST • 3,800 RPM • 7.5°C',
+                modeCryo: 'Mode: Cryo 3,800 RPM',
+                stageTitle0: 'STAGE I · COMPACT ACOUSTIC',
+                stageSpec0: '37° Acoustic Louvers • Sealed Casing • Single EC Rotor',
+                stageTitle1: 'STAGE II · ASHRAE NOMINAL',
+                stageSpec1: 'Full-Pass Intake • 6-Row Copper Coil Nominal',
+                stageTitle2: 'STAGE III · TWIN-TURBINE AERO',
+                stageSpec2: 'Dual Side Boosters + Contra-Rotor + Vectoring Nozzle',
+                stageTitle3: 'STAGE IV · SUB-ZERO CRYO RIG',
+                stageSpec3: 'V-Bank Sub-Coolers + Cryo Pressure Vessel + Quad Rotors',
                 cadTitle0: 'G4 PRE-FILTER & F8 POCKET BAG CHAMBER',
                 cad0: '50mm Penta-Post Frame • Pressure Drop ΔP: 85 Pa',
                 cadTitle1: 'CHILLED WATER COIL & 50MM PU CASING',
@@ -10568,10 +9660,14 @@ return c1+c2+c3+c4; })()
                 modeStd: '模式：标准 1,850 RPM',
                 modeTurbo: '模式：涡轮 3,200 RPM',
                 modeCryo: '模式：深冷 Cryo 3,800 RPM',
-                toastEco: '🌿 节能层流模式 • 1,200 RPM • 16.5°C',
-                toastStd: '🌀 标准设计工况 • 1,850 RPM • 14.0°C',
-                toastTurbo: '⚡ 涡轮增压模式 • 3,200 RPM • 12.2°C',
-                toastCryo: '❄️ 极速深冷模式 • 3,800 RPM • 7.5°C',
+                stageTitle0: '形态 I · 静音紧凑型',
+                stageSpec0: '37° 消声百叶闭合 • 密封箱体 • 单级叶轮',
+                stageTitle1: '形态 II · 标准工业工况',
+                stageSpec1: '全开进风口 • 6 排铜管表冷器标准运行',
+                stageTitle2: '形态 III · 双涡轮增压气动型',
+                stageSpec2: '双侧外挂增压风机 + 对转双叶轮 + 矢量喷口',
+                stageTitle3: '形态 IV · 超低温深冷机组',
+                stageSpec3: 'V 型微通道过冷翼 + 顶部深冷储液罐 + 四叶轮满载',
                 cadTitle0: 'G4 初效与 F8 中效袋式过滤段',
                 cad0: '50mm 断桥铝型材框架 • 压差 ΔP: 85 Pa',
                 cadTitle1: '冷水表冷器段与 PU 保温箱体',
@@ -10626,11 +9722,15 @@ return c1+c2+c3+c4; })()
                 modeEco: 'モード: エコ 1,200 RPM',
                 modeStd: 'モード: 標準 1,850 RPM',
                 modeTurbo: 'モード: ターボ 3,200 RPM',
-                modeCryo: 'モード: 急冷クライオ 3,800 RPM',
-                toastEco: '🌿 エコ層流モード • 1,200 RPM • 16.5°C',
-                toastStd: '🌀 標準設計モード • 1,850 RPM • 14.0°C',
-                toastTurbo: '⚡ ターボ加速モード • 3,200 RPM • 12.2°C',
-                toastCryo: '❄️ 急冷クライオ • 3,800 RPM • 7.5°C',
+                modeCryo: 'モード: クライオ 3,800 RPM',
+                stageTitle0: '形態 I · 静音コンパクト',
+                stageSpec0: '37° 防音ルーバー • 密閉ケーシング • シングルローター',
+                stageTitle1: '形態 II · ASHRAE 標準構成',
+                stageSpec1: '吸込ルーバー全開 • 6列銅コイル定格運転',
+                stageTitle2: '形態 III · ツインターボ空力形態',
+                stageSpec2: '両側ブースタータービン + 二重反転ローター + 可変ノズル',
+                stageTitle3: '形態 IV · 極低温クライオリグ',
+                stageSpec3: 'Vバンク過冷却ウイング + 上部圧力レシーバ + 4ローター駆動',
                 cadTitle0: 'G4 プレフィルタ＆F8 ポケットフィルタ室',
                 cad0: '50mm アルミ押出フレーム • 差圧 ΔP: 85 Pa',
                 cadTitle1: '冷水コイル室＆50mm PU 断熱パネル筐体',
@@ -10701,6 +9801,8 @@ return c1+c2+c3+c4; })()
             var modeLabelKeys = ['modeEco', 'modeStd', 'modeTurbo', 'modeCryo'];
             var mKey = modeLabelKeys[uiStateRef.fanMode] || 'modeStd';
             setTxt('boost-btn-text', dict[mKey] || dict.modeStd);
+            setTxt('hvac3d-stage-title', dict['stageTitle' + uiStateRef.fanMode] || dict.stageTitle1);
+            setTxt('hvac3d-stage-spec', dict['stageSpec' + uiStateRef.fanMode] || dict.stageSpec1);
 
             setTxt('cad-title-0', dict.cadTitle0);
             setTxt('cad-desc-0', dict.cad0);
@@ -11725,14 +10827,16 @@ return c1+c2+c3+c4; })()
                 impellerRotor.add(pivot);
             }
 
+            var vfdUnitGroup = new THREE.Group();
             var vfdBox = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.48, 0.36), pentaFrameMat);
             vfdBox.position.set(ductW / 2 + 0.06, 0.12, 0);
             addHolographicEdges(vfdBox, edgeCyanMat);
-            part3Fan.add(vfdBox);
+            vfdUnitGroup.add(vfdBox);
 
             var vfdLed = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), emeraldGlowMat);
             vfdLed.position.set(ductW / 2 + 0.135, 0.26, 0.08);
-            part3Fan.add(vfdLed);
+            vfdUnitGroup.add(vfdLed);
+            part3Fan.add(vfdUnitGroup);
 
             var canvasFlexGroup = new THREE.Group();
             canvasFlexGroup.position.z = fanPlenumDepth / 2 + 0.16;
@@ -11922,6 +11026,7 @@ return c1+c2+c3+c4; })()
                 return coneGroup;
             }
 
+            var diffuserConesGroup = new THREE.Group();
             var louverSteps = 4;
             for (var s = 1; s <= louverSteps; s++) {
                 var rRear = 1 - s * 0.20;
@@ -11934,10 +11039,11 @@ return c1+c2+c3+c4; })()
 
                 var louverMat = s % 2 === 0 ? brushedMetalMat : puPanelMat;
                 var louverEdge = s === 1 || s === 3 ? edgeCyanMat : edgeEmeraldMat;
-                part5Diffuser.add(
+                diffuserConesGroup.add(
                     createSlopedLouverCone(lwRear, lhRear, lwFront, lhFront, 0.13, lz, louverMat, louverEdge)
                 );
             }
+            part5Diffuser.add(diffuserConesGroup);
 
             var centerPlug = new THREE.Mesh(
                 new THREE.BoxGeometry(0.40, 0.28, 0.07),
@@ -12871,65 +11977,97 @@ return c1+c2+c3+c4; })()
                     var ctx = this.ctx;
                     var out = this.masterGain;
 
+                    var makeNoiseBurst = function (durSec, startFreq, endFreq, qVal, peakGain, delaySec) {
+                        var t0 = now + (delaySec || 0);
+                        var len = Math.floor(ctx.sampleRate * durSec);
+                        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                        var ch = buf.getChannelData(0);
+                        for (var k = 0; k < len; k++) {
+                            ch[k] = (Math.random() * 2 - 1) * Math.exp(-k / (ctx.sampleRate * (durSec * 0.42)));
+                        }
+                        var src = ctx.createBufferSource();
+                        src.buffer = buf;
+                        var bp = ctx.createBiquadFilter();
+                        bp.type = 'bandpass';
+                        bp.Q.value = qVal;
+                        bp.frequency.setValueAtTime(startFreq, t0);
+                        bp.frequency.exponentialRampToValueAtTime(Math.max(60, endFreq), t0 + durSec);
+                        var g = ctx.createGain();
+                        g.gain.setValueAtTime(0.001, t0);
+                        g.gain.linearRampToValueAtTime(peakGain, t0 + 0.025);
+                        g.gain.exponentialRampToValueAtTime(0.0008, t0 + durSec);
+                        src.connect(bp); bp.connect(g); g.connect(out);
+                        src.start(t0);
+                    };
+
+                    var makeMechLatch = function (startHz, endHz, durSec, gainVal, delaySec) {
+                        var t0 = now + (delaySec || 0);
+                        var o = ctx.createOscillator();
+                        var g = ctx.createGain();
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(startHz, t0);
+                        o.frequency.exponentialRampToValueAtTime(endHz, t0 + durSec);
+                        g.gain.setValueAtTime(gainVal, t0);
+                        g.gain.exponentialRampToValueAtTime(0.001, t0 + durSec);
+                        o.connect(g); g.connect(out);
+                        o.start(t0); o.stop(t0 + durSec + 0.02);
+                    };
+
                     if (modeIdx === 0) {
-                        /* Mode 0 (Eco): Calm soft harmonic downward breeze chord */
-                        [523.25, 392.0].forEach(function (freq, idx) {
-                            var o = ctx.createOscillator();
-                            var g = ctx.createGain();
-                            o.type = 'sine';
-                            o.frequency.setValueAtTime(freq, now + idx * 0.06);
-                            o.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.52);
-                            g.gain.setValueAtTime(0.001, now + idx * 0.06);
-                            g.gain.linearRampToValueAtTime(0.065, now + idx * 0.06 + 0.08);
-                            g.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-                            o.connect(g); g.connect(out);
-                            o.start(now + idx * 0.06); o.stop(now + 0.6);
-                        });
+                        /* Hình thái I (Eco): Xả áp khí nén êm & khóa chớp tiêu âm */
+                        makeNoiseBurst(0.38, 950, 240, 1.6, 0.16, 0);
+                        makeMechLatch(135, 46, 0.16, 0.22, 0.24);
                     } else if (modeIdx === 1) {
-                        /* Mode 1 (Std): Precision 2-step digital calibration lock */
-                        [440, 659.25].forEach(function (freq, idx) {
-                            var o = ctx.createOscillator();
-                            var g = ctx.createGain();
-                            o.type = 'triangle';
-                            var t0 = now + idx * 0.085;
-                            o.frequency.setValueAtTime(freq, t0);
-                            g.gain.setValueAtTime(0.001, t0);
-                            g.gain.linearRampToValueAtTime(0.075, t0 + 0.02);
-                            g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.18);
-                            o.connect(g); g.connect(out);
-                            o.start(t0); o.stop(t0 + 0.2);
-                        });
+                        /* Hình thái II (Std): Mô-tơ servo Belimo căn chỉnh & chốt cữ cơ khí */
+                        var srv = ctx.createOscillator();
+                        var srvLp = ctx.createBiquadFilter();
+                        var srvG = ctx.createGain();
+                        srv.type = 'sawtooth';
+                        srvLp.type = 'lowpass';
+                        srvLp.frequency.value = 620;
+                        srv.frequency.setValueAtTime(185, now);
+                        srv.frequency.linearRampToValueAtTime(290, now + 0.26);
+                        srvG.gain.setValueAtTime(0.001, now);
+                        srvG.gain.linearRampToValueAtTime(0.045, now + 0.04);
+                        srvG.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+                        srv.connect(srvLp); srvLp.connect(srvG); srvG.connect(out);
+                        srv.start(now); srv.stop(now + 0.32);
+                        makeMechLatch(420, 110, 0.09, 0.18, 0.26);
                     } else if (modeIdx === 2) {
-                        /* Mode 2 (Turbo): High-energy turbine spool surge */
-                        var surgeOsc = ctx.createOscillator();
-                        var surgeGain = ctx.createGain();
-                        surgeOsc.type = 'sawtooth';
-                        var lp = ctx.createBiquadFilter();
-                        lp.type = 'lowpass';
-                        lp.frequency.setValueAtTime(600, now);
-                        lp.frequency.exponentialRampToValueAtTime(2200, now + 0.48);
-                        surgeOsc.frequency.setValueAtTime(165, now);
-                        surgeOsc.frequency.exponentialRampToValueAtTime(780, now + 0.52);
-                        surgeGain.gain.setValueAtTime(0.001, now);
-                        surgeGain.gain.linearRampToValueAtTime(0.095, now + 0.1);
-                        surgeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
-                        surgeOsc.connect(lp); lp.connect(surgeGain); surgeGain.connect(out);
-                        surgeOsc.start(now); surgeOsc.stop(now + 0.6);
+                        /* Hình thái III (Turbo): Trượt ray thủy lực + khởi động cặp tua-bin tăng áp hông */
+                        makeNoiseBurst(0.42, 1850, 620, 1.9, 0.20, 0.02);
+                        var spool = ctx.createOscillator();
+                        var spLp = ctx.createBiquadFilter();
+                        var spG = ctx.createGain();
+                        spool.type = 'sawtooth';
+                        spLp.type = 'lowpass';
+                        spLp.frequency.setValueAtTime(480, now + 0.06);
+                        spLp.frequency.exponentialRampToValueAtTime(1650, now + 0.56);
+                        spool.frequency.setValueAtTime(130, now + 0.06);
+                        spool.frequency.exponentialRampToValueAtTime(540, now + 0.58);
+                        spG.gain.setValueAtTime(0.001, now + 0.06);
+                        spG.gain.linearRampToValueAtTime(0.065, now + 0.16);
+                        spG.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+                        spool.connect(spLp); spLp.connect(spG); spG.connect(out);
+                        spool.start(now + 0.06); spool.stop(now + 0.64);
+                        makeMechLatch(165, 52, 0.18, 0.28, 0.44);
                     } else {
-                        /* Mode 3 (Cryo): Shimmering sub-zero ice crystal bell harmonics */
-                        [1174.66, 1567.98, 2349.32].forEach(function (freq, idx) {
-                            var o = ctx.createOscillator();
-                            var g = ctx.createGain();
-                            o.type = 'sine';
-                            var t0 = now + idx * 0.045;
-                            o.frequency.setValueAtTime(freq, t0);
-                            o.frequency.exponentialRampToValueAtTime(freq * 1.03, t0 + 0.55);
-                            g.gain.setValueAtTime(0.001, t0);
-                            g.gain.linearRampToValueAtTime(0.055 / (idx + 1), t0 + 0.025);
-                            g.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.65);
-                            o.connect(g); g.connect(out);
-                            o.start(t0); o.stop(t0 + 0.68);
-                        });
+                        /* Hình thái IV (Cryo): Mở van giãn nở môi chất áp lực cao + nâng bình tích lạnh & khóa cánh V-Bank */
+                        makeNoiseBurst(0.55, 3200, 880, 2.4, 0.22, 0);
+                        var lift = ctx.createOscillator();
+                        var lfLp = ctx.createBiquadFilter();
+                        var lfG = ctx.createGain();
+                        lift.type = 'sawtooth';
+                        lfLp.type = 'lowpass';
+                        lfLp.frequency.value = 540;
+                        lift.frequency.setValueAtTime(115, now + 0.08);
+                        lift.frequency.exponentialRampToValueAtTime(360, now + 0.62);
+                        lfG.gain.setValueAtTime(0.001, now + 0.08);
+                        lfG.gain.linearRampToValueAtTime(0.055, now + 0.18);
+                        lfG.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+                        lift.connect(lfLp); lfLp.connect(lfG); lfG.connect(out);
+                        lift.start(now + 0.08); lift.stop(now + 0.70);
+                        makeMechLatch(140, 42, 0.22, 0.32, 0.56);
                     }
                 },
                 playBoostSFX: function (isBoosting) {
@@ -13038,41 +12176,442 @@ return c1+c2+c3+c4; })()
                 }
             ];
 
-            /* 3D Mode Signature FX Meshes (Shock/Scan Rings + Cryo Ice Shards) */
-            var modeFx3DGroup = new THREE.Group();
-            floatGroup.add(modeFx3DGroup);
+            /* ========================================================================
+             * 8B. HỆ THỐNG CƠ KHÍ BIẾN HÌNH 4 HÌNH THÁI (INDUSTRIAL 4-STAGE MECH RIG)
+             * Vật liệu CNC nhôm phay, thép 316L, piston thủy lực mạ crôm & cánh tản nhiệt thật
+             * ======================================================================== */
+            var anodizedGunmetalMat = new THREE.MeshStandardMaterial({
+                color: 0x1e293b,
+                map: brushedTex,
+                bumpMap: brushedTex,
+                bumpScale: 0.010,
+                roughness: 0.30,
+                metalness: 0.86
+            });
+            var cncBilletAlumMat = new THREE.MeshStandardMaterial({
+                color: 0xe2e8f0,
+                map: brushedTex,
+                bumpMap: brushedTex,
+                bumpScale: 0.012,
+                roughness: 0.22,
+                metalness: 0.90
+            });
+            var chromePistonMat = new THREE.MeshStandardMaterial({
+                color: 0xf8fafc,
+                roughness: 0.08,
+                metalness: 0.96
+            });
+            var stainless316Mat = new THREE.MeshStandardMaterial({
+                color: 0xdce6f2,
+                map: brushedTex,
+                bumpMap: brushedTex,
+                bumpScale: 0.008,
+                roughness: 0.24,
+                metalness: 0.88
+            });
+            var cryoArmaflexMat = new THREE.MeshStandardMaterial({
+                color: 0x0f2438,
+                roughness: 0.62,
+                metalness: 0.22
+            });
+            var edgePrecisionMat = new THREE.LineBasicMaterial({
+                color: 0xcbd5e1,
+                transparent: true,
+                opacity: 0.22
+            });
 
-            var modeRingGeo = new THREE.TorusGeometry(1.15, 0.028, 12, 48);
-            var modeRings3D = [];
-            for (var rI = 0; rI < 3; rI++) {
-                var rMat = new THREE.MeshBasicMaterial({
-                    color: 0x38bdf8,
-                    transparent: true,
-                    opacity: 0,
-                    blending: THREE.AdditiveBlending,
-                    depthWrite: false
-                });
-                var rMesh = new THREE.Mesh(modeRingGeo, rMat);
-                rMesh.visible = false;
-                modeFx3DGroup.add(rMesh);
-                modeRings3D.push(rMesh);
-            }
+            /* 1. M-01 UPGRADE: Khung Cửa Hút Trượt Thủy Lực + 5 Lá Chớp Khí Động Học + Hốc Hút Ram-Air Đỉnh */
+            var intakeCollarGroup = new THREE.Group();
+            intakeCollarGroup.position.z = -0.50;
+            var intakeShroudOuter = createHollowDuct(ductW - 0.08, ductH - 0.08, 0.15, 0.055, anodizedGunmetalMat, edgePrecisionMat);
+            var intakeBezelLip = createHollowDuct(ductW - 0.02, ductH - 0.02, 0.04, 0.045, cncBilletAlumMat, edgePrecisionMat);
+            intakeBezelLip.position.z = -0.075;
+            intakeCollarGroup.add(intakeShroudOuter, intakeBezelLip);
 
-            var cryoShardGeo = new THREE.OctahedronGeometry(0.085, 0);
-            var cryoShards3D = [];
-            for (var cI = 0; cI < 28; cI++) {
-                var cMat = new THREE.MeshBasicMaterial({
-                    color: cI % 2 === 0 ? 0xe0f2fe : 0x7dd3fc,
-                    transparent: true,
-                    opacity: 0,
-                    blending: THREE.AdditiveBlending,
-                    depthWrite: false
-                });
-                var cMesh = new THREE.Mesh(cryoShardGeo, cMat);
-                cMesh.visible = false;
-                modeFx3DGroup.add(cMesh);
-                cryoShards3D.push(cMesh);
+            var guideRodGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.36, 12);
+            guideRodGeo.rotateX(Math.PI / 2);
+            [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (cr) {
+                var rod = new THREE.Mesh(guideRodGeo, chromePistonMat);
+                rod.position.set(cr[0] * (ductW / 2 - 0.14), cr[1] * (ductH / 2 - 0.14), 0.16);
+                intakeCollarGroup.add(rod);
+            });
+
+            var intakeLouvers = [];
+            var numInLouvers = 5;
+            var inSpacing = (ductH - 0.28) / numInLouvers;
+            for (var il = 0; il < numInLouvers; il++) {
+                var ily = -((numInLouvers - 1) * inSpacing) / 2 + il * inSpacing;
+                var lPivot = new THREE.Group();
+                lPivot.position.set(0, ily, -0.03);
+
+                var airfoilPlate = new THREE.Mesh(
+                    new THREE.BoxGeometry(ductW - 0.24, inSpacing * 0.84, 0.024),
+                    cncBilletAlumMat
+                );
+                addHolographicEdges(airfoilPlate, edgePrecisionMat);
+                var leadEdge = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.015, 0.015, ductW - 0.22, 10),
+                    anodizedGunmetalMat
+                );
+                leadEdge.rotation.z = Math.PI / 2;
+                leadEdge.position.y = (inSpacing * 0.42);
+                lPivot.add(airfoilPlate, leadEdge);
+                lPivot.rotation.x = 0.05;
+                intakeLouvers.push(lPivot);
+                intakeCollarGroup.add(lPivot);
             }
+            part1Filter.add(intakeCollarGroup);
+
+            var ramScoopBase = new THREE.Group();
+            ramScoopBase.position.set(0, ductH / 2 + 0.015, 0);
+            var ramDeckFrame = new THREE.Mesh(new THREE.BoxGeometry(1.92, 0.03, 0.66), anodizedGunmetalMat);
+            addHolographicEdges(ramDeckFrame, edgePrecisionMat);
+            ramScoopBase.add(ramDeckFrame);
+
+            var ramHoodPivot = new THREE.Group();
+            ramHoodPivot.position.set(0, 0.015, 0.29);
+            var ramTopPlate = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.042, 0.62), cncBilletAlumMat);
+            ramTopPlate.position.set(0, 0.02, -0.30);
+            addHolographicEdges(ramTopPlate, edgePrecisionMat);
+            ramHoodPivot.add(ramTopPlate);
+
+            [-1, 1].forEach(function (sx) {
+                var cheek = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.16, 0.56), anodizedGunmetalMat);
+                cheek.position.set(sx * 0.91, -0.06, -0.30);
+                addHolographicEdges(cheek, edgePrecisionMat);
+                ramHoodPivot.add(cheek);
+
+                var pitot = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.16, 8), brassMat);
+                pitot.rotation.x = Math.PI / 2;
+                pitot.position.set(sx * 0.52, -0.03, -0.58);
+                ramHoodPivot.add(pitot);
+            });
+            for (var sv = -1; sv <= 1; sv++) {
+                var vane = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.13, 0.42), cncBilletAlumMat);
+                vane.position.set(sv * 0.42, -0.055, -0.32);
+                ramHoodPivot.add(vane);
+            }
+            ramScoopBase.add(ramHoodPivot);
+
+            var ramPistons = [];
+            [-0.68, 0.68].forEach(function (px) {
+                var pRod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.24, 10), chromePistonMat);
+                pRod.position.set(px, 0.02, -0.18);
+                pRod.scale.y = 0.05;
+                ramPistons.push(pRod);
+                ramScoopBase.add(pRod);
+            });
+            part1Filter.add(ramScoopBase);
+
+            /* 2. M-02 UPGRADE: Cửa Nóc Đôi Gullwing + Lõi Tản Nhiệt Ống Đồng Phụ + Bình Tích Lạnh Áp Lực 316L + 2 Cánh Tản V-Bank */
+            var ahuRoofBayGroup = new THREE.Group();
+            ahuRoofBayGroup.position.set(0, ductH / 2 + 0.015, 0);
+
+            var ahuAuxFinCore = new THREE.Group();
+            ahuAuxFinCore.position.set(0, 0.08, 0);
+            var finPlateGeo = new THREE.BoxGeometry(0.014, 0.20, 1.18);
+            for (var fp = -6; fp <= 6; fp++) {
+                var fMesh = new THREE.Mesh(finPlateGeo, cncBilletAlumMat);
+                fMesh.position.x = fp * 0.125;
+                ahuAuxFinCore.add(fMesh);
+            }
+            var auxPipeGeo = new THREE.CylinderGeometry(0.022, 0.022, 1.72, 12);
+            auxPipeGeo.rotateZ(Math.PI / 2);
+            [-0.36, 0, 0.36].forEach(function (az) {
+                var cPipe = new THREE.Mesh(auxPipeGeo, copperMat);
+                cPipe.position.set(0, 0.04, az);
+                ahuAuxFinCore.add(cPipe);
+            });
+            ahuAuxFinCore.scale.y = 0.02;
+            ahuAuxFinCore.visible = false;
+            ahuRoofBayGroup.add(ahuAuxFinCore);
+
+            function createPayloadBayDoor(sideSign) {
+                var doorPivot = new THREE.Group();
+                doorPivot.position.set(sideSign * 1.06, 0.02, 0);
+                var slab = new THREE.Mesh(new THREE.BoxGeometry(1.03, 0.048, 1.34), anodizedGunmetalMat);
+                slab.position.set(-sideSign * 0.52, 0, 0);
+                addHolographicEdges(slab, edgePrecisionMat);
+                var trimStrip = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.054, 0.08), cncBilletAlumMat);
+                trimStrip.position.set(-sideSign * 0.52, 0.004, 0);
+                doorPivot.add(slab, trimStrip);
+                return doorPivot;
+            }
+            var ahuCowlL = createPayloadBayDoor(-1);
+            var ahuCowlR = createPayloadBayDoor(1);
+            ahuRoofBayGroup.add(ahuCowlL, ahuCowlR);
+            part2AHU.add(ahuRoofBayGroup);
+
+            /* Stage IV Exclusive: Bình tích lạnh áp lực Inox 316L & cụm ống góp Cryogenic trên đỉnh M-02 */
+            var cryoVesselRig = new THREE.Group();
+            cryoVesselRig.position.set(0, ductH / 2 - 0.18, 0);
+            var vesselTankGeo = new THREE.CylinderGeometry(0.185, 0.185, 1.06, 26);
+            vesselTankGeo.rotateX(Math.PI / 2);
+            var vesselTank = new THREE.Mesh(vesselTankGeo, stainless316Mat);
+            addHolographicEdges(vesselTank, edgePrecisionMat, 32);
+            cryoVesselRig.add(vesselTank);
+
+            var capSphereGeo = new THREE.SphereGeometry(0.185, 22, 14);
+            [-1, 1].forEach(function (sz) {
+                var cap = new THREE.Mesh(capSphereGeo, stainless316Mat);
+                cap.scale.set(1, 1, 0.52);
+                cap.position.z = sz * 0.53;
+                cryoVesselRig.add(cap);
+            });
+
+            var cryoJacketBand = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.193, 0.193, 0.52, 26).rotateX(Math.PI / 2),
+                cryoArmaflexMat
+            );
+            addHolographicEdges(cryoJacketBand, edgeCyanMat, 30);
+            cryoVesselRig.add(cryoJacketBand);
+
+            [-0.36, 0.36].forEach(function (sz) {
+                var saddle = new THREE.Mesh(new THREE.TorusGeometry(0.196, 0.022, 10, 26), anodizedGunmetalMat);
+                saddle.position.z = sz;
+                cryoVesselRig.add(saddle);
+
+                var stanchion = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.038, 0.46, 12), chromePistonMat);
+                stanchion.position.set(0, -0.24, sz);
+                cryoVesselRig.add(stanchion);
+
+                var downcomer = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.42, 10), copperMat);
+                downcomer.position.set(sz > 0 ? 0.12 : -0.12, -0.22, sz * 0.55);
+                cryoVesselRig.add(downcomer);
+            });
+
+            var reliefValve = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.036, 0.13, 12), brassMat);
+            reliefValve.position.set(0, 0.24, -0.18);
+            var cryoDial = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.032, 18), cncBilletAlumMat);
+            cryoDial.rotation.z = Math.PI / 2;
+            cryoDial.position.set(0.16, 0.18, 0.18);
+            cryoVesselRig.add(reliefValve, cryoDial);
+            cryoVesselRig.scale.set(0.01, 0.01, 0.01);
+            cryoVesselRig.visible = false;
+            part2AHU.add(cryoVesselRig);
+
+            /* Stage IV Exclusive: 2 Dàn Tản Nhiệt Phụ Vi Kênh Chữ V (V-Bank Sub-Cooler Condenser Wings) */
+            function createCryoVBankWing(sideSign) {
+                var wingPivot = new THREE.Group();
+                wingPivot.position.set(sideSign * (ductW / 2 - 0.02), ductH / 2 - 0.08, 0);
+
+                var wingSpan = 0.86;
+                var wingDepth = 1.24;
+                var frameOuter = new THREE.Mesh(new THREE.BoxGeometry(wingSpan, 0.075, wingDepth), anodizedGunmetalMat);
+                frameOuter.position.x = sideSign * (wingSpan / 2);
+                addHolographicEdges(frameOuter, edgePrecisionMat);
+                wingPivot.add(frameOuter);
+
+                var microFinGeo = new THREE.BoxGeometry(wingSpan - 0.12, 0.095, 0.016);
+                for (var mf = -7; mf <= 7; mf++) {
+                    var mfMesh = new THREE.Mesh(microFinGeo, cncBilletAlumMat);
+                    mfMesh.position.set(sideSign * (wingSpan / 2), 0.008, mf * 0.076);
+                    wingPivot.add(mfMesh);
+                }
+
+                var hdrTubeGeo = new THREE.CylinderGeometry(0.028, 0.028, wingDepth + 0.06, 14);
+                hdrTubeGeo.rotateX(Math.PI / 2);
+                var outerHdr = new THREE.Mesh(hdrTubeGeo, copperMat);
+                outerHdr.position.set(sideSign * (wingSpan + 0.02), 0, 0);
+                wingPivot.add(outerHdr);
+
+                [-0.42, 0.42].forEach(function (sz) {
+                    var strut = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.020, 0.56, 10), chromePistonMat);
+                    strut.position.set(sideSign * 0.36, -0.18, sz);
+                    strut.rotation.z = sideSign * 0.92;
+                    wingPivot.add(strut);
+                });
+
+                wingPivot.scale.set(0.01, 0.01, 0.01);
+                wingPivot.visible = false;
+                return wingPivot;
+            }
+            var cryoWingL = createCryoVBankWing(-1);
+            var cryoWingR = createCryoVBankWing(1);
+            part2AHU.add(cryoWingL, cryoWingR);
+
+            /* 3. M-03 UPGRADE: Cánh Đồng Trục Ngược Chiều (Contra-Rotor) + 2 Tua-bin Tăng Áp Hông + Chân Chống Thủy Lực */
+            var contraRotorGroup = new THREE.Group();
+            contraRotorGroup.position.z = -0.04;
+            var contraHub = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.22, 0.24, 0.20, 22).rotateX(Math.PI / 2),
+                cncBilletAlumMat
+            );
+            var contraSpinner = new THREE.Mesh(
+                new THREE.ConeGeometry(0.21, 0.20, 22).rotateX(Math.PI / 2),
+                anodizedGunmetalMat
+            );
+            contraSpinner.position.z = 0.20;
+            contraRotorGroup.add(contraHub, contraSpinner);
+
+            var contraBladeCount = 11;
+            var contraBladeGeo = new THREE.BoxGeometry(0.022, 0.42, 0.14);
+            contraBladeGeo.translate(0, 0.41, 0);
+            for (var cbl = 0; cbl < contraBladeCount; cbl++) {
+                var cpiv = new THREE.Group();
+                cpiv.rotation.z = (cbl / contraBladeCount) * Math.PI * 2;
+                var cblade = new THREE.Mesh(contraBladeGeo, cncBilletAlumMat);
+                cblade.rotation.y = -0.54;
+                cblade.rotation.x = -0.08;
+                addHolographicEdges(cblade, edgePrecisionMat);
+                cpiv.add(cblade);
+                contraRotorGroup.add(cpiv);
+            }
+            contraRotorGroup.scale.set(0.01, 0.01, 0.01);
+            contraRotorGroup.visible = false;
+            part3Fan.add(contraRotorGroup);
+
+            var auxRotors = [];
+            function createSideBoosterPod(sideSign) {
+                var podGroup = new THREE.Group();
+                podGroup.position.set(sideSign * 0.72, -0.02, 0);
+
+                var nacelleOuter = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.45, 0.45, 0.50, 28, 1, true).rotateX(Math.PI / 2),
+                    anodizedGunmetalMat
+                );
+                addHolographicEdges(nacelleOuter, edgePrecisionMat, 26);
+                var nacelleLiner = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.41, 0.41, 0.48, 28, 1, true).rotateX(Math.PI / 2),
+                    cncBilletAlumMat
+                );
+                var intakeLip = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.032, 12, 32), cncBilletAlumMat);
+                intakeLip.position.z = -0.25;
+                var exhaustLip = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.026, 12, 32), anodizedGunmetalMat);
+                exhaustLip.position.z = 0.25;
+                podGroup.add(nacelleOuter, nacelleLiner, intakeLip, exhaustLip);
+
+                [-0.14, 0.14].forEach(function (rz) {
+                    var shaft = new THREE.Mesh(
+                        new THREE.CylinderGeometry(0.032, 0.032, 0.74, 12).rotateZ(Math.PI / 2),
+                        chromePistonMat
+                    );
+                    shaft.position.set(-sideSign * 0.36, 0, rz);
+                    podGroup.add(shaft);
+                });
+
+                for (var stI = 0; stI < 3; stI++) {
+                    var sAng = (stI / 3) * Math.PI * 2 + 0.5;
+                    var sStrut = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.40, 0.08), anodizedGunmetalMat);
+                    sStrut.position.set(Math.cos(sAng) * 0.22, Math.sin(sAng) * 0.22, -0.08);
+                    sStrut.rotation.z = sAng + Math.PI / 2;
+                    podGroup.add(sStrut);
+                }
+
+                var auxRotor = new THREE.Group();
+                var auxHub = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.13, 0.13, 0.26, 18).rotateX(Math.PI / 2),
+                    copperMat
+                );
+                var auxCone = new THREE.Mesh(
+                    new THREE.ConeGeometry(0.125, 0.14, 18).rotateX(Math.PI / 2),
+                    cncBilletAlumMat
+                );
+                auxCone.position.z = 0.19;
+                auxRotor.add(auxHub, auxCone);
+
+                var auxBladeGeo = new THREE.BoxGeometry(0.018, 0.26, 0.11);
+                auxBladeGeo.translate(0, 0.24, 0);
+                for (var ab = 0; ab < 7; ab++) {
+                    var apiv = new THREE.Group();
+                    apiv.rotation.z = (ab / 7) * Math.PI * 2;
+                    var ablade = new THREE.Mesh(auxBladeGeo, cncBilletAlumMat);
+                    ablade.rotation.y = 0.52 * sideSign;
+                    apiv.add(ablade);
+                    auxRotor.add(apiv);
+                }
+                auxRotor.userData = { spinDir: sideSign };
+                auxRotors.push(auxRotor);
+                podGroup.add(auxRotor);
+
+                podGroup.scale.set(0.01, 0.01, 0.01);
+                podGroup.visible = false;
+                return podGroup;
+            }
+            var boosterPodL = createSideBoosterPod(-1);
+            var boosterPodR = createSideBoosterPod(1);
+            part3Fan.add(boosterPodL, boosterPodR);
+
+            /* 4 Chân Chống Thủy Lực Cân Bằng Lực Đẩy (Deployable Chassis Outriggers) */
+            var skidOutriggers = [];
+            function attachOutriggerPair(parentPart) {
+                [-1, 1].forEach(function (sx) {
+                    var outGroup = new THREE.Group();
+                    outGroup.position.set(sx * (ductW / 2 - 0.12), -ductH / 2 - 0.10, 0);
+                    var arm = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.075, 0.12), anodizedGunmetalMat);
+                    arm.position.x = -sx * 0.12;
+                    addHolographicEdges(arm, edgePrecisionMat);
+                    var vRam = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.15, 12), chromePistonMat);
+                    vRam.position.set(sx * 0.08, -0.05, 0);
+                    var footPad = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.098, 0.042, 16), brassMat);
+                    footPad.position.set(sx * 0.08, -0.115, 0);
+                    outGroup.add(arm, vRam, footPad);
+                    outGroup.userData = { baseX: sx * (ductW / 2 - 0.12), sideSign: sx };
+                    skidOutriggers.push(outGroup);
+                    parentPart.add(outGroup);
+                });
+            }
+            attachOutriggerPair(part1Filter);
+            attachOutriggerPair(part3Fan);
+
+            /* 4. M-04 UPGRADE: Giáp Gia Cường Áp Tĩnh & Áo Cách Nhiệt Cryo Trên Ống Gió VCD */
+            var vcdArmorPlates = [];
+            [-1, 1].forEach(function (sy) {
+                var armor = new THREE.Group();
+                armor.position.set(0, sy * (ductH / 2 + 0.01), 0);
+                var insulSlab = new THREE.Mesh(new THREE.BoxGeometry(ductW - 0.16, 0.055, 0.72), cryoArmaflexMat);
+                addHolographicEdges(insulSlab, edgePrecisionMat);
+                armor.add(insulSlab);
+                [-0.24, 0, 0.24].forEach(function (rz) {
+                    var strap = new THREE.Mesh(new THREE.BoxGeometry(ductW - 0.08, 0.068, 0.055), cncBilletAlumMat);
+                    strap.position.z = rz;
+                    armor.add(strap);
+                });
+                armor.userData = { sideY: sy };
+                armor.scale.set(1, 0.01, 0.01);
+                armor.visible = false;
+                vcdArmorPlates.push(armor);
+                part4VCD.add(armor);
+            });
+
+            /* 5. M-05 UPGRADE: 4 Cánh Chỉnh Hướng Phản Lực (Vectoring Flaps) + Vành Vòi Phun Xoáy Cryo */
+            var jetFlaps = [];
+            [
+                { axis: 'x', pos: [0, ductH / 2 + 0.15, 0.08], size: [ductW + 0.08, 0.032, 0.28], sign: -1 },
+                { axis: 'x', pos: [0, -ductH / 2 - 0.15, 0.08], size: [ductW + 0.08, 0.032, 0.28], sign: 1 },
+                { axis: 'y', pos: [ductW / 2 + 0.15, 0, 0.08], size: [0.032, ductH + 0.08, 0.28], sign: 1 },
+                { axis: 'y', pos: [-ductW / 2 - 0.15, 0, 0.08], size: [0.032, ductH + 0.08, 0.28], sign: -1 }
+            ].forEach(function (cfgF) {
+                var fPiv = new THREE.Group();
+                fPiv.position.set(cfgF.pos[0], cfgF.pos[1], cfgF.pos[2]);
+                var fMesh = new THREE.Mesh(
+                    new THREE.BoxGeometry(cfgF.size[0], cfgF.size[1], cfgF.size[2]),
+                    cncBilletAlumMat
+                );
+                fMesh.position.z = cfgF.size[2] / 2;
+                addHolographicEdges(fMesh, edgePrecisionMat);
+                fPiv.add(fMesh);
+                fPiv.userData = { axis: cfgF.axis, sign: cfgF.sign, baseZ: cfgF.pos[2] };
+                fPiv.scale.z = 0.01;
+                fPiv.visible = false;
+                jetFlaps.push(fPiv);
+                part5Diffuser.add(fPiv);
+            });
+
+            var cryoNozzleCrown = new THREE.Group();
+            cryoNozzleCrown.position.z = 0.02;
+            var crownInnerRing = createHollowDuct(ductW - 0.22, ductH - 0.22, 0.16, 0.042, stainless316Mat, edgePrecisionMat);
+            cryoNozzleCrown.add(crownInnerRing);
+            [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (cn) {
+                var strake = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.30), anodizedGunmetalMat);
+                strake.position.set(cn[0] * (ductW / 2 + 0.06), cn[1] * (ductH / 2 + 0.06), 0.04);
+                strake.rotation.z = Math.PI / 4;
+                addHolographicEdges(strake, edgePrecisionMat);
+                cryoNozzleCrown.add(strake);
+            });
+            cryoNozzleCrown.scale.set(0.01, 0.01, 0.01);
+            cryoNozzleCrown.visible = false;
+            part5Diffuser.add(cryoNozzleCrown);
 
             var simState = {
                 fanSpeed: 0.085,
@@ -13112,7 +12651,8 @@ return c1+c2+c3+c4; })()
                 var aspect = sz.width / sz.height;
                 var aspectFactor = aspect < 1.45 ? THREE.MathUtils.clamp(1.45 / Math.max(aspect, 0.72), 1.0, 1.48) : 1.0;
                 var explodeFactor = isExploded ? 1.16 : 1.0;
-                return targetZoomScalar * aspectFactor * explodeFactor;
+                var stageScale = fanMode === 3 ? 1.11 : (fanMode === 2 ? 1.06 : (fanMode === 0 ? 0.97 : 1.0));
+                return targetZoomScalar * aspectFactor * explodeFactor * stageScale;
             }
 
             function syncCameraDistance(duration) {
@@ -13205,12 +12745,14 @@ return c1+c2+c3+c4; })()
                 var tempEl = document.getElementById('metric-temp');
                 var rpmEl = document.getElementById('label-rpm');
                 var hudRpmEl = document.getElementById('hud-live-rpm');
+                var legTempEl = document.getElementById('hud-leg-temp');
                 var rpmFormatted = Math.round(simState.fanSpeed * 21765).toLocaleString('en-US');
 
                 if (cfmEl) cfmEl.textContent = Math.round(simState.cfm).toLocaleString('en-US');
                 if (velEl) velEl.textContent = simState.vel.toFixed(1);
                 if (paEl) paEl.textContent = Math.round(simState.pa);
                 if (tempEl) tempEl.textContent = simState.temp.toFixed(1);
+                if (legTempEl) legTempEl.textContent = '(' + simState.temp.toFixed(1) + '°C)';
                 if (rpmEl) rpmEl.textContent = rpmFormatted;
                 if (hudRpmEl) hudRpmEl.textContent = rpmFormatted;
 
@@ -13358,172 +12900,507 @@ return c1+c2+c3+c4; })()
                 refreshCadLabelsVisibility();
             }
 
-            var modeToastTimer = null;
-            var modeVpFxTimer = null;
             var modeBtnFxTimer = null;
+            var modeStagePillTimer = null;
+            var modeFxKick = { rollZ: 0 };
 
-            function triggerModeSignatureFX(modeIdx) {
+            /* Cấu hình động học cơ khí chính xác cho 4 Hình Thái (I: Eco -> II: Std -> III: Turbo -> IV: Cryo) */
+            var MECH_STAGE_POSES = [
+                {
+                    /* Hình Thái I — Eco 1,200 RPM: Thu gọn tiêu âm, chớp hút đóng 37°, vỏ kín, 1 rô-to */
+                    collarZ: -0.45,
+                    inLouverAng: 0.65,
+                    ramAng: 0.0,
+                    ramPistonY: 0.05,
+                    cowlAng: 0.0,
+                    auxCoreOn: false,
+                    cryoVesselOn: false,
+                    cryoWingsOn: false,
+                    contraOn: false,
+                    contraZ: -0.04,
+                    boostersOn: false,
+                    boosterX: 0.72,
+                    vfdOffsetX: 0.0,
+                    outriggerDX: 0.0,
+                    vcdArmorScaleZ: 0.01,
+                    vcdArmorOn: false,
+                    conesZ: -0.06,
+                    plugZ: 0.22,
+                    jetFlapsOn: false,
+                    jetFlapZ: 0.02,
+                    jetFlapAng: 0.0,
+                    cryoCrownOn: false,
+                    copperRGB: [0.784, 0.427, 0.231],
+                    copperRough: 0.25,
+                    copperMetal: 0.88,
+                    panelRGB: [0.580, 0.639, 0.722],
+                    panelMetal: 0.72,
+                    supplyRGB: [0.08, 0.72, 0.54],
+                    supplyInt: 1.85,
+                    rimRGB: [0.20, 0.72, 0.58]
+                },
+                {
+                    /* Hình Thái II — Tiêu Chuẩn 1,850 RPM: Cửa hút mở ngang chuẩn ASHRAE, khe thoáng nóc nhẹ */
+                    collarZ: -0.50,
+                    inLouverAng: 0.06,
+                    ramAng: 0.0,
+                    ramPistonY: 0.05,
+                    cowlAng: 0.04,
+                    auxCoreOn: false,
+                    cryoVesselOn: false,
+                    cryoWingsOn: false,
+                    contraOn: false,
+                    contraZ: -0.04,
+                    boostersOn: false,
+                    boosterX: 0.72,
+                    vfdOffsetX: 0.0,
+                    outriggerDX: 0.05,
+                    vcdArmorScaleZ: 0.01,
+                    vcdArmorOn: false,
+                    conesZ: 0.0,
+                    plugZ: 0.29,
+                    jetFlapsOn: false,
+                    jetFlapZ: 0.04,
+                    jetFlapAng: 0.0,
+                    cryoCrownOn: false,
+                    copperRGB: [0.784, 0.427, 0.231],
+                    copperRough: 0.25,
+                    copperMetal: 0.88,
+                    panelRGB: [0.580, 0.639, 0.722],
+                    panelMetal: 0.74,
+                    supplyRGB: [0.02, 0.62, 0.92],
+                    supplyInt: 2.1,
+                    rimRGB: [0.22, 0.74, 0.97]
+                },
+                {
+                    /* Hình Thái III — Turbo 3,200 RPM: Bung 2 tua-bin hông, rô-to kép ngược chiều, hốc hút Ram-Air, cửa nóc Gullwing & họng gió biến thiên */
+                    collarZ: -0.61,
+                    inLouverAng: 0.0,
+                    ramAng: 0.35,
+                    ramPistonY: 1.0,
+                    cowlAng: 0.44,
+                    auxCoreOn: true,
+                    cryoVesselOn: false,
+                    cryoWingsOn: false,
+                    contraOn: true,
+                    contraZ: 0.19,
+                    boostersOn: true,
+                    boosterX: 1.68,
+                    vfdOffsetX: 0.92,
+                    outriggerDX: 0.34,
+                    vcdArmorScaleZ: 0.52,
+                    vcdArmorOn: true,
+                    conesZ: 0.14,
+                    plugZ: 0.45,
+                    jetFlapsOn: true,
+                    jetFlapZ: 0.09,
+                    jetFlapAng: 0.34,
+                    cryoCrownOn: false,
+                    copperRGB: [0.835, 0.475, 0.265],
+                    copperRough: 0.22,
+                    copperMetal: 0.90,
+                    panelRGB: [0.435, 0.505, 0.605],
+                    panelMetal: 0.82,
+                    supplyRGB: [0.24, 0.76, 0.98],
+                    supplyInt: 2.85,
+                    rimRGB: [0.38, 0.78, 0.98]
+                },
+                {
+                    /* Hình Thái IV — Cryo 3,800 RPM: Nâng bình tích lạnh áp lực 316L, mở 2 cánh tản vi kênh V-Bank, đóng tuyết ống đồng, 4 rô-to & vòi phun xoáy */
+                    collarZ: -0.67,
+                    inLouverAng: 0.0,
+                    ramAng: 0.44,
+                    ramPistonY: 1.22,
+                    cowlAng: 0.76,
+                    auxCoreOn: true,
+                    cryoVesselOn: true,
+                    cryoWingsOn: true,
+                    contraOn: true,
+                    contraZ: 0.23,
+                    boostersOn: true,
+                    boosterX: 1.78,
+                    vfdOffsetX: 1.02,
+                    outriggerDX: 0.44,
+                    vcdArmorScaleZ: 1.0,
+                    vcdArmorOn: true,
+                    conesZ: 0.24,
+                    plugZ: 0.57,
+                    jetFlapsOn: true,
+                    jetFlapZ: 0.15,
+                    jetFlapAng: 0.14,
+                    cryoCrownOn: true,
+                    copperRGB: [0.855, 0.925, 0.985],
+                    copperRough: 0.54,
+                    copperMetal: 0.48,
+                    panelRGB: [0.765, 0.825, 0.895],
+                    panelMetal: 0.78,
+                    supplyRGB: [0.78, 0.94, 1.0],
+                    supplyInt: 3.25,
+                    rimRGB: [0.72, 0.86, 1.0]
+                }
+            ];
+
+            function applyMechanicalForm(modeIdx, instant) {
                 var cfg = FAN_MODES[modeIdx] || FAN_MODES[1];
+                var pose = MECH_STAGE_POSES[modeIdx] || MECH_STAGE_POSES[1];
                 var dict = i18n3D[getActiveLang()] || i18n3D.vi;
+
                 var boostBtn = document.getElementById('btn-boost-airflow');
                 var vpFx = document.getElementById('hvac3d-mode-fx');
-                var toastEl = document.getElementById('hvac3d-mode-toast');
+                var stagePill = document.getElementById('hvac3d-stage-pill');
+                var stageTitle = document.getElementById('hvac3d-stage-title');
+                var stageSpec = document.getElementById('hvac3d-stage-spec');
+                var stageBars = document.getElementById('hvac3d-stage-bars');
 
-                /* 1. Distinct Button Animation per Mode */
-                if (boostBtn) {
-                    boostBtn.classList.remove('is-anim-eco', 'is-anim-std', 'is-anim-turbo', 'is-anim-cryo');
+                /* 1. Đồng bộ thanh chỉ báo hình thái cơ khí góc phải trên */
+                if (vpFx) vpFx.setAttribute('data-stage', String(modeIdx));
+                if (stagePill) {
+                    stagePill.setAttribute('data-stage', String(modeIdx));
+                    if (stageTitle) stageTitle.textContent = dict['stageTitle' + modeIdx] || dict.stageTitle1;
+                    if (stageSpec) stageSpec.textContent = dict['stageSpec' + modeIdx] || dict.stageSpec1;
+                    if (stageBars) {
+                        var bList = stageBars.querySelectorAll('b');
+                        for (var bI = 0; bI < bList.length; bI++) {
+                            bList[bI].classList.toggle('is-lit', bI <= modeIdx);
+                        }
+                    }
+                    if (!instant) {
+                        stagePill.classList.remove('is-reconfiguring');
+                        void stagePill.offsetWidth;
+                        stagePill.classList.add('is-reconfiguring');
+                        if (modeStagePillTimer) clearTimeout(modeStagePillTimer);
+                        modeStagePillTimer = setTimeout(function () {
+                            stagePill.classList.remove('is-reconfiguring');
+                        }, 760);
+                    }
+                }
+
+                if (!instant && boostBtn) {
+                    boostBtn.classList.remove('is-actuating');
                     void boostBtn.offsetWidth;
-                    boostBtn.classList.add('is-anim-' + cfg.key);
+                    boostBtn.classList.add('is-actuating');
                     if (modeBtnFxTimer) clearTimeout(modeBtnFxTimer);
                     modeBtnFxTimer = setTimeout(function () {
-                        boostBtn.classList.remove('is-anim-eco', 'is-anim-std', 'is-anim-turbo', 'is-anim-cryo');
-                    }, 860);
+                        boostBtn.classList.remove('is-actuating');
+                    }, 620);
                 }
 
-                /* 2. Distinct Viewport HUD Overlay + Mode Toast Pill */
-                if (vpFx) {
-                    vpFx.classList.remove('fx-eco', 'fx-std', 'fx-turbo', 'fx-cryo');
-                    void vpFx.offsetWidth;
-                    vpFx.classList.add('fx-' + cfg.key);
-                    if (modeVpFxTimer) clearTimeout(modeVpFxTimer);
-                    modeVpFxTimer = setTimeout(function () {
-                        vpFx.classList.remove('fx-eco', 'fx-std', 'fx-turbo', 'fx-cryo');
-                    }, 1100);
-                }
-                if (toastEl) {
-                    toastEl.textContent = dict[cfg.toastKey] || '';
-                    toastEl.setAttribute('style', cfg.toastStyle);
-                    toastEl.classList.add('is-shown');
-                    if (modeToastTimer) clearTimeout(modeToastTimer);
-                    modeToastTimer = setTimeout(function () {
-                        toastEl.classList.remove('is-shown');
-                    }, 1850);
-                }
+                /* Hủy các tween cơ khí đang dở để tránh xung đột khi bấm chuyển nhanh */
+                gsap.killTweensOf(intakeCollarGroup.position);
+                intakeLouvers.forEach(function (lv) { gsap.killTweensOf(lv.rotation); });
+                gsap.killTweensOf(ramHoodPivot.rotation);
+                ramPistons.forEach(function (p) { gsap.killTweensOf(p.scale); gsap.killTweensOf(p.position); });
+                gsap.killTweensOf(ahuCowlL.rotation);
+                gsap.killTweensOf(ahuCowlR.rotation);
+                gsap.killTweensOf(ahuAuxFinCore.scale);
+                gsap.killTweensOf(cryoVesselRig.position);
+                gsap.killTweensOf(cryoVesselRig.scale);
+                gsap.killTweensOf(cryoWingL.rotation);
+                gsap.killTweensOf(cryoWingL.scale);
+                gsap.killTweensOf(cryoWingR.rotation);
+                gsap.killTweensOf(cryoWingR.scale);
+                gsap.killTweensOf(contraRotorGroup.position);
+                gsap.killTweensOf(contraRotorGroup.scale);
+                gsap.killTweensOf(boosterPodL.position);
+                gsap.killTweensOf(boosterPodL.scale);
+                gsap.killTweensOf(boosterPodR.position);
+                gsap.killTweensOf(boosterPodR.scale);
+                gsap.killTweensOf(vfdUnitGroup.position);
+                skidOutriggers.forEach(function (o) { gsap.killTweensOf(o.position); });
+                vcdArmorPlates.forEach(function (a) { gsap.killTweensOf(a.scale); gsap.killTweensOf(a.position); });
+                gsap.killTweensOf(diffuserConesGroup.position);
+                gsap.killTweensOf(centerPlug.position);
+                jetFlaps.forEach(function (jf) { gsap.killTweensOf(jf.position); gsap.killTweensOf(jf.rotation); gsap.killTweensOf(jf.scale); });
+                gsap.killTweensOf(cryoNozzleCrown.position);
+                gsap.killTweensOf(cryoNozzleCrown.scale);
+                gsap.killTweensOf(copperMat.color);
+                gsap.killTweensOf(copperMat);
+                gsap.killTweensOf(puPanelMat.color);
+                gsap.killTweensOf(puPanelMat);
+                gsap.killTweensOf(cyanSupplyLight.color);
+                gsap.killTweensOf(cyanSupplyLight);
+                gsap.killTweensOf(backRimLight.color);
+                gsap.killTweensOf(modeFxKick);
+                gsap.killTweensOf(floatGroup.position);
 
-                /* 3. Distinct 3D WebGL Mechanical, Lighting & Particle/Ring Animation per Mode */
-                modeRings3D.forEach(function (r) { gsap.killTweensOf(r.position); gsap.killTweensOf(r.scale); gsap.killTweensOf(r.material); r.visible = false; });
-                cryoShards3D.forEach(function (s) { gsap.killTweensOf(s.position); gsap.killTweensOf(s.rotation); gsap.killTweensOf(s.scale); gsap.killTweensOf(s.material); s.visible = false; });
+                if (instant) {
+                    intakeCollarGroup.position.z = pose.collarZ;
+                    intakeLouvers.forEach(function (lv) { lv.rotation.x = pose.inLouverAng; });
+                    ramHoodPivot.rotation.x = pose.ramAng;
+                    ramPistons.forEach(function (p) { p.scale.y = pose.ramPistonY; p.position.y = 0.02 + (pose.ramPistonY - 0.05) * 0.08; });
 
-                var zFlt = part1Filter.position.z;
-                var zCoil = part2AHU.position.z;
-                var zFn = part3Fan.position.z;
-                var zDif = part5Diffuser.position.z + 0.25;
+                    ahuCowlL.rotation.z = pose.cowlAng;
+                    ahuCowlR.rotation.z = -pose.cowlAng;
+                    ahuAuxFinCore.visible = pose.auxCoreOn;
+                    ahuAuxFinCore.scale.y = pose.auxCoreOn ? 1 : 0.02;
 
-                if (modeIdx === 0) {
-                    /* ECO 3D ANIMATION: Soft emerald laminar halo ring + gentle float settle + warm emerald intake glow */
-                    var ecoRing = modeRings3D[0];
-                    ecoRing.visible = true;
-                    ecoRing.material.color.setHex(0x34d399);
-                    ecoRing.material.opacity = 0.85;
-                    ecoRing.position.set(0, 0, zFlt - 0.3);
-                    ecoRing.scale.set(0.65, 0.55, 1);
-                    gsap.to(ecoRing.position, { z: zDif + 1.4, duration: 1.35, ease: 'sine.out' });
-                    gsap.to(ecoRing.scale, { x: 1.55, y: 1.35, duration: 1.35, ease: 'sine.out' });
-                    gsap.to(ecoRing.material, { opacity: 0, duration: 1.35, ease: 'power1.out', onComplete: function () { ecoRing.visible = false; } });
+                    cryoVesselRig.visible = pose.cryoVesselOn;
+                    cryoVesselRig.position.y = pose.cryoVesselOn ? (ductH / 2 + 0.41) : (ductH / 2 - 0.18);
+                    cryoVesselRig.scale.setScalar(pose.cryoVesselOn ? 1 : 0.01);
 
-                    gsap.fromTo(floatGroup.position, { z: 0 }, { z: -0.12, duration: 0.35, yoyo: true, repeat: 1, ease: 'sine.inOut' });
-                    gsap.to(emeraldIntakeLight, { intensity: 2.8, duration: 0.4, yoyo: true, repeat: 1 });
-                    gsap.to(cyanSupplyLight.color, { r: 0.06, g: 0.68, b: 0.58, duration: 0.7 });
-                    gsap.to(cyanSupplyLight, { intensity: 1.45, duration: 0.7 });
-                } else if (modeIdx === 1) {
-                    /* STANDARD 3D ANIMATION: Precision Blueprint CAD Laser Scan Ring sweeping M-01 -> M-05 + axis lock */
-                    var scanRing = modeRings3D[0];
-                    scanRing.visible = true;
-                    scanRing.material.color.setHex(0x38bdf8);
-                    scanRing.material.opacity = 0.95;
-                    scanRing.position.set(0, 0, zFlt - 0.6);
-                    scanRing.scale.set(1.25, 1.02, 1);
-                    gsap.to(scanRing.position, { z: zDif + 0.8, duration: 0.88, ease: 'power2.inOut' });
-                    gsap.to(scanRing.material, { opacity: 0, duration: 0.28, delay: 0.65, onComplete: function () { scanRing.visible = false; } });
+                    cryoWingL.visible = pose.cryoWingsOn;
+                    cryoWingR.visible = pose.cryoWingsOn;
+                    cryoWingL.scale.setScalar(pose.cryoWingsOn ? 1 : 0.01);
+                    cryoWingR.scale.setScalar(pose.cryoWingsOn ? 1 : 0.01);
+                    cryoWingL.rotation.z = pose.cryoWingsOn ? -0.48 : 0.35;
+                    cryoWingR.rotation.z = pose.cryoWingsOn ? 0.48 : -0.35;
 
-                    gsap.fromTo(floatGroup.rotation, { x: 0.035 }, { x: 0, duration: 0.55, ease: 'back.out(2.2)' });
-                    gsap.to(cyanSupplyLight.color, { r: 0.008, g: 0.518, b: 0.78, duration: 0.55 });
-                    gsap.to(cyanSupplyLight, { intensity: 1.9, duration: 0.55 });
-                    gsap.to(backRimLight.color, { r: 0.22, g: 0.74, b: 0.97, duration: 0.55 });
-                } else if (modeIdx === 2) {
-                    /* TURBO 3D ANIMATION: Rotational torque kick + 3 Supersonic Mach Shock-Rings blasting out diffuser + FOV punch */
-                    modeRings3D.forEach(function (ring, idx) {
-                        ring.visible = true;
-                        ring.material.color.setHex(idx === 0 ? 0xffffff : 0x38bdf8);
-                        ring.material.opacity = 0.95;
-                        ring.position.set(0, 0, zFn + idx * 0.25);
-                        ring.scale.set(0.45, 0.45, 1);
-                        gsap.to(ring.position, { z: zDif + 2.8 + idx * 0.55, duration: 0.78, delay: idx * 0.09, ease: 'power3.out' });
-                        gsap.to(ring.scale, { x: 1.95 + idx * 0.35, y: 1.75 + idx * 0.3, duration: 0.78, delay: idx * 0.09, ease: 'power2.out' });
-                        gsap.to(ring.material, { opacity: 0, duration: 0.78, delay: idx * 0.09, ease: 'power2.in', onComplete: function () { ring.visible = false; } });
+                    contraRotorGroup.visible = pose.contraOn;
+                    contraRotorGroup.position.z = pose.contraZ;
+                    contraRotorGroup.scale.setScalar(pose.contraOn ? 1 : 0.01);
+
+                    boosterPodL.visible = pose.boostersOn;
+                    boosterPodR.visible = pose.boostersOn;
+                    boosterPodL.position.x = -pose.boosterX;
+                    boosterPodR.position.x = pose.boosterX;
+                    boosterPodL.scale.setScalar(pose.boostersOn ? 1 : 0.01);
+                    boosterPodR.scale.setScalar(pose.boostersOn ? 1 : 0.01);
+                    vfdUnitGroup.position.x = pose.vfdOffsetX;
+
+                    skidOutriggers.forEach(function (o) {
+                        o.position.x = o.userData.baseX + o.userData.sideSign * pose.outriggerDX;
                     });
 
-                    gsap.fromTo(floatGroup.rotation, { z: -0.055 }, { z: 0, duration: 0.62, ease: 'elastic.out(1.1, 0.42)' });
-                    gsap.fromTo(floatGroup.position, { z: -0.22 }, { z: 0, duration: 0.58, ease: 'back.out(2)' });
-                    gsap.to(camera, {
-                        fov: 34.3,
-                        duration: 0.2,
-                        yoyo: true,
-                        repeat: 1,
-                        ease: 'power2.out',
-                        onUpdate: function () { camera.updateProjectionMatrix(); }
+                    vcdArmorPlates.forEach(function (a) {
+                        a.visible = pose.vcdArmorOn;
+                        a.scale.set(1, pose.vcdArmorOn ? 1 : 0.01, pose.vcdArmorScaleZ);
+                        a.position.y = a.userData.sideY * (ductH / 2 + (pose.vcdArmorOn ? 0.038 : 0.01));
                     });
-                    gsap.to(cyanSupplyLight.color, { r: 0.22, g: 0.74, b: 0.98, duration: 0.4 });
-                    gsap.to(cyanSupplyLight, { intensity: 3.1, duration: 0.45 });
+
+                    diffuserConesGroup.position.z = pose.conesZ;
+                    centerPlug.position.z = pose.plugZ;
+                    jetFlaps.forEach(function (jf) {
+                        jf.visible = pose.jetFlapsOn;
+                        jf.scale.z = pose.jetFlapsOn ? 1 : 0.01;
+                        jf.position.z = pose.jetFlapZ;
+                        jf.rotation[jf.userData.axis] = jf.userData.sign * pose.jetFlapAng;
+                    });
+
+                    cryoNozzleCrown.visible = pose.cryoCrownOn;
+                    cryoNozzleCrown.position.z = pose.cryoCrownOn ? 0.28 : 0.02;
+                    cryoNozzleCrown.scale.setScalar(pose.cryoCrownOn ? 1 : 0.01);
+
+                    copperMat.color.setRGB(pose.copperRGB[0], pose.copperRGB[1], pose.copperRGB[2]);
+                    copperMat.roughness = pose.copperRough;
+                    copperMat.metalness = pose.copperMetal;
+                    puPanelMat.color.setRGB(pose.panelRGB[0], pose.panelRGB[1], pose.panelRGB[2]);
+                    puPanelMat.metalness = pose.panelMetal;
+
+                    if (!isExploded) {
+                        damperBlades.forEach(function (blade) {
+                            blade.rotation.x = blade.userData.dir * cfg.damperAng;
+                        });
+                    }
+                    syncCameraDistance(0);
+                    return;
+                }
+
+                /* 2. CHUỖI BIẾN HÌNH CƠ KHÍ ĐA GIAI ĐOẠN (MULTI-STAGE SERVO & HYDRAULIC KINEMATICS) */
+                var isClosingRoof = !pose.cryoVesselOn && cryoVesselRig.visible;
+                var roofDelay = isClosingRoof ? 0.24 : 0.0;
+
+                /* M-01: Khung cửa hút trượt trên 4 thanh dẫn crôm + xoay 5 cánh airfoil + nâng hốc Ram-Air */
+                gsap.to(intakeCollarGroup.position, { z: pose.collarZ, duration: 0.72, ease: 'power3.inOut' });
+                intakeLouvers.forEach(function (lv, idx) {
+                    gsap.to(lv.rotation, { x: pose.inLouverAng, duration: 0.56, delay: idx * 0.03, ease: 'power2.out' });
+                });
+                gsap.to(ramHoodPivot.rotation, { x: pose.ramAng, duration: 0.76, delay: 0.06, ease: 'power3.out' });
+                ramPistons.forEach(function (p) {
+                    gsap.to(p.scale, { y: pose.ramPistonY, duration: 0.74, delay: 0.06, ease: 'power3.out' });
+                    gsap.to(p.position, { y: 0.02 + (pose.ramPistonY - 0.05) * 0.08, duration: 0.74, delay: 0.06, ease: 'power3.out' });
+                });
+
+                /* M-02: Cửa nóc đôi Gullwing, Lõi tản nhiệt ống đồng phụ, Bình tích lạnh 316L & Cánh V-Bank */
+                gsap.to(ahuCowlL.rotation, { z: pose.cowlAng, duration: 0.72, delay: roofDelay, ease: 'power3.inOut' });
+                gsap.to(ahuCowlR.rotation, { z: -pose.cowlAng, duration: 0.72, delay: roofDelay, ease: 'power3.inOut' });
+
+                if (pose.auxCoreOn) {
+                    ahuAuxFinCore.visible = true;
+                    gsap.to(ahuAuxFinCore.scale, { y: 1, duration: 0.65, delay: 0.12, ease: 'power3.out' });
                 } else {
-                    /* CRYO 3D ANIMATION: 28 Sparkling 3D Ice-Crystal Shards bursting from Coil & Diffuser + Sub-Zero Flash */
-                    cryoShards3D.forEach(function (shard, idx) {
-                        shard.visible = true;
-                        var fromCoil = idx < 10;
-                        var zOrigin = fromCoil ? zCoil : zDif;
-                        var angle = (idx / (fromCoil ? 10 : 18)) * Math.PI * 2 + Math.random() * 0.4;
-                        var rad = fromCoil ? (1.15 + Math.random() * 0.65) : (1.55 + Math.random() * 1.45);
-                        shard.position.set((Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.5, zOrigin);
-                        shard.scale.set(0.2, 0.2, 0.2);
-                        shard.material.opacity = 1.0;
-
-                        gsap.to(shard.position, {
-                            x: Math.cos(angle) * rad,
-                            y: Math.sin(angle) * rad * 0.85,
-                            z: zOrigin + (fromCoil ? (Math.random() - 0.3) * 1.1 : (1.1 + Math.random() * 2.4)),
-                            duration: 0.95 + Math.random() * 0.35,
-                            ease: 'power3.out'
-                        });
-                        gsap.to(shard.rotation, {
-                            x: Math.random() * 6.28,
-                            y: Math.random() * 6.28,
-                            z: Math.random() * 6.28,
-                            duration: 1.15,
-                            ease: 'none'
-                        });
-                        gsap.to(shard.scale, {
-                            x: 1.35, y: 1.35, z: 1.35,
-                            duration: 0.32,
-                            yoyo: true,
-                            repeat: 1,
-                            ease: 'power2.out'
-                        });
-                        gsap.to(shard.material, {
-                            opacity: 0,
-                            duration: 0.55,
-                            delay: 0.52,
-                            ease: 'power2.in',
-                            onComplete: function () { shard.visible = false; }
-                        });
+                    gsap.to(ahuAuxFinCore.scale, {
+                        y: 0.02,
+                        duration: 0.45,
+                        ease: 'power2.in',
+                        onComplete: function () { ahuAuxFinCore.visible = false; }
                     });
-
-                    gsap.fromTo(part2AHU.scale, { x: 0.965, y: 0.965 }, { x: 1, y: 1, duration: 0.55, ease: 'elastic.out(1.2, 0.45)' });
-                    gsap.fromTo(part5Diffuser.scale, { x: 1.08, y: 1.08 }, { x: 1, y: 1, duration: 0.62, ease: 'elastic.out(1.1, 0.45)' });
-                    gsap.to(cyanSupplyLight.color, { r: 0.85, g: 0.96, b: 1.0, duration: 0.45 });
-                    gsap.to(cyanSupplyLight, { intensity: 3.6, duration: 0.45 });
-                    gsap.to(backRimLight.color, { r: 0.75, g: 0.92, b: 1.0, duration: 0.45 });
                 }
 
-                /* Adjust VCD damper blade opening angle per mode */
+                if (pose.cryoVesselOn) {
+                    cryoVesselRig.visible = true;
+                    gsap.to(cryoVesselRig.scale, { x: 1, y: 1, z: 1, duration: 0.62, delay: 0.16, ease: 'power3.out' });
+                    gsap.to(cryoVesselRig.position, { y: ductH / 2 + 0.41, duration: 0.84, delay: 0.16, ease: 'power3.out' });
+                } else if (cryoVesselRig.visible) {
+                    gsap.to(cryoVesselRig.position, { y: ductH / 2 - 0.18, duration: 0.44, ease: 'power2.in' });
+                    gsap.to(cryoVesselRig.scale, {
+                        x: 0.01, y: 0.01, z: 0.01,
+                        duration: 0.42,
+                        ease: 'power2.in',
+                        onComplete: function () { cryoVesselRig.visible = false; }
+                    });
+                }
+
+                if (pose.cryoWingsOn) {
+                    cryoWingL.visible = true;
+                    cryoWingR.visible = true;
+                    gsap.to(cryoWingL.scale, { x: 1, y: 1, z: 1, duration: 0.72, delay: 0.14, ease: 'power3.out' });
+                    gsap.to(cryoWingR.scale, { x: 1, y: 1, z: 1, duration: 0.72, delay: 0.14, ease: 'power3.out' });
+                    gsap.fromTo(cryoWingL.rotation, { z: cryoWingL.rotation.z }, { z: -0.48, duration: 0.86, delay: 0.14, ease: 'power3.out' });
+                    gsap.fromTo(cryoWingR.rotation, { z: cryoWingR.rotation.z }, { z: 0.48, duration: 0.86, delay: 0.14, ease: 'power3.out' });
+                } else if (cryoWingL.visible || cryoWingR.visible) {
+                    gsap.to(cryoWingL.rotation, { z: 0.35, duration: 0.45, ease: 'power2.in' });
+                    gsap.to(cryoWingR.rotation, { z: -0.35, duration: 0.45, ease: 'power2.in' });
+                    gsap.to([cryoWingL.scale, cryoWingR.scale], {
+                        x: 0.01, y: 0.01, z: 0.01,
+                        duration: 0.46,
+                        ease: 'power2.in',
+                        onComplete: function () {
+                            cryoWingL.visible = false;
+                            cryoWingR.visible = false;
+                        }
+                    });
+                }
+
+                /* M-03: Rô-to đồng trục ngược chiều, 2 Tua-bin tăng áp hông, Tủ biến tần VFD & 4 Chân chống thủy lực */
+                if (pose.contraOn) {
+                    contraRotorGroup.visible = true;
+                    gsap.to(contraRotorGroup.scale, { x: 1, y: 1, z: 1, duration: 0.58, delay: 0.08, ease: 'power3.out' });
+                    gsap.to(contraRotorGroup.position, { z: pose.contraZ, duration: 0.68, delay: 0.08, ease: 'power3.out' });
+                } else if (contraRotorGroup.visible) {
+                    gsap.to(contraRotorGroup.position, { z: -0.04, duration: 0.42, ease: 'power2.in' });
+                    gsap.to(contraRotorGroup.scale, {
+                        x: 0.01, y: 0.01, z: 0.01,
+                        duration: 0.42,
+                        ease: 'power2.in',
+                        onComplete: function () { contraRotorGroup.visible = false; }
+                    });
+                }
+
+                gsap.to(vfdUnitGroup.position, {
+                    x: pose.vfdOffsetX,
+                    duration: pose.boostersOn ? 0.78 : 0.56,
+                    delay: pose.boostersOn ? 0.06 : 0.0,
+                    ease: 'power3.inOut'
+                });
+
+                if (pose.boostersOn) {
+                    boosterPodL.visible = true;
+                    boosterPodR.visible = true;
+                    gsap.to([boosterPodL.scale, boosterPodR.scale], { x: 1, y: 1, z: 1, duration: 0.58, delay: 0.08, ease: 'power3.out' });
+                    gsap.to(boosterPodL.position, { x: -pose.boosterX, duration: 0.82, delay: 0.08, ease: 'power3.out' });
+                    gsap.to(boosterPodR.position, { x: pose.boosterX, duration: 0.82, delay: 0.08, ease: 'power3.out' });
+                } else if (boosterPodL.visible || boosterPodR.visible) {
+                    gsap.to(boosterPodL.position, { x: -0.72, duration: 0.52, ease: 'power3.inOut' });
+                    gsap.to(boosterPodR.position, { x: 0.72, duration: 0.52, ease: 'power3.inOut' });
+                    gsap.to([boosterPodL.scale, boosterPodR.scale], {
+                        x: 0.01, y: 0.01, z: 0.01,
+                        duration: 0.48,
+                        delay: 0.06,
+                        ease: 'power2.in',
+                        onComplete: function () {
+                            boosterPodL.visible = false;
+                            boosterPodR.visible = false;
+                        }
+                    });
+                }
+
+                skidOutriggers.forEach(function (o, idx) {
+                    gsap.to(o.position, {
+                        x: o.userData.baseX + o.userData.sideSign * pose.outriggerDX,
+                        duration: 0.70,
+                        delay: (idx % 2) * 0.04,
+                        ease: 'power3.out'
+                    });
+                });
+
+                /* M-04: Lá van VCD + Giáp gia cường áp tĩnh / Áo cách nhiệt chống đọng sương */
                 if (!isExploded) {
                     damperBlades.forEach(function (blade) {
                         gsap.to(blade.rotation, {
                             x: blade.userData.dir * cfg.damperAng,
-                            duration: 0.65,
-                            ease: 'back.out(1.6)'
+                            duration: 0.62,
+                            ease: 'power2.inOut'
                         });
                     });
                 }
+                vcdArmorPlates.forEach(function (a) {
+                    if (pose.vcdArmorOn) {
+                        a.visible = true;
+                        gsap.to(a.scale, { x: 1, y: 1, z: pose.vcdArmorScaleZ, duration: 0.66, delay: 0.10, ease: 'power3.out' });
+                        gsap.to(a.position, { y: a.userData.sideY * (ductH / 2 + 0.038), duration: 0.66, delay: 0.10, ease: 'power3.out' });
+                    } else if (a.visible) {
+                        gsap.to(a.position, { y: a.userData.sideY * (ductH / 2 + 0.01), duration: 0.42, ease: 'power2.in' });
+                        gsap.to(a.scale, {
+                            x: 1, y: 0.01, z: 0.01,
+                            duration: 0.42,
+                            ease: 'power2.in',
+                            onComplete: function () { a.visible = false; }
+                        });
+                    }
+                });
+
+                /* M-05: Cụm nón khuếch tán ống lồng, 4 cánh lái luồng phản lực & Vành vòi phun xoáy Cryo */
+                gsap.to(diffuserConesGroup.position, { z: pose.conesZ, duration: 0.74, ease: 'power3.out' });
+                gsap.to(centerPlug.position, { z: pose.plugZ, duration: 0.74, ease: 'power3.out' });
+
+                jetFlaps.forEach(function (jf, idx) {
+                    if (pose.jetFlapsOn) {
+                        jf.visible = true;
+                        gsap.to(jf.scale, { z: 1, duration: 0.56, delay: 0.10 + idx * 0.025, ease: 'power3.out' });
+                        gsap.to(jf.position, { z: pose.jetFlapZ, duration: 0.68, delay: 0.10 + idx * 0.025, ease: 'power3.out' });
+                        var rotProp = {};
+                        rotProp[jf.userData.axis] = jf.userData.sign * pose.jetFlapAng;
+                        rotProp.duration = 0.72;
+                        rotProp.delay = 0.14 + idx * 0.025;
+                        rotProp.ease = 'power3.out';
+                        gsap.to(jf.rotation, rotProp);
+                    } else if (jf.visible) {
+                        var closeRot = {};
+                        closeRot[jf.userData.axis] = 0;
+                        closeRot.duration = 0.38;
+                        closeRot.ease = 'power2.in';
+                        gsap.to(jf.rotation, closeRot);
+                        gsap.to(jf.position, { z: 0.04, duration: 0.42, ease: 'power2.in' });
+                        gsap.to(jf.scale, {
+                            z: 0.01,
+                            duration: 0.42,
+                            ease: 'power2.in',
+                            onComplete: function () { jf.visible = false; }
+                        });
+                    }
+                });
+
+                if (pose.cryoCrownOn) {
+                    cryoNozzleCrown.visible = true;
+                    gsap.to(cryoNozzleCrown.scale, { x: 1, y: 1, z: 1, duration: 0.62, delay: 0.18, ease: 'power3.out' });
+                    gsap.to(cryoNozzleCrown.position, { z: 0.28, duration: 0.78, delay: 0.18, ease: 'power3.out' });
+                } else if (cryoNozzleCrown.visible) {
+                    gsap.to(cryoNozzleCrown.position, { z: 0.02, duration: 0.42, ease: 'power2.in' });
+                    gsap.to(cryoNozzleCrown.scale, {
+                        x: 0.01, y: 0.01, z: 0.01,
+                        duration: 0.42,
+                        ease: 'power2.in',
+                        onComplete: function () { cryoNozzleCrown.visible = false; }
+                    });
+                }
+
+                /* Chuyển pha vật liệu PBR thực tế: Ống đồng bám tuyết lạnh sâu ở Hình Thái IV & tan tuyết khi hạ cấp */
+                gsap.to(copperMat.color, { r: pose.copperRGB[0], g: pose.copperRGB[1], b: pose.copperRGB[2], duration: 0.88, ease: 'power2.inOut' });
+                gsap.to(copperMat, { roughness: pose.copperRough, metalness: pose.copperMetal, duration: 0.88, ease: 'power2.inOut' });
+                gsap.to(puPanelMat.color, { r: pose.panelRGB[0], g: pose.panelRGB[1], b: pose.panelRGB[2], duration: 0.78, ease: 'power2.inOut' });
+                gsap.to(puPanelMat, { metalness: pose.panelMetal, duration: 0.78, ease: 'power2.inOut' });
+
+                /* Phản lực quán tính cơ khí đầm chắc (Damped Mechanical Torque Impulse) & cân chỉnh khung hình */
+                var impulseRoll = modeIdx === 3 ? -0.032 : (modeIdx === 2 ? -0.024 : (modeIdx === 0 ? 0.012 : 0.010));
+                var impulseRecoilZ = modeIdx === 3 ? -0.14 : (modeIdx === 2 ? -0.10 : 0.04);
+                gsap.fromTo(modeFxKick, { rollZ: impulseRoll }, { rollZ: 0, duration: 0.68, ease: 'power3.out' });
+                gsap.fromTo(floatGroup.position, { z: impulseRecoilZ }, { z: 0, duration: 0.72, ease: 'power3.out' });
+
+                gsap.to(cyanSupplyLight.color, { r: pose.supplyRGB[0], g: pose.supplyRGB[1], b: pose.supplyRGB[2], duration: 0.65 });
+                gsap.to(cyanSupplyLight, { intensity: pose.supplyInt, duration: 0.65 });
+                gsap.to(backRimLight.color, { r: pose.rimRGB[0], g: pose.rimRGB[1], b: pose.rimRGB[2], duration: 0.65 });
+
+                syncCameraDistance(0.82);
             }
 
             function setFanMode(nextMode, instant) {
@@ -13540,6 +13417,7 @@ return c1+c2+c3+c4; })()
                 var boostBtnIcon = document.getElementById('boost-btn-icon');
                 var dotsWrap = document.getElementById('boost-mode-dots');
 
+                if (appBody) appBody.setAttribute('data-fan-mode', cfg.key);
                 if (boostBtn) boostBtn.setAttribute('data-fan-mode', cfg.key);
                 if (boostBtnText) boostBtnText.textContent = dict[cfg.labelKey] || dict.modeStd;
                 if (boostBtnIcon) boostBtnIcon.innerHTML = cfg.iconSvg;
@@ -13553,8 +13431,8 @@ return c1+c2+c3+c4; })()
                 updateSimulationSpeeds(instant);
                 if (!instant) {
                     hvacSoundEngine.playModeSFX(fanMode);
-                    triggerModeSignatureFX(fanMode);
                 }
+                applyMechanicalForm(fanMode, Boolean(instant));
             }
 
             function toggleTurboAirflow(forceState, instant) {
@@ -13805,7 +13683,7 @@ return c1+c2+c3+c4; })()
                 var elapsed = clock.elapsedTime;
 
                 floatGroup.position.y = Math.sin(elapsed * 1.6) * 0.11;
-                floatGroup.rotation.z = Math.cos(elapsed * 1.1) * 0.015;
+                floatGroup.rotation.z = Math.cos(elapsed * 1.1) * 0.015 + modeFxKick.rollZ;
 
                 if (isPointerInside) {
                     currentMouse.x = targetMouse.x;
@@ -13819,6 +13697,12 @@ return c1+c2+c3+c4; })()
                 applyMouseRotationImmediate();
 
                 impellerRotor.rotation.z -= simState.fanSpeed;
+                if (contraRotorGroup.visible) {
+                    contraRotorGroup.rotation.z += simState.fanSpeed * 1.28;
+                }
+                for (var arI = 0; arI < auxRotors.length; arI++) {
+                    auxRotors[arI].rotation.z -= simState.fanSpeed * 1.42 * auxRotors[arI].userData.spinDir;
+                }
 
                 hvacSoundEngine.updateAcoustics(simState.fanSpeed);
 
@@ -13952,6 +13836,7 @@ return c1+c2+c3+c4; })()
                 }, { threshold: 0.02 }).observe(sectionEl);
             }
 
+            setFanMode(fanMode, true);
             syncCameraDistance(0);
             animate();
         }
